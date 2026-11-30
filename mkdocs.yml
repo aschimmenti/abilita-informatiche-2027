@@ -94,6 +94,7 @@ nav:
           - "L08 · Laboratorio: una pagina web": lezioni/08-laboratorio-pagina-web.md
       - "Blocco C · Natural Language Processing":
           - "L09 · Il linguaggio come dato": lezioni/09-linguaggio-come-dato.md
+          - "L10 · La traduzione automatica": lezioni/10-traduzione-automatica.md
   - Risorse:
       - Letture e materiali: letture.md
       - Glossario: glossario.md

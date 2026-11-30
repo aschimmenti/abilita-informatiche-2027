@@ -158,6 +158,7 @@ Se doveste leggere una cosa sola per ciascun blocco:
 - [**Voyant Tools**](https://voyant-tools.org/) 🟢 · OA — Analisi di testi nel browser, senza installare nulla.
 - [**Universal Dependencies**](https://universaldependencies.org/) 🟡 · OA — Corpora annotati sintatticamente con lo stesso schema in oltre cento lingue.
 - [**Sketch Engine**](https://www.sketchengine.eu/) 🟡 — Corpora e collocazioni in molte lingue.
+- [**Embedding Projector**](https://projector.tensorflow.org/) 🟢 · OA — Esplorare nel browser lo spazio dei vettori word2vec di 10.000 parole inglesi.
 - [**The Programming Historian**](https://programminghistorian.org/) 🟢 · OA — Lezioni pratiche per umanisti, in inglese, spagnolo, francese e portoghese.
 - [**ACL Anthology**](https://aclanthology.org/) 🔴 · OA — L'archivio completo degli articoli di linguistica computazionale.
 
@@ -173,6 +174,10 @@ Se doveste leggere una cosa sola per ciascun blocco:
   translation. *Transactions of the Association for Computational Linguistics*, 9, 845–874.
   [doi:10.1162/tacl_a_00401](https://doi.org/10.1162/tacl_a_00401)
   🟡 EN · OA — Rassegna sul bias di genere nella traduzione automatica, di un gruppo italiano (FBK).
+- **Bowker, L., & Buitrago Ciro, J.** (2019). *Machine Translation and Global Research: Towards Improved
+  Machine Translation Literacy in the Scholarly Community*. Emerald.
+  [doi:10.1108/9781787567214](https://doi.org/10.1108/9781787567214)
+  🟢 EN — Che cosa serve sapere per usare la traduzione automatica nello studio e nella ricerca.
 - **Joshi, P., Santy, S., Budhiraja, A., Bali, K., & Choudhury, M.** (2020). The state and fate of
   linguistic diversity and inclusion in the NLP world. In *Proceedings of the 58th Annual Meeting of
   the Association for Computational Linguistics* (pp. 6282–6293).

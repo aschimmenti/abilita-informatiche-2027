@@ -19,6 +19,9 @@ sintattico di una frase. → L03
 Sequenza finita di istruzioni precise e non ambigue che, a partire da dati in ingresso (*input*),
 produce un risultato (*output*) e termina. Il nome deriva dal matematico persiano al-Khwārizmī. → L04
 
+### Allineamento
+Nella traduzione statistica, l'individuazione automatica delle corrispondenze tra le parole (o i gruppi di parole) di una frase e quelle della sua traduzione, ricavata contando le co-occorrenze in un corpus parallelo. → L10
+
 ### Ambiguità
 Proprietà di un'espressione che ammette più interpretazioni (lessicale, sintattica…). È il problema centrale del NLP. → L09
 
@@ -39,6 +42,9 @@ errori. Ogni annotazione è anche un'interpretazione. → L01
 *American Standard Code for Information Interchange* (1963). Codifica dei caratteri a 7 bit con 128
 simboli: lettere inglesi, cifre, punteggiatura e caratteri di controllo. Non contiene lettere accentate
 né alfabeti non latini. → L02
+
+### Bias di genere
+Nella traduzione automatica, la tendenza a scegliere il genere grammaticale più frequente nei dati di addestramento quando il testo di partenza non lo indica (o anche quando lo indica), spesso secondo gli stereotipi: *the surgeon* → *il chirurgo*, *the nurse* → *l'infermiera*. → L10
 
 ### BibTeX
 Formato di testo per descrivere riferimenti bibliografici, nato negli anni Ottanta per il sistema di
@@ -63,6 +69,9 @@ Firefox, Chrome, Edge, Safari. Il primo, scritto da Tim Berners-Lee nel 1990, si
 ### Byte
 Gruppo di 8 bit, che può assumere 256 valori. Unità di base per misurare file e memorie
 (kilobyte, megabyte, gigabyte…). → L02
+
+### Catena di Markov
+Modello matematico di una sequenza di eventi in cui la probabilità di ciascun evento dipende solo da quello immediatamente precedente (o da un numero fisso di eventi precedenti). Introdotto da Andrej Markov nel 1913 analizzando le lettere dell'*Evgenij Onegin*. → L10
 
 ### Cifra di controllo
 Cifra aggiunta in fondo a un codice (ISBN, ISSN, ORCID, codice IBAN) e calcolata a partire dalle altre
@@ -107,6 +116,9 @@ sito; quelli di *profilazione*, spesso di terze parti, richiedono il consenso de
 ### Corpus
 Raccolta di testi (scritti o trascritti dal parlato) selezionati secondo criteri precisi e
 organizzati per essere analizzati, spesso con strumenti automatici. Plurale: *corpora*. → L01, L09
+
+### Corpus parallelo
+Corpus formato da testi accompagnati dalla loro traduzione in un'altra lingua, allineati frase per frase. È la materia prima della traduzione statistica e neurale. → L10
 
 ### Creative Commons
 Famiglia di licenze (nate nel 2001) con cui un autore permette il riuso delle proprie opere a certe
@@ -271,6 +283,9 @@ Dato interpretato in un contesto, che acquista così un significato. → L01
 Il punto di contatto tra una persona e una macchina, che traduce le azioni dell'utente in istruzioni:
 riga di comando, interfaccia grafica, touch, vocale, conversazionale. → L01
 
+### Interlingua
+Nella traduzione basata su regole, rappresentazione del significato di un testo indipendente da qualunque lingua, da cui generare la traduzione. È il vertice del triangolo di Vauquois. → L10
+
 ### Internet
 La rete mondiale formata dall'interconnessione di decine di migliaia di reti indipendenti che usano i
 protocolli TCP/IP. Nasce da ARPANET (1969). Il nome viene da *internetworking*, il collegamento tra
@@ -280,6 +295,9 @@ reti. → L06
 Insieme di testi (nodi) collegati da link che partono da e arrivano a punti precisi (ancore),
 percorribile dal lettore in ordini diversi. Dal punto di vista strutturale è un grafo orientato. La
 parola è stata coniata da Ted Nelson nel 1965. → L07
+
+### Ipotesi distribuzionale
+L'idea che parole che compaiono in contesti simili tendano ad avere significati simili (Harris, 1954; Firth, 1957). È alla base dei *word embeddings*. → L10
 
 ### ISBN
 *International Standard Book Number*. Codice di 13 cifre (10 prima del 2007) che identifica una
@@ -331,6 +349,9 @@ posizione (indice), che in molti linguaggi di programmazione parte da 0. Detta a
 ### Metadati
 Dati che descrivono altri dati: l'autore e il titolo di un libro, la data e le coordinate GPS di una
 fotografia, la lingua e la fonte di un testo in un corpus. → L02, L05
+
+### Modello linguistico
+Sistema che assegna una probabilità alle sequenze di parole e permette di stimare la parola successiva a partire dalle precedenti. I modelli a *n*-grammi ne sono la forma più semplice; i grandi modelli linguistici (LLM) la più complessa. → L10
 
 ### Mojibake
 Dal giapponese 文字化け, "caratteri trasformati". Testo illeggibile che si ottiene quando un file
@@ -397,6 +418,9 @@ rosso, verde e blu (RGB). → L02
 
 ### PoS tagging
 *Part-of-speech tagging*: assegnazione automatica a ogni token della sua parte del discorso. → L09
+
+### Post-editing
+Revisione e correzione, da parte di un traduttore, di un testo prodotto dalla traduzione automatica. Può essere leggero (testo comprensibile e corretto nel contenuto) o completo (qualità di una traduzione umana). → L10
 
 ### Programma
 Algoritmo scritto in un linguaggio di programmazione, in modo che un computer possa eseguirlo. → L04
@@ -496,6 +520,18 @@ Unità minima in cui viene diviso un testo: parole, numeri, segni di punteggiatu
 ### Tokenizzazione
 Divisione di un testo in token. → L09
 
+### Traduzione automatica
+In inglese *machine translation* (MT). Traduzione di un testo da una lingua all'altra eseguita da un programma. Si distinguono tre grandi approcci: basato su regole, statistico, neurale. → L10
+
+### Traduzione basata su regole
+Approccio alla traduzione automatica che usa dizionari bilingui e regole grammaticali scritte a mano. Prevalente dagli anni Cinquanta agli anni Ottanta. → L10
+
+### Traduzione neurale
+Approccio alla traduzione automatica, prevalente dal 2016, in cui un'unica rete neurale codifica la frase di partenza in vettori e genera la traduzione una parola alla volta. → L10
+
+### Traduzione statistica
+Approccio alla traduzione automatica, prevalente tra gli anni Novanta e il 2016, che ricava da corpora paralleli un modello di traduzione e lo combina con un modello della lingua di arrivo. → L10
+
 ### Treebank
 Corpus in cui ogni frase è annotata con la sua struttura sintattica. → L09
 
@@ -529,6 +565,12 @@ l'esecuzione (es. un contatore). → L04
 Base di conoscenza libera e multilingue della Wikimedia Foundation, attiva dal 2012. Descrive ogni
 entità con un identificativo univoco (che inizia con Q) e con affermazioni nella forma proprietà →
 valore. È un grande grafo di conoscenza. → L01
+
+### Word embedding
+Rappresentazione di una parola come vettore di numeri, cioè come posizione in uno spazio a molte dimensioni, in cui parole usate in contesti simili hanno vettori vicini. → L10
+
+### word2vec
+Metodo per calcolare *word embeddings* presentato da Tomas Mikolov e colleghi (Google) nel 2013: una piccola rete neurale impara a prevedere le parole a partire dal loro contesto. → L10
 
 ### World Wide Web
 Sistema di documenti ipertestuali distribuiti su Internet, inventato da Tim Berners-Lee al CERN tra il
