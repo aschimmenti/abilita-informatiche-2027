@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio NLP · Abilità Informatiche 2026/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+  :root {
+    --primary: #980260; --primary-dark: #6e0146; --accent: #ff7017;
+    --bg: #ffffff; --fg: #1f1f24; --muted: #5f6068; --line: #dcdce2; --soft: #f6f4f7;
+    --per: #f9d3e7; --per-b: #b8348a; --loc: #cfe8ff; --loc-b: #1f6fb5; --org: #ffe2c7; --org-b: #c0570a;
+    --pos: #2e8b57; --neu: #8a8a94; --neg: #c0392b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #18181c; --fg: #ececf1; --muted: #a6a6b0; --line: #34343c; --soft: #222228;
+      --per: #5a2145; --loc: #1d3a57; --org: #5a3415; --primary: #d0559f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--fg);
+    background: var(--bg); line-height: 1.5; }
+  header { background: #980260; color: #fff; padding: 1rem 1.5rem; }
+  header a { color: #fff; }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header p { margin: .2rem 0 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 1100px; margin: 0 auto; padding: 1.2rem 1.5rem 3rem; }
+  h2 { font-size: 1.15rem; margin: 1.4rem 0 .5rem; }
+  textarea { width: 100%; min-height: 9rem; font: inherit; padding: .7rem; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--bg); color: var(--fg); resize: vertical; }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .6rem 0; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  button, select { font: inherit; border-radius: 6px; border: 1px solid var(--line); padding: .35rem .8rem;
+    background: var(--soft); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .tabs { display: flex; gap: .3rem; border-bottom: 2px solid var(--line); margin-top: 1.2rem; flex-wrap: wrap; }
+  .tab { border: 0; border-radius: 6px 6px 0 0; background: transparent; padding: .55rem 1rem; font-weight: 700;
+    color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--primary); color: #fff; }
+  .panel { display: none; padding-top: .8rem; }
+  .panel.active { display: block; }
+  details { background: var(--soft); border-radius: 6px; padding: .5rem .9rem; margin: .6rem 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  .notice { border-left: 4px solid var(--accent); background: var(--soft); padding: .6rem .9rem; border-radius: 0 6px 6px 0;
+    font-size: .92rem; margin: .8rem 0; }
+  .status { min-height: 1.5rem; font-size: .92rem; color: var(--muted); }
+  .status.error { color: var(--neg); font-weight: 700; }
+  progress { width: 260px; vertical-align: middle; }
+  .output { margin-top: .8rem; }
+  .annotated { border: 1px solid var(--line); border-radius: 6px; padding: .9rem; line-height: 2.1; white-space: pre-wrap; }
+  .ent { border-radius: 4px; padding: .1rem .3rem; border-bottom: 3px solid; }
+  .ent sub { font-size: .65rem; font-weight: 700; margin-left: .25rem; letter-spacing: .03em; }
+  .PER { background: var(--per); border-color: var(--per-b); }
+  .LOC { background: var(--loc); border-color: var(--loc-b); }
+  .ORG { background: var(--org); border-color: var(--org-b); }
+  .MISC, .DATE { background: var(--soft); border-color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .8rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .bar { display: flex; height: .9rem; border-radius: 3px; overflow: hidden; min-width: 160px; }
+  .bar span { display: block; height: 100%; }
+  .b-pos { background: var(--pos); } .b-neu { background: var(--neu); } .b-neg { background: var(--neg); }
+  .lbl-positive { color: var(--pos); font-weight: 700; } .lbl-negative { color: var(--neg); font-weight: 700; }
+  .lbl-neutral { color: var(--neu); font-weight: 700; }
+  .sentence { margin: 1rem 0; }
+  .words { display: flex; flex-wrap: wrap; gap: .35rem .25rem; }
+  .w { display: inline-flex; flex-direction: column; align-items: center; padding: .15rem .35rem; border-radius: 4px;
+    background: var(--soft); border-bottom: 3px solid var(--line); }
+  .w .f { font-size: 1rem; } .w .p { font-size: .68rem; font-weight: 700; letter-spacing: .03em; }
+  .w .l { font-size: .68rem; color: var(--muted); font-style: italic; }
+  .mwt { display: inline-flex; flex-direction: column; border: 1px dashed var(--muted); border-radius: 6px; padding: .1rem .2rem; }
+  .mwt > .surface { text-align: center; font-size: .78rem; color: var(--muted); }
+  .mwt > .parts { display: flex; gap: .2rem; }
+  .cand { border: 1px solid var(--line); border-radius: 6px; padding: .7rem .9rem; margin: .7rem 0; }
+  .cand h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .cand ol { margin: .2rem 0 0; padding-left: 1.3rem; }
+  .cand li { margin: .2rem 0; }
+  .cand li.first { font-weight: 700; }
+  .tagline { font-size: .75rem; background: var(--accent); color: #fff; border-radius: 3px; padding: 0 .35rem; margin-left: .3rem; }
+  .legend { display: flex; gap: .6rem; flex-wrap: wrap; font-size: .85rem; margin: .4rem 0; }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 2rem; font-size: .85rem; color: var(--muted); }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .85em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio NLP</h1>
+  <p>Entità, sentiment, parti del discorso e collegamento a Wikidata, direttamente nel browser.
+     <a href="../">Torna al sito del corso</a> · <a href="../lezioni/11-nlp-nella-pratica/">Lezione L11</a></p>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>Dove finisce il vostro testo.</strong> Il riconoscimento delle entità e l'analisi del sentiment
+    girano <strong>sul vostro computer</strong>: il testo non esce dal browser. L'analisi delle parti del discorso
+    invia il testo al servizio <strong>UDPipe</strong> dell'Università Carlo di Praga, e il collegamento a
+    Wikidata invia a <strong>Wikidata</strong> i nomi delle entità trovate. Non incollate testi riservati o dati
+    personali.
+  </div>
+
+  <h2>1. Il testo</h2>
+  <div class="row">
+    <label for="lang">Lingua:</label>
+    <select id="lang">
+      <option value="it" selected>italiano</option>
+      <option value="en">inglese</option>
+    </select>
+    <span class="muted">Esempi:</span>
+    <span id="examples"></span>
+  </div>
+  <textarea id="text" spellcheck="false" aria-label="Testo da analizzare"></textarea>
+  <div class="muted"><span id="count">0</span> caratteri. Per i testi lunghi l'analisi può richiedere qualche minuto.</div>
+
+  <h2>2. L'analisi</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="ner">Entità</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sent">Sentiment</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="pos">Parti del discorso</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="el">Collegamento a Wikidata</button>
+  </div>
+
+  <!-- ENTITÀ -->
+  <section class="panel active" id="panel-ner" role="tabpanel">
+    <div class="row">
+      <button class="primary" id="run-ner">Trova le entità</button>
+      <button id="csv-ner" disabled>Scarica CSV</button>
+    </div>
+    <details>
+      <summary>Come funziona</summary>
+      <p>Il modello è <a href="https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl" target="_blank" rel="noopener">bert-base-multilingual-cased-ner-hrl</a>
+      (Davlan Adelani), una rete BERT multilingue addestrata a riconoscere tre tipi di entità:
+      <strong>PER</strong> (persone), <strong>LOC</strong> (luoghi), <strong>ORG</strong> (organizzazioni).
+      Per l'italiano è stato addestrato su I-CAB, un corpus di articoli di giornale: funziona meglio sulle
+      notizie che sulla narrativa o sui testi antichi.</p>
+      <p>Il modello assegna un'etichetta a ogni <em>token</em> secondo lo schema BIO (<code>B-PER</code> = inizio di
+      un nome di persona, <code>I-PER</code> = continuazione). La pagina poi riunisce i token in entità. La prima
+      volta il browser scarica il modello (circa 180 MB); le volte successive lo trova in memoria.</p>
+    </details>
+    <div class="status" id="status-ner"></div>
+    <div class="output" id="out-ner"></div>
+  </section>
+
+  <!-- SENTIMENT -->
+  <section class="panel" id="panel-sent" role="tabpanel">
+    <div class="row">
+      <button class="primary" id="run-sent">Analizza il sentiment</button>
+      <button id="csv-sent" disabled>Scarica CSV</button>
+    </div>
+    <details>
+      <summary>Come funziona</summary>
+      <p>Il testo viene diviso in frasi e ogni frase riceve tre punteggi: <strong>positivo</strong>,
+      <strong>neutro</strong>, <strong>negativo</strong>, che sommati fanno 1. Il modello è
+      <a href="https://huggingface.co/lxyuan/distilbert-base-multilingual-cased-sentiments-student" target="_blank" rel="noopener">distilbert-base-multilingual-cased-sentiments-student</a>,
+      che copre dodici lingue tra cui l'italiano.</p>
+      <p>Un dettaglio importante: le etichette su cui ha imparato non le ha scritte una persona. Le ha prodotte
+      un altro modello, più grande, e questo modello più piccolo ha imparato a imitarlo (si chiama
+      <em>distillazione</em>). Gli errori del modello grande passano quindi anche a quello piccolo. La prima volta
+      il browser scarica il modello (circa 135 MB).</p>
+    </details>
+    <div class="status" id="status-sent"></div>
+    <div class="output" id="out-sent"></div>
+  </section>
+
+  <!-- POS -->
+  <section class="panel" id="panel-pos" role="tabpanel">
+    <div class="row">
+      <button class="primary" id="run-pos">Analizza parti del discorso e sintassi</button>
+      <button id="csv-pos" disabled>Scarica CoNLL-U</button>
+    </div>
+    <details>
+      <summary>Come funziona</summary>
+      <p>Il testo viene inviato a <a href="https://lindat.mff.cuni.cz/services/udpipe/" target="_blank" rel="noopener">UDPipe 2</a>,
+      lo stesso analizzatore della lezione L09, con il modello addestrato sul treebank
+      <strong>UD Italian-ISDT</strong> (o <strong>UD English-EWT</strong> per l'inglese). Per ogni parola
+      restituisce il <strong>lemma</strong>, la <strong>parte del discorso</strong> secondo le Universal
+      Dependencies, i <strong>tratti morfologici</strong> e la <strong>relazione sintattica</strong> con la parola
+      da cui dipende.</p>
+      <p>Le preposizioni articolate (<em>della</em>, <em>nel</em>) vengono divise in due parole sintattiche
+      (<em>di</em> + <em>la</em>, <em>in</em> + <em>il</em>): nella visualizzazione le trovate in un riquadro
+      tratteggiato. I modelli UDPipe sono distribuiti con licenza CC BY-NC-SA e il servizio può conservare i testi
+      inviati per migliorare i propri sistemi.</p>
+    </details>
+    <div class="status" id="status-pos"></div>
+    <div class="output" id="out-pos"></div>
+  </section>
+
+  <!-- ENTITY LINKING -->
+  <section class="panel" id="panel-el" role="tabpanel">
+    <div class="row">
+      <button class="primary" id="run-el">Collega le entità a Wikidata</button>
+      <button id="csv-el" disabled>Scarica CSV</button>
+    </div>
+    <details>
+      <summary>Come funziona</summary>
+      <p>Prima la pagina trova le entità (come nella scheda <em>Entità</em>), poi cerca ogni nome su
+      <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> e mostra fino a cinque
+      <strong>candidati</strong>, ciascuno con il suo identificativo (Q…) e la sua descrizione.</p>
+      <p>Il sistema sceglie sempre il <strong>primo candidato</strong>, cioè quello che Wikidata considera più
+      rilevante per quel nome. È la strategia più semplice possibile e non guarda il contesto: <em>Washington</em>
+      sarà quasi sempre la stessa voce, che si parli della città o della persona. Cliccando su un altro candidato
+      potete correggere la scelta; il file CSV conterrà la vostra correzione.</p>
+    </details>
+    <div class="status" id="status-el"></div>
+    <div class="output" id="out-el"></div>
+  </section>
+</main>
+
+<footer>
+  Laboratorio realizzato per il corso <a href="../">Abilità Informatiche 2026/27</a>, Università di Bologna.
+  Usa <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener">Transformers.js</a>,
+  <a href="https://lindat.mff.cuni.cz/services/udpipe/" target="_blank" rel="noopener">UDPipe 2</a> (ÚFAL, Univerzita Karlova)
+  e l'API di <a href="https://www.wikidata.org/w/api.php" target="_blank" rel="noopener">Wikidata</a>.
+</footer>
+
+<script type="module">
+// ---------------------------------------------------------------------------
+// Testi di esempio
+// ---------------------------------------------------------------------------
+const EXAMPLES = {
+  it: {
+    "Notizia": "Il 15 marzo l'Università di Bologna ha ospitato un convegno dedicato a Umberto Eco, nato ad Alessandria nel 1932. Hanno partecipato studiosi arrivati da Torino, da Parigi e dalla Columbia University di New York. Nel suo intervento la direttrice della Biblioteca Universitaria ha ricordato che Eco ha insegnato semiotica a Bologna per più di trent'anni e che Il nome della rosa è stato tradotto in decine di lingue.",
+    "Ambiguità": "La Fiorentina ha battuto la Roma per due a uno. Firenze festeggia fino a tarda notte.\nParis Hilton è arrivata ieri sera a Parigi.\nWashington firmò il trattato a Washington.\nGiorgio ha comprato una Ferrari rossa a Maranello.\nIl Mulino ha pubblicato un nuovo libro sul mulino di Pinocchio.",
+    "Recensioni": "Il ristorante è delizioso e il personale è gentilissimo.\nIl libro è noioso e troppo lungo.\nNon è affatto male.\nBellissimo, il treno è in ritardo di due ore: proprio quello che mi serviva.\nIl film dura tre ore.\nNon posso dire che non mi sia piaciuto.\nLa camera era piccola, ma la vista sul mare valeva il viaggio.",
+    "Pinocchio": "C'era una volta... – Un re! – diranno subito i miei piccoli lettori. – No, ragazzi, avete sbagliato. C'era una volta un pezzo di legno. Non era un legno di lusso, ma un semplice pezzo da catasta, di quelli che d'inverno si mettono nelle stufe e nei caminetti per accendere il fuoco e per riscaldare le stanze.",
+    "Ambiguità sintattica": "La vecchia porta la sbarra.\nHo visto un uomo con il binocolo.\nUna vecchia legge la regola."
+  },
+  en: {
+    "News": "On 15 March the University of Bologna hosted a conference on Umberto Eco, who was born in Alessandria in 1932. Scholars came from Turin, Paris and Columbia University in New York. The director of the University Library recalled that Eco taught semiotics in Bologna for more than thirty years.",
+    "Ambiguity": "Paris Hilton arrived in Paris last night.\nWashington signed the treaty in Washington.\nJordan visited Jordan with Apple executives.",
+    "Reviews": "The food was delicious and the staff were lovely.\nThe book is boring and far too long.\nNot bad at all.\nGreat, the train is two hours late. Just what I needed.\nThe film lasts three hours.",
+    "Pinocchio": "Centuries ago there lived... \"A king!\" my little readers will say immediately. No, children, you are mistaken. Once upon a time there was a piece of wood."
+  }
+};
+
+const $ = (id) => document.getElementById(id);
+const textEl = $("text"), langEl = $("lang");
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (x) => (x * 100).toFixed(0) + "%";
+
+function renderExamples() {
+  const box = $("examples");
+  box.innerHTML = "";
+  for (const [name, txt] of Object.entries(EXAMPLES[langEl.value])) {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.addEventListener("click", () => { textEl.value = txt; updateCount(); });
+    box.appendChild(b);
+    box.appendChild(document.createTextNode(" "));
+  }
+}
+function updateCount() { $("count").textContent = textEl.value.length.toLocaleString("it-IT"); }
+textEl.addEventListener("input", updateCount);
+langEl.addEventListener("change", renderExamples);
+renderExamples();
+textEl.value = EXAMPLES.it["Notizia"];
+updateCount();
+
+// Schede
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+  document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + t.dataset.tab));
+}));
+
+function setStatus(key, html, isError = false) {
+  const el = $("status-" + key);
+  el.innerHTML = html;
+  el.classList.toggle("error", isError);
+}
+
+function download(name, content, type = "text/csv") {
+  const blob = new Blob([content], { type: type + ";charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const csvCell = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+const toCSV = (rows) => "﻿" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
+
+// ---------------------------------------------------------------------------
+// Frasi
+// ---------------------------------------------------------------------------
+function splitSentences(text, lang) {
+  const out = [];
+  if (typeof Intl !== "undefined" && Intl.Segmenter) {
+    const seg = new Intl.Segmenter(lang, { granularity: "sentence" });
+    for (const s of seg.segment(text)) {
+      // un a capo chiude sempre la frase (utile per elenchi di recensioni)
+      let off = s.index;
+      for (const part of s.segment.split(/(\n+)/)) {
+        if (part.trim() && !/^\n+$/.test(part)) {
+          const lead = part.length - part.trimStart().length;
+          out.push({ text: part.trim(), start: off + lead });
+        }
+        off += part.length;
+      }
+    }
+  } else {
+    const re = /[^.!?\n]+[.!?]*/g;
+    let m;
+    while ((m = re.exec(text))) if (m[0].trim()) out.push({ text: m[0].trim(), start: m.index + (m[0].length - m[0].trimStart().length) });
+  }
+  return out;
+}
+function chunkSentences(sents, maxLen = 700) {
+  const chunks = [];
+  let cur = null;
+  for (const s of sents) {
+    const end = s.start + s.text.length;
+    if (cur && end - cur.start <= maxLen) cur.end = end;
+    else { cur = { start: s.start, end }; chunks.push(cur); }
+  }
+  return chunks;
+}
+
+// ---------------------------------------------------------------------------
+// Modelli (Transformers.js), caricati solo quando servono
+// ---------------------------------------------------------------------------
+const TJS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+const MODELS = {
+  ner: { task: "token-classification", id: "Xenova/bert-base-multilingual-cased-ner-hrl" },
+  sent: { task: "text-classification", id: "Xenova/distilbert-base-multilingual-cased-sentiments-student" }
+};
+const loaded = {};
+async function getPipeline(key, statusKey) {
+  if (loaded[key]) return loaded[key];
+  const { pipeline, env } = await import(TJS);
+  env.allowLocalModels = false;
+  const files = {};
+  loaded[key] = pipeline(MODELS[key].task, MODELS[key].id, {
+    dtype: "q8",
+    progress_callback: (p) => {
+      if (p.status === "progress" && p.total) {
+        files[p.file] = [p.loaded, p.total];
+        const tot = Object.values(files).reduce((a, [, t]) => a + t, 0);
+        const got = Object.values(files).reduce((a, [l]) => a + l, 0);
+        setStatus(statusKey, `Scarico il modello (solo la prima volta): <progress max="1" value="${got / tot}"></progress> ${(got / 1e6).toFixed(0)} di ${(tot / 1e6).toFixed(0)} MB`);
+      }
+    }
+  });
+  try { return await loaded[key]; }
+  catch (e) { delete loaded[key]; throw e; }
+}
+
+// ---------------------------------------------------------------------------
+// Entità
+// ---------------------------------------------------------------------------
+function groupTokens(tokens) {
+  const groups = [];
+  let cur = null;
+  for (const t of [...tokens].sort((a, b) => a.index - b.index)) {
+    const cont = t.word.startsWith("##");
+    const type = t.entity.replace(/^[BI]-/, "");
+    const isB = t.entity.startsWith("B-");
+    if (cur && t.index === cur.last + 1 && (cont || (!isB && type === cur.type))) {
+      cur.pieces.push(t.word); cur.scores.push(t.score); cur.last = t.index;
+    } else {
+      cur = { type, pieces: [t.word], scores: [t.score], last: t.index };
+      groups.push(cur);
+    }
+  }
+  return groups;
+}
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function piecesRegex(pieces) {
+  let re = "";
+  pieces.forEach((p, i) => {
+    const cont = p.startsWith("##");
+    const s = reEsc(cont ? p.slice(2) : p);
+    re += (i === 0 || cont) ? s : "\\s*" + s;
+  });
+  return new RegExp(re, "u");
+}
+const isWordChar = (c) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
+function alignGroups(groups, chunk, offset) {
+  const spans = [];
+  let cursor = 0;
+  for (const g of groups) {
+    if (g.pieces.some((p) => p.includes("[UNK]"))) continue;
+    const re = piecesRegex(g.pieces);
+    let m = re.exec(chunk.slice(cursor));
+    let base = cursor;
+    if (!m) { m = re.exec(chunk); base = 0; }
+    if (!m) continue;
+    let s = base + m.index, e = s + m[0].length;
+    while (isWordChar(chunk[s - 1])) s--;
+    while (isWordChar(chunk[e])) e++;
+    cursor = e;
+    const score = g.scores.reduce((a, b) => a + b, 0) / g.scores.length;
+    spans.push({ start: offset + s, end: offset + e, type: g.type, score });
+  }
+  return spans;
+}
+function mergeSpans(spans) {
+  spans.sort((a, b) => a.start - b.start);
+  const out = [];
+  for (const s of spans) {
+    const last = out[out.length - 1];
+    if (last && s.start < last.end) {
+      if (s.end > last.end) last.end = s.end;
+      continue;
+    }
+    out.push({ ...s });
+  }
+  return out;
+}
+async function findEntities(text, statusKey) {
+  const ner = await getPipeline("ner", statusKey);
+  const chunks = chunkSentences(splitSentences(text, langEl.value));
+  let spans = [];
+  for (let i = 0; i < chunks.length; i++) {
+    setStatus(statusKey, `Cerco le entità… (${i + 1} di ${chunks.length})`);
+    const c = chunks[i];
+    const piece = text.slice(c.start, c.end);
+    const tokens = await ner(piece);
+    spans = spans.concat(alignGroups(groupTokens(tokens), piece, c.start));
+  }
+  return mergeSpans(spans).map((s) => ({ ...s, text: text.slice(s.start, s.end) }));
+}
+const TYPE_NAMES = { PER: "persona", LOC: "luogo", ORG: "organizzazione", MISC: "altro", DATE: "data" };
+function renderAnnotated(text, spans) {
+  let html = "", pos = 0;
+  for (const s of spans) {
+    html += esc(text.slice(pos, s.start));
+    html += `<span class="ent ${s.type}" title="${TYPE_NAMES[s.type] || s.type} · confidenza ${pct(s.score)}">${esc(s.text)}<sub>${s.type}</sub></span>`;
+    pos = s.end;
+  }
+  return `<div class="annotated">${html}${esc(text.slice(pos))}</div>`;
+}
+const legend = `<div class="legend"><span class="ent PER">persona<sub>PER</sub></span><span class="ent LOC">luogo<sub>LOC</sub></span><span class="ent ORG">organizzazione<sub>ORG</sub></span></div>`;
+
+let lastNER = null;
+$("run-ner").addEventListener("click", async () => {
+  const text = textEl.value;
+  if (!text.trim()) return setStatus("ner", "Scrivete o incollate un testo.", true);
+  $("run-ner").disabled = true; $("out-ner").innerHTML = "";
+  try {
+    const spans = await findEntities(text, "ner");
+    lastNER = { text, spans };
+    const rows = spans.map((s) => `<tr><td>${esc(s.text)}</td><td>${s.type} (${TYPE_NAMES[s.type] || ""})</td><td>${pct(s.score)}</td></tr>`).join("");
+    $("out-ner").innerHTML = legend + renderAnnotated(text, spans) +
+      (spans.length ? `<table><thead><tr><th>Entità</th><th>Tipo</th><th>Confidenza media</th></tr></thead><tbody>${rows}</tbody></table>` : "");
+    setStatus("ner", `${spans.length} entità trovate. Passate il mouse su un'entità per vedere la confidenza del modello.`);
+    $("csv-ner").disabled = !spans.length;
+  } catch (e) {
+    console.error(e);
+    setStatus("ner", "Qualcosa non ha funzionato: " + esc(e.message || String(e)) + ". Controllate la connessione e riprovate.", true);
+  } finally { $("run-ner").disabled = false; }
+});
+$("csv-ner").addEventListener("click", () => {
+  if (!lastNER) return;
+  download("entita.csv", toCSV([["entita", "tipo", "inizio", "fine", "confidenza"],
+    ...lastNER.spans.map((s) => [s.text, s.type, s.start, s.end, s.score.toFixed(3)])]));
+});
+
+// ---------------------------------------------------------------------------
+// Sentiment
+// ---------------------------------------------------------------------------
+const SENT_IT = { positive: "positivo", neutral: "neutro", negative: "negativo" };
+let lastSent = null;
+$("run-sent").addEventListener("click", async () => {
+  const text = textEl.value;
+  if (!text.trim()) return setStatus("sent", "Scrivete o incollate un testo.", true);
+  $("run-sent").disabled = true; $("out-sent").innerHTML = "";
+  try {
+    const clf = await getPipeline("sent", "sent");
+    const sents = splitSentences(text, langEl.value);
+    const results = [];
+    for (let i = 0; i < sents.length; i++) {
+      setStatus("sent", `Analizzo le frasi… (${i + 1} di ${sents.length})`);
+      const r = await clf(sents[i].text, { top_k: 3 });
+      const sc = { positive: 0, neutral: 0, negative: 0 };
+      for (const x of (Array.isArray(r[0]) ? r[0] : r)) sc[x.label] = x.score;
+      const label = Object.entries(sc).sort((a, b) => b[1] - a[1])[0][0];
+      results.push({ text: sents[i].text, sc, label });
+    }
+    lastSent = results;
+    const avg = { positive: 0, neutral: 0, negative: 0 };
+    results.forEach((r) => { for (const k in avg) avg[k] += r.sc[k] / results.length; });
+    const bar = (sc) => `<div class="bar" title="positivo ${pct(sc.positive)} · neutro ${pct(sc.neutral)} · negativo ${pct(sc.negative)}"><span class="b-pos" style="width:${sc.positive * 100}%"></span><span class="b-neu" style="width:${sc.neutral * 100}%"></span><span class="b-neg" style="width:${sc.negative * 100}%"></span></div>`;
+    const rows = results.map((r) => `<tr><td>${esc(r.text)}</td><td class="lbl-${r.label}">${SENT_IT[r.label]}</td><td>${bar(r.sc)}</td><td>${pct(r.sc.positive)} / ${pct(r.sc.neutral)} / ${pct(r.sc.negative)}</td></tr>`).join("");
+    $("out-sent").innerHTML = `<div class="legend"><span><span class="bar" style="display:inline-flex;min-width:1rem;width:1rem"><span class="b-pos" style="width:100%"></span></span> positivo</span><span><span class="bar" style="display:inline-flex;min-width:1rem;width:1rem"><span class="b-neu" style="width:100%"></span></span> neutro</span><span><span class="bar" style="display:inline-flex;min-width:1rem;width:1rem"><span class="b-neg" style="width:100%"></span></span> negativo</span></div>` +
+      `<table><thead><tr><th>Frase</th><th>Etichetta</th><th>Punteggi</th><th>pos. / neu. / neg.</th></tr></thead><tbody>${rows}</tbody>` +
+      `<tfoot><tr><th>Media del testo</th><th></th><th>${bar(avg)}</th><th>${pct(avg.positive)} / ${pct(avg.neutral)} / ${pct(avg.negative)}</th></tr></tfoot></table>`;
+    setStatus("sent", results.length === 1 ? "1 frase analizzata." : `${results.length} frasi analizzate.`);
+    $("csv-sent").disabled = false;
+  } catch (e) {
+    console.error(e);
+    setStatus("sent", "Qualcosa non ha funzionato: " + esc(e.message || String(e)) + ". Controllate la connessione e riprovate.", true);
+  } finally { $("run-sent").disabled = false; }
+});
+$("csv-sent").addEventListener("click", () => {
+  if (!lastSent) return;
+  download("sentiment.csv", toCSV([["frase", "etichetta", "positivo", "neutro", "negativo"],
+    ...lastSent.map((r) => [r.text, SENT_IT[r.label], r.sc.positive.toFixed(3), r.sc.neutral.toFixed(3), r.sc.negative.toFixed(3)])]));
+});
+
+// ---------------------------------------------------------------------------
+// Parti del discorso (UDPipe)
+// ---------------------------------------------------------------------------
+const UPOS_IT = {
+  ADJ: "aggettivo", ADP: "preposizione", ADV: "avverbio", AUX: "ausiliare", CCONJ: "congiunzione coordinante",
+  DET: "determinante (articolo, possessivo…)", INTJ: "interiezione", NOUN: "nome comune", NUM: "numerale",
+  PART: "particella", PRON: "pronome", PROPN: "nome proprio", PUNCT: "punteggiatura",
+  SCONJ: "congiunzione subordinante", SYM: "simbolo", VERB: "verbo", X: "altro"
+};
+const UPOS_COLOR = {
+  NOUN: "#1f6fb5", PROPN: "#0b4f8a", VERB: "#c0392b", AUX: "#e07a5f", ADJ: "#2e8b57", ADV: "#7a9e2e",
+  DET: "#8e44ad", PRON: "#b8348a", ADP: "#c0570a", CCONJ: "#7f8c8d", SCONJ: "#7f8c8d", NUM: "#16a085",
+  PUNCT: "#bdc3c7", INTJ: "#d4a017", PART: "#95a5a6", SYM: "#95a5a6", X: "#95a5a6"
+};
+const UDPIPE = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
+const UD_MODEL = { it: "italian-isdt", en: "english-ewt" };
+
+function parseCoNLLU(conllu) {
+  const sentences = [];
+  let cur = null;
+  for (const line of conllu.split("\n")) {
+    if (line.startsWith("# text = ")) { cur = { text: line.slice(9), rows: [] }; sentences.push(cur); continue; }
+    if (!line.trim() || line.startsWith("#")) continue;
+    if (!cur) { cur = { text: "", rows: [] }; sentences.push(cur); }
+    const c = line.split("\t");
+    if (c.length < 10 || c[0].includes(".")) continue;
+    cur.rows.push({ id: c[0], form: c[1], lemma: c[2], upos: c[3], feats: c[5], head: c[6], deprel: c[7] });
+  }
+  return sentences;
+}
+function wordChip(r) {
+  const col = UPOS_COLOR[r.upos] || "#999";
+  return `<span class="w" style="border-bottom-color:${col}" title="${esc(UPOS_IT[r.upos] || r.upos)} · lemma: ${esc(r.lemma)}${r.feats !== "_" ? " · " + esc(r.feats) : ""}"><span class="f">${esc(r.form)}</span><span class="p" style="color:${col}">${r.upos}</span><span class="l">${esc(r.lemma)}</span></span>`;
+}
+function renderSentence(s) {
+  const byId = Object.fromEntries(s.rows.filter((r) => !r.id.includes("-")).map((r) => [r.id, r]));
+  let html = "", i = 0;
+  const rows = s.rows;
+  while (i < rows.length) {
+    const r = rows[i];
+    if (r.id.includes("-")) {
+      const [a, b] = r.id.split("-").map(Number);
+      const parts = rows.filter((x) => !x.id.includes("-") && +x.id >= a && +x.id <= b);
+      html += `<span class="mwt" title="forma unica divisa in ${parts.length} parole sintattiche"><span class="surface">${esc(r.form)}</span><span class="parts">${parts.map(wordChip).join("")}</span></span>`;
+      i += 1 + parts.length;
+    } else { html += wordChip(r); i++; }
+  }
+  const table = s.rows.map((r) => r.id.includes("-")
+    ? `<tr><td>${r.id}</td><td colspan="6"><em>${esc(r.form)}</em> = forma unica, divisa nelle righe seguenti</td></tr>`
+    : `<tr><td>${r.id}</td><td>${esc(r.form)}</td><td>${esc(r.lemma)}</td><td><strong style="color:${UPOS_COLOR[r.upos] || "inherit"}">${r.upos}</strong> <span class="muted">${esc(UPOS_IT[r.upos] || "")}</span></td><td><code>${esc(r.feats === "_" ? "" : r.feats.replace(/\|/g, " | "))}</code></td><td>${r.head === "0" ? "<em>radice</em>" : esc(byId[r.head]?.form || r.head) + " (" + r.head + ")"}</td><td><code>${esc(r.deprel)}</code></td></tr>`).join("");
+  return `<div class="sentence"><div class="words">${html}</div>
+    <details><summary>Tabella completa (lemma, tratti, dipendenze)</summary>
+    <table><thead><tr><th>#</th><th>Forma</th><th>Lemma</th><th>Parte del discorso</th><th>Tratti morfologici</th><th>Dipende da</th><th>Relazione</th></tr></thead><tbody>${table}</tbody></table></details></div>`;
+}
+let lastConllu = null;
+$("run-pos").addEventListener("click", async () => {
+  const text = textEl.value;
+  if (!text.trim()) return setStatus("pos", "Scrivete o incollate un testo.", true);
+  if (text.length > 20000) return setStatus("pos", "Il testo è troppo lungo per questa pagina (massimo 20.000 caratteri). Dividetelo in parti.", true);
+  $("run-pos").disabled = true; $("out-pos").innerHTML = "";
+  setStatus("pos", "Invio il testo a UDPipe…");
+  try {
+    const body = new URLSearchParams({ data: text, model: UD_MODEL[langEl.value], tokenizer: "", tagger: "", parser: "", output: "conllu" });
+    const res = await fetch(UDPIPE, { method: "POST", body });
+    if (!res.ok) throw new Error("il servizio ha risposto con il codice " + res.status);
+    const json = await res.json();
+    lastConllu = json.result;
+    const sents = parseCoNLLU(json.result);
+    const legendPos = Object.entries(UPOS_IT).map(([k, v]) => `<span><strong style="color:${UPOS_COLOR[k]}">${k}</strong> ${esc(v)}</span>`).join("");
+    $("out-pos").innerHTML = `<details><summary>Legenda delle parti del discorso</summary><div class="legend">${legendPos}</div></details>` + sents.map(renderSentence).join("");
+    setStatus("pos", `${sents.length} ${sents.length === 1 ? "frase" : "frasi"}, ${sents.reduce((a, s) => a + s.rows.filter((r) => !r.id.includes("-")).length, 0)} parole. Modello: <code>${esc(json.model)}</code>. Passate il mouse su una parola per i tratti morfologici.`);
+    $("csv-pos").disabled = false;
+  } catch (e) {
+    console.error(e);
+    setStatus("pos", "Non riesco a raggiungere UDPipe: " + esc(e.message || String(e)) + ". Il servizio potrebbe essere momentaneamente non disponibile: riprovate più tardi oppure usate la <a href='https://lindat.mff.cuni.cz/services/udpipe/' target='_blank' rel='noopener'>pagina di UDPipe</a>.", true);
+  } finally { $("run-pos").disabled = false; }
+});
+$("csv-pos").addEventListener("click", () => { if (lastConllu) download("analisi.conllu", lastConllu, "text/plain"); });
+
+// ---------------------------------------------------------------------------
+// Collegamento a Wikidata
+// ---------------------------------------------------------------------------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function searchWikidata(name, lang) {
+  const url = "https://www.wikidata.org/w/api.php?" + new URLSearchParams({
+    action: "wbsearchentities", search: name, language: lang, uselang: lang, type: "item",
+    limit: "5", format: "json", origin: "*"
+  });
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Wikidata ha risposto con il codice " + res.status);
+  const json = await res.json();
+  return (json.search || []).map((x) => ({ id: x.id, label: x.display?.label?.value || x.label || x.id,
+    description: x.display?.description?.value || x.description || "", url: x.concepturi }));
+}
+let lastEL = null;
+function renderEL() {
+  $("out-el").innerHTML = lastEL.map((e, i) => {
+    const items = e.candidates.length
+      ? e.candidates.map((c, j) => `<li class="${j === e.chosen ? "first" : ""}"><label><input type="radio" name="el-${i}" data-i="${i}" data-j="${j}" ${j === e.chosen ? "checked" : ""}> <a href="${c.url}" target="_blank" rel="noopener">${esc(c.label)}</a> <code>${c.id}</code> <span class="muted">${esc(c.description)}</span></label>${j === 0 ? '<span class="tagline">prima proposta</span>' : ""}</li>`).join("")
+      : "<li class='muted'>Nessun candidato trovato su Wikidata.</li>";
+    return `<div class="cand"><h3><span class="ent ${e.type}">${esc(e.text)}<sub>${e.type}</sub></span> <span class="muted">compare ${e.count} ${e.count === 1 ? "volta" : "volte"}</span></h3><ol>${items}</ol></div>`;
+  }).join("");
+  $("out-el").querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => {
+    lastEL[+r.dataset.i].chosen = +r.dataset.j;
+    renderEL();
+  }));
+}
+$("run-el").addEventListener("click", async () => {
+  const text = textEl.value;
+  if (!text.trim()) return setStatus("el", "Scrivete o incollate un testo.", true);
+  $("run-el").disabled = true; $("out-el").innerHTML = "";
+  try {
+    const spans = (lastNER && lastNER.text === text) ? lastNER.spans : await findEntities(text, "el");
+    lastNER = { text, spans };
+    const uniq = new Map();
+    for (const s of spans) {
+      const k = s.text + "|" + s.type;
+      if (!uniq.has(k)) uniq.set(k, { text: s.text, type: s.type, count: 0 });
+      uniq.get(k).count++;
+    }
+    const ents = [...uniq.values()];
+    for (let i = 0; i < ents.length; i++) {
+      setStatus("el", `Cerco su Wikidata… (${i + 1} di ${ents.length}): ${esc(ents[i].text)}`);
+      ents[i].candidates = await searchWikidata(ents[i].text, langEl.value);
+      ents[i].chosen = ents[i].candidates.length ? 0 : -1;
+      await sleep(150);
+    }
+    lastEL = ents;
+    renderEL();
+    setStatus("el", ents.length ? `${ents.length} entità diverse cercate su Wikidata. Il sistema sceglie sempre la prima proposta: controllate se è quella giusta.` : "Nessuna entità trovata nel testo.");
+    $("csv-el").disabled = !ents.length;
+  } catch (e) {
+    console.error(e);
+    setStatus("el", "Qualcosa non ha funzionato: " + esc(e.message || String(e)) + ". Controllate la connessione e riprovate.", true);
+  } finally { $("run-el").disabled = false; }
+});
+$("csv-el").addEventListener("click", () => {
+  if (!lastEL) return;
+  download("collegamenti-wikidata.csv", toCSV([["entita", "tipo", "occorrenze", "wikidata_id", "etichetta", "descrizione", "scelta_modificata"],
+    ...lastEL.map((e) => { const c = e.candidates[e.chosen] || {}; return [e.text, e.type, e.count, c.id || "", c.label || "", c.description || "", e.chosen > 0 ? "sì" : "no"]; })]));
+});
+
+// Funzioni esposte per i test
+window.__nlp = { splitSentences, chunkSentences, groupTokens, alignGroups, mergeSpans, parseCoNLLU, renderSentence };
+</script>
+</body>
+</html>
