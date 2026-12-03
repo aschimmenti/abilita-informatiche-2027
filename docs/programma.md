@@ -97,10 +97,11 @@ L'esperimento Georgetown-IBM (1954) e il rapporto ALPAC (1966). Traduzione basat
 neurale. Il significato come vicinanza: i *word embeddings*. Il bias nella traduzione automatica, in
 particolare quello di genere. Che cosa cambia per chi traduce di mestiere.
 
-### L11 · NLP al servizio della ricerca :material-laptop:
-Corpora di riferimento e Sketch Engine. Riconoscimento di entità, analisi del *sentiment*, *topic
-modelling*. Lingue con poche risorse e disuguaglianze tra lingue nel NLP. Mini-esercizio su una vostra
-domanda di ricerca.
+### L11 · Natural Language Processing nella pratica :material-laptop:
+Classificare, etichettare, collegare, raggruppare. Dati annotati, *gold standard*, precisione e richiamo.
+Riconoscimento delle entità e collegamento a Wikidata, analisi del *sentiment*, *topic modelling*. Quanto
+ci si può fidare di un'etichetta assegnata da una macchina. Esercitazione con il
+[Laboratorio NLP](laboratorio-nlp/index.html) del corso e con Voyant Tools.
 
 ---
 

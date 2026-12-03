@@ -12,7 +12,7 @@
 | L08 | [Laboratorio: costruire e pubblicare una pagina web](08-laboratorio-pagina-web.md) | B Internet e Web | online | ✅ con slide |
 | L09 | [Il linguaggio come dato](09-linguaggio-come-dato.md) | C NLP | online | ✅ con slide |
 | L10 | [Dalle regole alla statistica: la traduzione automatica](10-traduzione-automatica.md) | C NLP | online | ✅ con slide |
-| L11 | NLP al servizio della ricerca | C NLP | online | in preparazione |
+| L11 | [Natural Language Processing nella pratica](11-nlp-nella-pratica.md) | C NLP | online | ✅ con slide |
 | L12 | Che cos'è l'intelligenza artificiale | D AI e LLM | online | in preparazione |
 | L13 | Come funziona un Large Language Model | D AI e LLM | online | in preparazione |
 | L14 | Usare l'AI senza esserne sopraffatti | D AI e LLM | online | in preparazione |

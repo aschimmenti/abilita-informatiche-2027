@@ -95,6 +95,8 @@ nav:
       - "Blocco C · Natural Language Processing":
           - "L09 · Il linguaggio come dato": lezioni/09-linguaggio-come-dato.md
           - "L10 · La traduzione automatica": lezioni/10-traduzione-automatica.md
+          - "L11 · NLP nella pratica": lezioni/11-nlp-nella-pratica.md
+  - "Laboratorio NLP": laboratorio-nlp/index.html
   - Risorse:
       - Letture e materiali: letture.md
       - Glossario: glossario.md
