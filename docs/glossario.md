@@ -28,6 +28,9 @@ Proprietà di un'espressione che ammette più interpretazioni (lessicale, sintat
 ### Analisi a dipendenze
 Analisi sintattica che collega ogni parola di una frase a quella da cui dipende, con una relazione etichettata (soggetto, oggetto…). → L09
 
+### Analisi del sentiment
+In inglese *sentiment analysis*. Stima dell'atteggiamento espresso in un testo: di solito la polarità (positiva, negativa, neutra), a volte l'intensità o le emozioni. Si fa con un lessico di parole valutative o con un modello addestrato su testi annotati. → L11
+
 ### Analogico / digitale
 Una rappresentazione **analogica** varia in modo continuo, come il fenomeno che rappresenta (il solco
 di un vinile). Una rappresentazione **digitale** è fatta di valori discreti, cioè numeri separati
@@ -173,6 +176,9 @@ nuocere). → L07
 "Lettura a distanza". Approccio proposto da Franco Moretti: studiare la letteratura analizzando con
 metodi quantitativi grandi quantità di testi, invece di leggerne da vicino pochi. → L01
 
+### Distillazione
+Tecnica con cui un modello più piccolo impara a imitare le risposte di un modello più grande, invece di imparare da etichette scritte da persone. Produce modelli leggeri, che però ereditano gli errori del modello di partenza. → L11
+
 ### Divario digitale
 In inglese *digital divide*. Le disuguaglianze nell'uso delle tecnologie digitali tra paesi, territori,
 generi, età e gruppi sociali. Si distinguono un divario di accesso, uno di competenze e uno nei
@@ -196,6 +202,9 @@ libro, dataset), composto da un prefisso che inizia con `10.` e da un suffisso. 
 Insieme di quindici elementi di base per descrivere una risorsa (titolo, creatore, soggetto,
 descrizione, editore, contributore, data, tipo, formato, identificativo, fonte, lingua, relazione,
 copertura, diritti). È uno degli standard di metadati più diffusi. → L05
+
+### Entity linking
+In italiano *collegamento delle entità*. Associazione di un nome trovato in un testo a una voce di una base di conoscenza, per esempio un identificativo Q di Wikidata. Avviene in due fasi: la ricerca dei candidati e la disambiguazione. Le entità senza una voce corrispondente si dicono NIL. → L11
 
 ### Esadecimale
 Sistema di numerazione in base 16, che usa le cifre da 0 a 9 e le lettere da A a F. Ogni cifra
@@ -222,6 +231,9 @@ Servizio gratuito di GitHub che pubblica come sito web i file di un repository. 
 ### Glifo
 La forma grafica concreta con cui un carattere viene disegnato. La stessa lettera ha glifi diversi in
 caratteri tipografici diversi; il file contiene i caratteri, il font fornisce i glifi. → L02
+
+### Gold standard
+Insieme di testi annotati a mano con cura, secondo linee guida esplicite, usato per addestrare e soprattutto per valutare i sistemi automatici. Quando le annotazioni sono prodotte in modo automatico o semiautomatico e controllate solo in parte si parla di *silver standard*. → L11
 
 ### Grafo
 Struttura dati composta da nodi collegati da archi, senza vincoli gerarchici. Gli archi possono avere
@@ -318,6 +330,9 @@ Regolarità per cui la frequenza di una parola è circa inversamente proporziona
 ### Lemma
 La forma di citazione di una parola, quella che si trova nel dizionario (*vedere* per *vidi*,
 *visto*, *vedranno*). → L01
+
+### Lessico di sentiment
+Elenco di parole a cui è associato un punteggio positivo o negativo. Un sistema basato su un lessico somma i punteggi delle parole di una frase: è trasparente, ma non vede la negazione, l'ironia e i cambi di significato tra domini. → L11
 
 ### Lettura laterale
 Strategia di verifica delle fonti usata dai *fact-checker* professionisti: invece di analizzare a fondo
@@ -422,6 +437,9 @@ rosso, verde e blu (RGB). → L02
 ### Post-editing
 Revisione e correzione, da parte di un traduttore, di un testo prodotto dalla traduzione automatica. Può essere leggero (testo comprensibile e corretto nel contenuto) o completo (qualità di una traduzione umana). → L10
 
+### Precisione e richiamo
+Le due misure principali per valutare un sistema che trova qualcosa in un testo. La precisione è la quota di risultati corretti tra quelli trovati; il richiamo (*recall*) è la quota di casi trovati tra quelli che c'erano da trovare. La F1 le combina in un solo numero. → L11
+
 ### Programma
 Algoritmo scritto in un linguaggio di programmazione, in modo che un computer possa eseguirlo. → L04
 
@@ -457,6 +475,9 @@ permette di identificare e ritrovare un documento citato. → L05
 ### Router
 Dispositivo che collega reti diverse e smista i pacchetti, scegliendo per ciascuno il collegamento
 successivo verso la destinazione. → L06
+
+### Schema BIO
+Modo di etichettare le entità parola per parola: B (*begin*) per la prima parola di un'entità, I (*inside*) per le successive, O (*outside*) per le parole che non fanno parte di nessuna entità. → L11
 
 ### Sistema binario
 Sistema di numerazione posizionale in base 2, che usa le sole cifre 0 e 1. Ogni posizione vale il doppio
@@ -519,6 +540,9 @@ Unità minima in cui viene diviso un testo: parole, numeri, segni di punteggiatu
 
 ### Tokenizzazione
 Divisione di un testo in token. → L09
+
+### Topic modelling
+Famiglia di metodi che cercano in una raccolta di documenti gruppi di parole che ricorrono insieme (topic) e descrivono ogni documento come una miscela di topic. Il metodo più diffuso è la LDA (*Latent Dirichlet Allocation*). I nomi dei topic li assegna chi interpreta i risultati. → L11
 
 ### Traduzione automatica
 In inglese *machine translation* (MT). Traduzione di un testo da una lingua all'altra eseguita da un programma. Si distinguono tre grandi approcci: basato su regole, statistico, neurale. → L10
