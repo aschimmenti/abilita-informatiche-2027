@@ -1,0 +1,3419 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Corso di idoneità per le lauree magistrali di area linguistica e letteraria — Università di Bologna">
+      
+      
+        <meta name="author" content="Andrea Schimmenti">
+      
+      
+        <link rel="canonical" href="https://aschimmenti.github.io/abilita-informatiche-2027/lezioni/10-traduzione-automatica/">
+      
+      
+        <link rel="prev" href="../09-linguaggio-come-dato/">
+      
+      
+        <link rel="next" href="../11-nlp-nella-pratica/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>L10 · La traduzione automatica - Abilità Informatiche 2026/27</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Atkinson Hyperlegible";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#l10-dalle-regole-alla-statistica-la-traduzione-automatica" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-header__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Abilità Informatiche 2026/27
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L10 · La traduzione automatica
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema scuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tema scuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema chiaro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tema chiaro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../info/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Il corso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Lezioni
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../laboratorio-nlp/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Laboratorio NLP
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../letture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Risorse
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-nav__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Abilità Informatiche 2026/27
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il corso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il corso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informazioni ed esame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lezioni
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lezioni
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco A · Fondamenti
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco A · Fondamenti
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-dati-e-macchine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L01 · Dati e macchine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-rappresentazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02 · Come si rappresenta l'informazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-strutturare-i-dati/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03 · Strutturare i dati
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-algoritmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L04 · Algoritmi e pensiero computazionale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bibliografia-e-zotero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L05 · Bibliografia e Zotero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco B · Internet e Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco B · Internet e Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L06 · Internet: la rete delle reti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-web-e-societa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L07 · Il Web e la società
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-laboratorio-pagina-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L08 · Laboratorio: una pagina web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco C · Natural Language Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco C · Natural Language Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-linguaggio-come-dato/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L09 · Il linguaggio come dato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10 · La traduzione automatica
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10 · La traduzione automatica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-il-sogno-della-traduzione-automatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Il sogno della traduzione automatica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Il sogno della traduzione automatica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-memorandum-di-weaver-1949" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il memorandum di Weaver (1949)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesperimento-georgetown-ibm-1954" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'esperimento Georgetown-IBM (1954)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-rapporto-alpac-1966" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il rapporto ALPAC (1966)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-la-traduzione-basata-su-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La traduzione basata su regole
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. La traduzione basata su regole">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dizionari-e-grammatiche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dizionari e grammatiche
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-triangolo-di-vauquois" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il triangolo di Vauquois
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dalle-regole-alla-probabilita-le-catene-di-markov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dalle regole alla probabilità: le catene di Markov
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Dalle regole alla probabilità: le catene di Markov">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#markov-legge-puskin-1913" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markov legge Puškin (1913)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shannon-e-le-parole-1948" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shannon e le parole (1948)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-modelli-a-n-grammi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I modelli a n-grammi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-limiti-degli-n-grammi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I limiti degli n-grammi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-la-traduzione-statistica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. La traduzione statistica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. La traduzione statistica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imparare-dai-testi-gia-tradotti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imparare dai testi già tradotti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-modelli-invece-di-molte-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due modelli invece di molte regole
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-funzionava-e-che-cosa-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa funzionava e che cosa no
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-il-significato-come-vicinanza-i-word-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Il significato come vicinanza: i word embeddings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Il significato come vicinanza: i word embeddings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lipotesi-distribuzionale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'ipotesi distribuzionale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dalle-parole-ai-numeri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dalle parole ai numeri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word2vec-2013" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        word2vec (2013)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-esempi-vicini-e-mappe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due esempi: vicini e mappe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-analogie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le analogie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-cambia-per-la-traduzione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa cambia per la traduzione
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-la-traduzione-neurale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. La traduzione neurale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. La traduzione neurale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codificare-e-decodificare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codificare e decodificare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piu-fluida-ma-non-sempre-piu-fedele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Più fluida, ma non sempre più fedele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-il-bias-di-genere-nella-traduzione-automatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Il bias di genere nella traduzione automatica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Il bias di genere nella traduzione automatica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-problema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il problema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#da-dove-viene-il-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Da dove viene il bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-puo-fare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si può fare
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-che-cosa-cambia-per-chi-traduce-di-mestiere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Che cosa cambia per chi traduce di mestiere
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Che cosa cambia per chi traduce di mestiere">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dagli-strumenti-di-supporto-al-post-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dagli strumenti di supporto al post-editing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-machine-translation-literacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La machine translation literacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-nlp-nella-pratica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L11 · NLP nella pratica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-intelligenza-artificiale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L12 · Che cos'è l'intelligenza artificiale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../laboratorio-nlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratorio NLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risorse
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Risorse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../letture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letture e materiali
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-il-sogno-della-traduzione-automatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Il sogno della traduzione automatica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Il sogno della traduzione automatica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-memorandum-di-weaver-1949" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il memorandum di Weaver (1949)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesperimento-georgetown-ibm-1954" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'esperimento Georgetown-IBM (1954)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-rapporto-alpac-1966" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il rapporto ALPAC (1966)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-la-traduzione-basata-su-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La traduzione basata su regole
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. La traduzione basata su regole">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dizionari-e-grammatiche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dizionari e grammatiche
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-triangolo-di-vauquois" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il triangolo di Vauquois
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dalle-regole-alla-probabilita-le-catene-di-markov" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dalle regole alla probabilità: le catene di Markov
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Dalle regole alla probabilità: le catene di Markov">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#markov-legge-puskin-1913" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markov legge Puškin (1913)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shannon-e-le-parole-1948" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shannon e le parole (1948)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-modelli-a-n-grammi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I modelli a n-grammi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-limiti-degli-n-grammi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I limiti degli n-grammi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-la-traduzione-statistica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. La traduzione statistica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. La traduzione statistica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imparare-dai-testi-gia-tradotti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imparare dai testi già tradotti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-modelli-invece-di-molte-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due modelli invece di molte regole
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-funzionava-e-che-cosa-no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa funzionava e che cosa no
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-il-significato-come-vicinanza-i-word-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Il significato come vicinanza: i word embeddings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Il significato come vicinanza: i word embeddings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lipotesi-distribuzionale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'ipotesi distribuzionale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dalle-parole-ai-numeri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dalle parole ai numeri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word2vec-2013" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        word2vec (2013)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-esempi-vicini-e-mappe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due esempi: vicini e mappe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-analogie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le analogie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-cambia-per-la-traduzione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa cambia per la traduzione
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-la-traduzione-neurale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. La traduzione neurale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. La traduzione neurale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#codificare-e-decodificare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codificare e decodificare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piu-fluida-ma-non-sempre-piu-fedele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Più fluida, ma non sempre più fedele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-il-bias-di-genere-nella-traduzione-automatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Il bias di genere nella traduzione automatica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Il bias di genere nella traduzione automatica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-problema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il problema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#da-dove-viene-il-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Da dove viene il bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-puo-fare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si può fare
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-che-cosa-cambia-per-chi-traduce-di-mestiere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Che cosa cambia per chi traduce di mestiere
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Che cosa cambia per chi traduce di mestiere">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dagli-strumenti-di-supporto-al-post-editing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dagli strumenti di supporto al post-editing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-machine-translation-literacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La machine translation literacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="l10-dalle-regole-alla-statistica-la-traduzione-automatica">L10 · Dalle regole alla statistica: la traduzione automatica<a class="headerlink" href="#l10-dalle-regole-alla-statistica-la-traduzione-automatica" title="Permanent link">&para;</a></h1>
+<p class="meta">Online · 2 ore · Blocco C — Natural Language Processing</p>
+
+<div class="admonition abstract">
+<p class="admonition-title">In sintesi</p>
+<p>La traduzione automatica è il più antico problema del NLP e anche il filo che tiene insieme questa
+lezione. Partiamo dal 1954, quando un computer IBM tradusse sessanta frasi dal russo all'inglese e
+sembrò che il problema fosse quasi risolto, e dal 1966, quando un rapporto del governo statunitense
+concluse il contrario. Vediamo come funzionavano i primi sistemi, basati su <strong>dizionari e regole</strong>
+scritte a mano, e perché si è passati alla <strong>statistica</strong>: prima un'idea di inizio Novecento, la
+<strong>catena di Markov</strong>, che permette di calcolare quanto è probabile una sequenza di parole; poi la
+<strong>traduzione statistica</strong>, che impara da milioni di frasi già tradotte. Da lì passiamo ai <strong>word
+embeddings</strong> e a <strong>word2vec</strong>, il modo in cui una macchina rappresenta il significato di una parola
+come una posizione in uno spazio, e alla <strong>traduzione neurale</strong> che usiamo oggi. Chiudiamo con il
+<strong>bias di genere</strong> nella traduzione automatica e con quello che cambia per chi traduce di mestiere.</p>
+</div>
+<div class="slides-embed">
+  <iframe src="../../slides/L10.html" title="Slide della lezione 10" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="slides-links">
+  <a class="md-button" href="../../slides/L10.html" target="_blank" rel="noopener">Slide a schermo intero</a>
+  <a class="md-button" href="../../slides/L10.pdf" target="_blank" rel="noopener">Slide in PDF</a>
+</p>
+
+<h2 id="obiettivi">Obiettivi<a class="headerlink" href="#obiettivi" title="Permanent link">&para;</a></h2>
+<p>Alla fine della lezione saprete:</p>
+<ul>
+<li>raccontare le tappe principali della storia della traduzione automatica, dall'esperimento
+  <strong>Georgetown-IBM</strong> (1954) al <strong>rapporto ALPAC</strong> (1966) fino ai sistemi di oggi;</li>
+<li>distinguere la traduzione <strong>basata su regole</strong>, <strong>statistica</strong> e <strong>neurale</strong>, e leggere il
+  <strong>triangolo di Vauquois</strong>;</li>
+<li>spiegare a grandi linee che cos'è una <strong>catena di Markov</strong> e come un <strong>modello a <em>n</em>-grammi</strong>
+  calcola la probabilità della parola successiva;</li>
+<li>spiegare a che cosa servono i <strong>corpora paralleli</strong> e l'<strong>allineamento</strong> nella traduzione statistica;</li>
+<li>descrivere l'<strong>ipotesi distribuzionale</strong> e il funzionamento di <strong>word2vec</strong>, e interpretare vicinanze
+  e analogie tra vettori di parole;</li>
+<li>riconoscere il <strong>bias di genere</strong> nella traduzione dall'inglese all'italiano e collegarlo ai dati di
+  addestramento;</li>
+<li>descrivere che cosa sono il <strong>post-editing</strong> e la <em>machine translation literacy</em>.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">I dati che usiamo</p>
+<p>Gli esempi sui modelli di Markov sono calcolati da noi sui due treebank della L09, <strong>UD
+Italian-ISDT</strong> e <strong>UD English-EWT</strong>. Gli esempi su word2vec usano i vettori pubblicati da Google nel
+2013, addestrati su circa cento miliardi di parole di notizie in inglese, nella versione ridotta a
+circa 44.000 parole distribuita con la libreria NLTK. Per l'italiano non esiste una versione
+altrettanto comoda da scaricare, ma i principi sono gli stessi.</p>
+</div>
+<hr />
+<h2 id="1-il-sogno-della-traduzione-automatica">1. Il sogno della traduzione automatica<a class="headerlink" href="#1-il-sogno-della-traduzione-automatica" title="Permanent link">&para;</a></h2>
+<h3 id="il-memorandum-di-weaver-1949">Il memorandum di Weaver (1949)<a class="headerlink" href="#il-memorandum-di-weaver-1949" title="Permanent link">&para;</a></h3>
+<p>L'idea di far tradurre una macchina nasce subito dopo la Seconda guerra mondiale, negli stessi anni dei
+primi computer (L01). Nel 1949 il matematico statunitense Warren Weaver fece circolare un memorandum
+intitolato semplicemente <em>Translation</em>. Weaver veniva dal mondo della crittografia, che durante la
+guerra aveva usato le prime macchine calcolatrici per decifrare i messaggi nemici, e proponeva di
+guardare a un testo in russo come a un testo in inglese cifrato con un codice sconosciuto: tradurre
+sarebbe stato come decifrare. Nello stesso memorandum Weaver osservava che il significato di una parola
+spesso si capisce guardando le parole vicine, un'intuizione che ritroveremo nella sezione 5.</p>
+<h3 id="lesperimento-georgetown-ibm-1954">L'esperimento Georgetown-IBM (1954)<a class="headerlink" href="#lesperimento-georgetown-ibm-1954" title="Permanent link">&para;</a></h3>
+<p>Il 7 gennaio 1954, a New York, l'Università di Georgetown e IBM presentarono alla stampa la prima
+dimostrazione pubblica di traduzione automatica. Un IBM 701, il primo computer scientifico prodotto in
+serie da IBM, tradusse in inglese più di sessanta frasi russe, scritte in caratteri latini e perforate
+su schede da un'operatrice che non conosceva il russo.</p>
+<p>Il sistema era molto piccolo:</p>
+<ul>
+<li>un dizionario di <strong>250 voci</strong> (radici e desinenze), su argomenti di chimica, politica, diritto,
+  matematica e affari militari;</li>
+<li><strong>sei regole</strong> grammaticali, per esempio per cambiare l'ordine di due parole o per scegliere tra due
+  traduzioni possibili guardando la parola successiva.</li>
+</ul>
+<p>Le frasi erano state scelte con cura perché il sistema funzionasse, e molte operazioni erano pensate per
+parole e frasi specifiche. La dimostrazione ebbe un'enorme eco sui giornali e i suoi autori
+dichiararono che entro tre o cinque anni la traduzione automatica sarebbe stata un problema risolto. Il
+governo statunitense, in piena guerra fredda e interessato a leggere la letteratura scientifica
+sovietica, finanziò la ricerca per oltre un decennio (Hutchins, 2004).</p>
+<h3 id="il-rapporto-alpac-1966">Il rapporto ALPAC (1966)<a class="headerlink" href="#il-rapporto-alpac-1966" title="Permanent link">&para;</a></h3>
+<p>Nel 1964 il governo statunitense incaricò un comitato di esperti, l'<em>Automatic Language Processing
+Advisory Committee</em> (ALPAC), presieduto dall'ingegnere John R. Pierce, di valutare i risultati. Il
+rapporto, pubblicato nel 1966, fu molto severo: la traduzione automatica era più lenta, meno accurata e
+più costosa della traduzione umana, i testi prodotti andavano comunque corretti da un traduttore, e non
+c'era alcuna prospettiva di una traduzione automatica utile a breve termine. Il comitato consigliava di
+investire piuttosto negli strumenti di supporto ai traduttori (dizionari elettronici, glossari) e nella
+ricerca di base sulla linguistica computazionale.</p>
+<p>I finanziamenti negli Stati Uniti crollarono per circa vent'anni. La ricerca continuò soprattutto in
+Europa, in Canada e in Giappone, con un obiettivo più modesto: sistemi pensati per un dominio ristretto
+e per testi molto regolari.</p>
+<div class="admonition note">
+<p class="admonition-title">Due successi in domini ristretti</p>
+<p>Il sistema canadese <strong>METEO</strong> tradusse dall'inglese al francese i bollettini meteorologici
+dalla fine degli anni Settanta all'inizio degli anni Duemila: un linguaggio ripetitivo, un
+vocabolario limitato, frasi brevi. Il sistema <strong>Systran</strong>, nato negli anni Sessanta proprio per il
+russo, fu adottato nel 1976 dalla Commissione europea, che lo ha usato per decenni per le traduzioni
+di servizio tra le lingue comunitarie.</p>
+</div>
+<hr />
+<h2 id="2-la-traduzione-basata-su-regole">2. La traduzione basata su regole<a class="headerlink" href="#2-la-traduzione-basata-su-regole" title="Permanent link">&para;</a></h2>
+<h3 id="dizionari-e-grammatiche">Dizionari e grammatiche<a class="headerlink" href="#dizionari-e-grammatiche" title="Permanent link">&para;</a></h3>
+<p>I sistemi costruiti tra gli anni Cinquanta e gli anni Ottanta si chiamano oggi <strong>sistemi basati su
+regole</strong> (in inglese <em>rule-based machine translation</em>, RBMT). Funzionano con due ingredienti scritti a
+mano da linguisti e programmatori:</p>
+<ul>
+<li>un <strong>dizionario bilingue</strong>, che per ogni parola della lingua di partenza indica le traduzioni possibili
+  e le informazioni grammaticali (genere, numero, classe del verbo…);</li>
+<li>un insieme di <strong>regole</strong> che descrivono come analizzare la frase di partenza e come costruire quella
+  di arrivo.</li>
+</ul>
+<p>Vediamo come un sistema di questo tipo potrebbe tradurre <em>the white house</em> in italiano. Il dizionario
+dice che <em>the</em> è un articolo, <em>white</em> un aggettivo (→ <em>bianco</em>), <em>house</em> un nome femminile (→ <em>casa</em>).
+Servono almeno tre regole:</p>
+<ol>
+<li>in italiano l'aggettivo di colore segue il nome: <code>ART AGG NOME</code> → <code>ART NOME AGG</code>;</li>
+<li>l'articolo si accorda con il nome: <em>casa</em> è femminile singolare, quindi <em>the</em> → <em>la</em>;</li>
+<li>l'aggettivo si accorda con il nome: <em>bianco</em> → <em>bianca</em>.</li>
+</ol>
+<p>Risultato: <em>la casa bianca</em>. Ma la prima regola ha subito delle eccezioni (<em>a good idea</em> → <em>una buona
+idea</em>, non <em>un'idea buona</em>; <em>a poor man</em> → <em>un pover'uomo</em> oppure <em>un uomo povero</em>, con significati
+diversi), e ogni eccezione richiede una regola nuova. È lo stesso problema che abbiamo incontrato nella
+L04 scrivendo un algoritmo per il plurale: le lingue naturali hanno troppe eccezioni per essere
+descritte completamente a mano. A questo si aggiunge l'ambiguità della L09: per tradurre <em>bank</em> bisogna
+decidere se è una banca o una riva, e una regola che lo faccia deve conoscere il contesto.</p>
+<h3 id="il-triangolo-di-vauquois">Il triangolo di Vauquois<a class="headerlink" href="#il-triangolo-di-vauquois" title="Permanent link">&para;</a></h3>
+<p>Nel 1968 il linguista francese Bernard Vauquois propose uno schema, diventato classico, per descrivere
+le diverse strategie dei sistemi basati su regole.</p>
+<figure>
+<p><img alt="Il triangolo di Vauquois, con i livelli di analisi e di generazione" loading="lazy" src="../../assets/img/L10/vauquois-it.png" width="760" /></p>
+<figcaption>Il triangolo di Vauquois. A sinistra si sale analizzando il testo di partenza, a destra si
+scende generando il testo di arrivo. Rielaborazione nostra.</figcaption>
+</figure>
+<ul>
+<li>La <strong>traduzione diretta</strong>, alla base del triangolo, passa da una lingua all'altra quasi parola per
+  parola, con poche regole di riordinamento. Era la strategia dell'esperimento Georgetown-IBM.</li>
+<li>La <strong>traduzione per trasferimento</strong> analizza la frase di partenza fino a un certo livello (per esempio
+  l'albero sintattico, come quelli della L09), trasforma questa struttura in una struttura della lingua
+  di arrivo e da lì genera la frase. Servono un'analisi per ogni lingua di partenza, una generazione per
+  ogni lingua di arrivo e regole di trasferimento per ogni <strong>coppia</strong> di lingue.</li>
+<li>La <strong>traduzione per interlingua</strong>, in cima al triangolo, analizza il testo fino a una rappresentazione
+  del significato indipendente da qualunque lingua, e da quella genera la traduzione. Con un'interlingua
+  basterebbero un'analisi e una generazione per lingua, senza regole per le singole coppie; il
+  problema è che nessuno è mai riuscito a costruire una rappresentazione del significato davvero
+  completa e neutrale.</li>
+</ul>
+<p>I sistemi basati su regole hanno pregi reali: sono <strong>prevedibili</strong>, perché si può sempre risalire alla
+regola che ha prodotto un errore, e non hanno bisogno di grandi quantità di testi. Per questo si usano
+ancora per alcune coppie di lingue molto vicine o con poche risorse. Il loro limite è il costo: ogni
+regola va scritta, verificata e mantenuta da esperti, e il numero delle regole cresce senza fine.</p>
+<hr />
+<h2 id="3-dalle-regole-alla-probabilita-le-catene-di-markov">3. Dalle regole alla probabilità: le catene di Markov<a class="headerlink" href="#3-dalle-regole-alla-probabilita-le-catene-di-markov" title="Permanent link">&para;</a></h2>
+<h3 id="markov-legge-puskin-1913">Markov legge Puškin (1913)<a class="headerlink" href="#markov-legge-puskin-1913" title="Permanent link">&para;</a></h3>
+<p>Per capire che cosa cambia con la statistica bisogna fare un passo indietro, al 1913. Il matematico
+russo Andrej Markov voleva dimostrare che il calcolo delle probabilità si può applicare anche a eventi
+che dipendono l'uno dall'altro, e non solo a eventi indipendenti come i lanci di una moneta. Come
+esempio scelse un testo letterario: le prime 20.000 lettere dell'<em>Evgenij Onegin</em> di Puškin. Le
+classificò una per una come vocali o consonanti e contò quante volte una vocale era seguita da un'altra
+vocale e quante volte da una consonante. Scoprì che la probabilità di trovare una vocale dipende molto
+dalla lettera precedente: dopo una consonante una vocale è molto più probabile che dopo un'altra vocale.</p>
+<p>Il modello che ne ricavò si chiama oggi <strong>catena di Markov</strong>: una sequenza di eventi in cui la
+probabilità di ciascun evento dipende <strong>soltanto da quello immediatamente precedente</strong> (o da un numero
+fisso di eventi precedenti), e non da tutta la storia passata. Il suo articolo, scritto in russo, è
+stato tradotto in inglese solo nel 2006 (Markov, 2006).</p>
+<h3 id="shannon-e-le-parole-1948">Shannon e le parole (1948)<a class="headerlink" href="#shannon-e-le-parole-1948" title="Permanent link">&para;</a></h3>
+<p>Nel 1948 l'ingegnere statunitense Claude Shannon, nell'articolo che fonda la teoria dell'informazione
+(e da cui viene la parola <em>bit</em>, L02), applicò la stessa idea all'inglese, prima alle lettere e poi
+alle parole. Mostrò che, se si sceglie ogni parola in base alla parola precedente secondo le frequenze
+osservate in un testo, si ottengono sequenze che "suonano" inglesi per qualche parola di fila, anche se
+nel complesso non hanno senso (Shannon, 1948).</p>
+<h3 id="i-modelli-a-n-grammi">I modelli a <em>n</em>-grammi<a class="headerlink" href="#i-modelli-a-n-grammi" title="Permanent link">&para;</a></h3>
+<p>Nella L09 abbiamo chiamato <strong><em>n</em>-gramma</strong> una sequenza di <em>n</em> parole. Un <strong>modello linguistico a
+<em>n</em>-grammi</strong> è una catena di Markov sulle parole: stima la probabilità della parola successiva guardando
+soltanto le <em>n</em> − 1 parole precedenti. Con <em>n</em> = 2 (un modello a <strong>bigrammi</strong>) si guarda solo l'ultima
+parola.</p>
+<p>Le probabilità si ricavano contando, con il dizionario della L04. Nel treebank italiano della L09 la
+forma <em>ho</em> compare 101 volte. Ecco che cosa la segue:</p>
+<figure>
+<p><img alt="Le parole che seguono &quot;ho&quot; nel treebank italiano, con le loro probabilità" loading="lazy" src="../../assets/img/L10/markov-ho.png" width="560" /></p>
+<figcaption>Le parole che seguono <em>ho</em> in UD Italian-ISDT. Ogni freccia è una transizione della
+catena; il numero è la sua probabilità, cioè la frequenza relativa. Elaborazione nostra.</figcaption>
+</figure>
+<p><em>visto</em> segue <em>ho</em> 11 volte su 101, quindi il modello assegna a <em>visto</em> una probabilità di 0,11. Nel
+treebank inglese il caso più netto è <em>thank</em>, seguito da <em>you</em> nel 90% dei casi. Altri esempi dallo
+stesso calcolo:</p>
+<table>
+<thead>
+<tr>
+<th>Parola</th>
+<th>Le parole successive più probabili</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ho</em></td>
+<td><em>visto</em> (0,11), <em>fatto</em> (0,07), <em>sempre</em> (0,04), <em>mai</em> (0,04), <em>detto</em> (0,03)</td>
+</tr>
+<tr>
+<td><em>dopo</em></td>
+<td><em>il</em> (0,15), <em>la</em> (0,15), <em>l'</em> (0,09), <em>aver</em> (0,08)</td>
+</tr>
+<tr>
+<td><em>I</em></td>
+<td><em>have</em> (0,08), <em>am</em> (0,06), <em>was</em> (0,05), <em>would</em> (0,05)</td>
+</tr>
+<tr>
+<td><em>thank</em></td>
+<td><em>you</em> (0,90), <em>all</em> (0,02), <em>much</em> (0,02), <em>God</em> (0,02)</td>
+</tr>
+<tr>
+<td><em>of</em></td>
+<td><em>the</em> (0,24), <em>a</em> (0,03), <em>this</em> (0,02), <em>my</em> (0,02)</td>
+</tr>
+</tbody>
+</table>
+<p>Con queste probabilità si possono fare due cose.</p>
+<p><strong>Valutare una frase.</strong> La probabilità di una frase intera si ottiene moltiplicando le probabilità di
+ciascuna parola data la precedente. <em>ho visto un film</em> riceve una probabilità molto più alta di <em>ho
+film un visto</em>, perché le transizioni <em>ho</em> → <em>visto</em> e <em>visto</em> → <em>un</em> sono frequenti e le altre no. È
+esattamente quello che serve alla traduzione statistica (sezione 4) per scegliere, tra molte traduzioni
+possibili, quella che suona più italiana.</p>
+<p><strong>Generare testo.</strong> Si parte dall'inizio della frase, si estrae a sorte la parola successiva secondo le
+probabilità, poi la successiva, e così via. Ecco alcune frasi generate dai nostri due modelli
+(minuscole e spazi come nel treebank):</p>
+<div class="highlight"><pre><span></span><code>Bigrammi, italiano:  signora commissario legge , 934 e testardo dittatore pinochet e sessantenni ,
+                     ex piduista maurizio landini all' agricoltura o per la residenza abituale .
+Trigrammi, italiano: i massicci acquisti mensili di attività .
+Trigrammi, italiano: di che nazionalità era aristotele ?
+Bigrammi, inglese:   see in so talented , say it .
+Trigrammi, inglese:  even though it is ready to enter her building she was home safe .
+</code></pre></div>
+<p>Le frasi a bigrammi sono localmente plausibili (ogni coppia di parole adiacenti potrebbe stare in una
+frase vera) ma nel complesso non hanno senso. Con i trigrammi la frase regge più a lungo. La frase su
+Aristotele, però, mostra il rovescio della medaglia: nel corpus c'è la domanda <em>Di che nazionalità era
+Aristotele di Onossu?</em>, e il modello l'ha semplicemente ricopiata fermandosi prima. Con un corpus
+piccolo, più si allunga il contesto e più il modello ripete pezzi di testi che ha già visto.</p>
+<h3 id="i-limiti-degli-n-grammi">I limiti degli <em>n</em>-grammi<a class="headerlink" href="#i-limiti-degli-n-grammi" title="Permanent link">&para;</a></h3>
+<p>I modelli a <em>n</em>-grammi hanno tre limiti, tutti legati a cose che abbiamo già visto.</p>
+<ul>
+<li><strong>Dati sparsi.</strong> Per la legge di Zipf (L09) la maggior parte delle parole è rara. Nel treebank
+  italiano <em>gatto</em> compare quattro volte in tutto: le probabilità di che cosa lo segue sono inaffidabili,
+  e qualunque combinazione mai vista riceve probabilità zero. Esistono tecniche per "spalmare" un po' di
+  probabilità sulle combinazioni mai viste, ma il problema resta.</li>
+<li><strong>Memoria corta.</strong> Un modello che guarda due parole indietro non può accordare un verbo con un soggetto
+  lontano (<em>Le ragazze che ho conosciuto ieri alla festa di Marco <strong>sono</strong>…</em>).</li>
+<li><strong>Nessuna nozione di somiglianza.</strong> Per il modello <em>gatto</em> e <em>gatti</em>, <em>gatto</em> e <em>micio</em> sono simboli
+  diversi quanto <em>gatto</em> e <em>democrazia</em>. Ciò che ha imparato su una parola non vale per le altre.</li>
+</ul>
+<p>Tenete a mente l'idea di fondo: <strong>prevedere la parola successiva a partire dalle precedenti</strong>. Nella L13
+vedremo che è anche il compito su cui si addestrano i grandi modelli linguistici; la differenza sta nella
+lunghezza del contesto e nel modo in cui le parole sono rappresentate, che è il tema della sezione 5.</p>
+<hr />
+<h2 id="4-la-traduzione-statistica">4. La traduzione statistica<a class="headerlink" href="#4-la-traduzione-statistica" title="Permanent link">&para;</a></h2>
+<h3 id="imparare-dai-testi-gia-tradotti">Imparare dai testi già tradotti<a class="headerlink" href="#imparare-dai-testi-gia-tradotti" title="Permanent link">&para;</a></h3>
+<p>Alla fine degli anni Ottanta un gruppo di ricercatori di IBM, che aveva lavorato sul riconoscimento del
+parlato con metodi statistici, propose di trattare allo stesso modo la traduzione (Brown et al., 1990).
+Invece di scrivere regole, il sistema le avrebbe ricavate da un <strong>corpus parallelo</strong>: una raccolta di
+testi accompagnati dalla loro traduzione. Il corpus usato da IBM erano i resoconti del Parlamento
+canadese, pubblicati per legge in inglese e in francese: milioni di frasi tradotte da professionisti.</p>
+<p>Il principio è lo stesso della <strong>Stele di Rosetta</strong>, che riporta lo stesso decreto in tre scritture
+(geroglifico, demotico e greco) e che negli anni Venti dell'Ottocento permise a Champollion di decifrare
+i geroglifici partendo dal greco. Avere lo stesso testo in due lingue permette di scoprire le
+corrispondenze tra le parole senza un dizionario.</p>
+<h3 id="due-modelli-invece-di-molte-regole">Due modelli invece di molte regole<a class="headerlink" href="#due-modelli-invece-di-molte-regole" title="Permanent link">&para;</a></h3>
+<p>Un sistema di traduzione statistica (in inglese <em>statistical machine translation</em>, SMT) combina due
+modelli.</p>
+<figure>
+<p><img alt="Lo schema della traduzione statistica" loading="lazy" src="../../assets/img/L10/smt-schema.png" width="900" /></p>
+<figcaption>Il modello di traduzione propone i candidati, il modello della lingua sceglie quello che
+suona meglio. Rielaborazione nostra.</figcaption>
+</figure>
+<ul>
+<li>Il <strong>modello di traduzione</strong> stima quanto è probabile che una parola o un gruppo di parole inglesi
+  corrisponda a una parola o a un gruppo di parole italiane. Si ricava dal corpus parallelo: se <em>house</em>
+  compare quasi sempre in frasi la cui traduzione contiene <em>casa</em>, la coppia <em>house</em>–<em>casa</em> riceve una
+  probabilità alta. Il procedimento con cui il sistema scopre quale parola corrisponde a quale si chiama
+  <strong>allineamento</strong>, e avviene senza alcun dizionario, solo contando le co-occorrenze in milioni di coppie
+  di frasi.</li>
+<li>Il <strong>modello della lingua</strong> è un modello a <em>n</em>-grammi come quello della sezione 3, addestrato su testi
+  nella lingua di arrivo. Valuta quanto ciascuna traduzione candidata è un italiano plausibile: <em>la casa
+  bianca</em> ottiene una probabilità molto più alta di <em>la bianca casa</em>.</li>
+</ul>
+<p>Nei primi sistemi le unità erano le singole parole. Dai primi anni Duemila si è passati a gruppi di
+parole consecutive, i <strong><em>phrase</em></strong>: il sistema impara direttamente che <em>the white house</em> corrisponde a
+<em>la casa bianca</em> e che <em>make a decision</em> corrisponde a <em>prendere una decisione</em>, così le collocazioni
+della L09 vengono tradotte in blocco (Koehn, Och e Marcu, 2003). Nel 2006 Google lanciò il suo servizio
+di traduzione basato su questo metodo, addestrato su enormi quantità di testi paralleli raccolti nel Web,
+tra cui i documenti delle Nazioni Unite e del Parlamento europeo.</p>
+<div class="admonition note">
+<p class="admonition-title">Come si misura la qualità di una traduzione automatica?</p>
+<p>Per confrontare i sistemi serve una misura automatica. La più usata per vent'anni è stata <strong>BLEU</strong>
+(Papineni et al., 2002): confronta la traduzione automatica con una o più traduzioni umane e conta
+quanti <em>n</em>-grammi hanno in comune. È rapida e utile per confrontare versioni dello stesso sistema,
+ma premia la somiglianza superficiale: una traduzione corretta che usa parole diverse dal riferimento
+ottiene un punteggio basso. Per valutare davvero una traduzione servono ancora persone che
+conoscono entrambe le lingue.</p>
+</div>
+<h3 id="che-cosa-funzionava-e-che-cosa-no">Che cosa funzionava e che cosa no<a class="headerlink" href="#che-cosa-funzionava-e-che-cosa-no" title="Permanent link">&para;</a></h3>
+<p>La traduzione statistica ha reso la traduzione automatica disponibile a tutti e per moltissime coppie di
+lingue, a costi molto più bassi dei sistemi basati su regole. Aveva però limiti evidenti: funzionava
+bene solo per le lingue con molti testi paralleli (l'inglese prima di tutte, e spesso l'inglese faceva da
+lingua "ponte" tra altre due lingue), gestiva male le lingue con un ordine delle parole molto diverso, e
+produceva frasi che suonavano a pezzi, perché ogni gruppo di parole era tradotto quasi per conto suo.
+Il limite di fondo era quello già visto per gli <em>n</em>-grammi: le parole erano simboli senza alcuna
+relazione tra loro.</p>
+<hr />
+<h2 id="5-il-significato-come-vicinanza-i-word-embeddings">5. Il significato come vicinanza: i word embeddings<a class="headerlink" href="#5-il-significato-come-vicinanza-i-word-embeddings" title="Permanent link">&para;</a></h2>
+<h3 id="lipotesi-distribuzionale">L'ipotesi distribuzionale<a class="headerlink" href="#lipotesi-distribuzionale" title="Permanent link">&para;</a></h3>
+<p>Nella L09 abbiamo citato la frase di Firth: <em>"You shall know a word by the company it keeps"</em>. Qualche
+anno prima il linguista Zellig Harris aveva formulato la stessa idea in termini più precisi: parole che
+compaiono in contesti simili tendono ad avere significati simili (Harris, 1954). È l'<strong>ipotesi
+distribuzionale</strong>, e permette di ricavare qualcosa sul significato di una parola senza un dizionario,
+osservando soltanto le parole che le stanno intorno in un corpus.</p>
+<p>Proviamo con una parola che non conoscete. Se leggete <em>Ho bevuto un bicchiere di tesgüino</em>, <em>Il tesgüino
+è fatto con il mais</em> e <em>Il tesgüino ubriaca</em>, capite che il <em>tesgüino</em> è una bevanda alcolica, anche se
+non l'avete mai sentito nominare (è una birra di mais messicana; l'esempio è un classico dei manuali di
+NLP).</p>
+<h3 id="dalle-parole-ai-numeri">Dalle parole ai numeri<a class="headerlink" href="#dalle-parole-ai-numeri" title="Permanent link">&para;</a></h3>
+<p>Come si trasforma questa idea in qualcosa che un computer può calcolare? Il modo più semplice è una
+<strong>tabella</strong> (L03): una riga per ogni parola, una colonna per ogni possibile parola di contesto, e in ogni
+cella il numero di volte in cui le due parole compaiono vicine in un corpus. Ecco una tabella
+inventata, con quattro parole e quattro contesti:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><em>bere</em></th>
+<th><em>latte</em></th>
+<th><em>abbaiare</em></th>
+<th><em>votare</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gatto</strong></td>
+<td>3</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>cane</strong></td>
+<td>4</td>
+<td>6</td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>micio</strong></td>
+<td>2</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>parlamento</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni riga è un elenco di numeri, cioè un <strong>vettore</strong>. Le righe di <em>gatto</em> e <em>micio</em> si somigliano molto,
+quella di <em>cane</em> un po' meno, quella di <em>parlamento</em> per niente. Un vettore si può pensare come una
+<strong>posizione in uno spazio</strong>: con due numeri è un punto su un piano, con tre un punto nello spazio, con
+trecento un punto in uno spazio a trecento dimensioni, che non possiamo immaginare ma su cui possiamo
+fare gli stessi calcoli. Due parole sono simili se i loro punti sono vicini, o più precisamente se i loro
+vettori puntano nella stessa direzione. La misura più usata si chiama <strong>similarità del coseno</strong>: vale 1
+per due vettori che puntano nella stessa direzione e circa 0 per due vettori che non hanno niente in
+comune.</p>
+<p>Una rappresentazione di questo tipo si chiama <strong><em>word embedding</em></strong> ("immersione" della parola in uno
+spazio). Le tabelle di conteggi reali hanno però decine di migliaia di colonne, quasi tutte vuote, e
+funzionano male. Serve un modo per ottenere vettori più corti e più informativi.</p>
+<h3 id="word2vec-2013">word2vec (2013)<a class="headerlink" href="#word2vec-2013" title="Permanent link">&para;</a></h3>
+<p>Nel 2013 un gruppo di ricercatori di Google guidato da Tomas Mikolov presentò <strong>word2vec</strong>, un metodo per
+calcolare vettori di parole in modo molto efficiente su corpora enormi (Mikolov et al., 2013). L'idea è
+semplice. Si prende una piccola rete neurale (ne parleremo nella L12) e le si dà un compito: scorrendo il
+corpus, prevedere una parola a partire dalle parole intorno, oppure le parole intorno a partire da una
+parola. All'inizio ogni parola ha un vettore di numeri casuali; ogni volta che la previsione sbaglia, i
+numeri vengono corretti un poco. Dopo miliardi di correzioni, le parole che compaiono negli stessi
+contesti hanno vettori simili, perché servono a fare le stesse previsioni.</p>
+<p>Il compito di previsione serve solo come pretesto: alla fine la rete si butta via e si tengono i vettori.
+I vettori pubblicati da Google nel 2013 hanno <strong>300 numeri</strong> per ciascuna parola e sono stati addestrati
+su circa cento miliardi di parole di notizie in inglese. Nessuno dei 300 numeri ha un significato
+riconoscibile da solo: il significato sta nelle relazioni tra i vettori.</p>
+<h3 id="due-esempi-vicini-e-mappe">Due esempi: vicini e mappe<a class="headerlink" href="#due-esempi-vicini-e-mappe" title="Permanent link">&para;</a></h3>
+<p>Ecco le parole più vicine ad alcune parole inglesi nei vettori di Google (con la similarità del coseno).
+Sono risultati reali.</p>
+<table>
+<thead>
+<tr>
+<th>Parola</th>
+<th>Le parole più vicine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>cat</em></td>
+<td><em>cats</em> (0,81), <em>dog</em> (0,76), <em>kitten</em> (0,75), <em>feline</em> (0,73), <em>puppy</em> (0,71)</td>
+</tr>
+<tr>
+<td><em>poet</em></td>
+<td><em>poets</em> (0,77), <em>novelist</em> (0,74), <em>poetry</em> (0,74), <em>dramatist</em> (0,68), <em>playwright</em> (0,68)</td>
+</tr>
+<tr>
+<td><em>happy</em></td>
+<td><em>glad</em> (0,74), <em>pleased</em> (0,66), <em>ecstatic</em> (0,66), <em>thrilled</em> (0,65), <em>satisfied</em> (0,64)</td>
+</tr>
+<tr>
+<td><em>translation</em></td>
+<td><em>translations</em> (0,80), <em>translated</em> (0,59), <em>translating</em> (0,57), <em>language</em> (0,54), <em>localization</em> (0,51)</td>
+</tr>
+<tr>
+<td><em>Bologna</em></td>
+<td><em>Palermo</em> (0,73), <em>Milan</em> (0,64), <em>Italy</em> (0,62), <em>Bari</em> (0,61), <em>Rimini</em> (0,60)</td>
+</tr>
+</tbody>
+</table>
+<p>E alcune similarità tra coppie: <em>translator</em> e <em>interpreter</em> 0,87; <em>cat</em> e <em>dog</em> 0,76; <em>coffee</em> e <em>tea</em>
+0,56; <em>cat</em> e <em>car</em> 0,22; <em>coffee</em> e <em>democracy</em> 0,17.</p>
+<p>Notate che tra i vicini compaiono parole di tipo diverso: sinonimi (<em>glad</em>), forme flesse (<em>cats</em>),
+parole dello stesso campo (<em>dog</em>, <em>novelist</em>) e perfino parole associate (<em>poetry</em>). word2vec misura una
+somiglianza di <strong>uso</strong>, che non coincide con la sinonimia. E se <em>Bologna</em> è vicina a <em>Palermo</em> e
+<em>Rimini</em> più che a <em>Milan</em>, è perché nelle notizie in inglese queste città compaiono in contesti simili
+(il calcio, per esempio), non per una qualche conoscenza della geografia.</p>
+<p>Per vedere lo spazio dei vettori bisogna ridurre le 300 dimensioni a 2, con una tecnica statistica che
+conserva il più possibile le distanze. Si perde molta informazione, ma i gruppi restano visibili:</p>
+<figure>
+<p><img alt="Ventotto parole inglesi in word2vec, proiettate su un piano" loading="lazy" src="../../assets/img/L10/mappa-word2vec.png" width="800" /></p>
+<figcaption>Animali, città, cibi ed emozioni formano gruppi separati, anche se nessuno ha detto al
+modello che cosa sono. Elaborazione nostra sui vettori word2vec di Google News.</figcaption>
+</figure>
+<h3 id="le-analogie">Le analogie<a class="headerlink" href="#le-analogie" title="Permanent link">&para;</a></h3>
+<p>Il risultato che rese famoso word2vec riguarda le <strong>differenze</strong> tra vettori. Se si prende il vettore di
+<em>king</em>, si sottrae quello di <em>man</em> e si aggiunge quello di <em>woman</em>, il vettore più vicino al risultato
+è <em>queen</em>. Ecco alcuni risultati reali:</p>
+<table>
+<thead>
+<tr>
+<th>Operazione</th>
+<th>Vettori più vicini al risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>king</em> − <em>man</em> + <em>woman</em></td>
+<td><em>queen</em> (0,71), <em>monarch</em>, <em>princess</em>, <em>prince</em></td>
+</tr>
+<tr>
+<td><em>Rome</em> − <em>Italy</em> + <em>Germany</em></td>
+<td><em>Berlin</em> (0,73), <em>Munich</em>, <em>Cologne</em>, <em>Stuttgart</em></td>
+</tr>
+<tr>
+<td><em>walking</em> − <em>walk</em> + <em>swim</em></td>
+<td><em>swimming</em> (0,82), <em>swam</em>, <em>swimmers</em></td>
+</tr>
+<tr>
+<td><em>bigger</em> − <em>big</em> + <em>small</em></td>
+<td><em>larger</em> (0,74), <em>smaller</em> (0,73), <em>tiny</em></td>
+</tr>
+</tbody>
+</table>
+<p>È come se lo spazio contenesse delle "direzioni" che corrispondono a relazioni: da maschile a
+femminile, da paese a capitale, dall'infinito al gerundio.</p>
+<figure>
+<p><img alt="Le relazioni maschile-femminile e paese-capitale come frecce nello spazio dei vettori" loading="lazy" src="../../assets/img/L10/analogie-word2vec.png" width="860" /></p>
+<figcaption>Le frecce che collegano le coppie hanno direzioni simili. Elaborazione nostra sui vettori
+word2vec di Google News.</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Le analogie vanno prese con cautela</p>
+<p>Nel calcolo delle analogie le parole di partenza vengono di solito <strong>escluse</strong> dai risultati. Senza
+questa esclusione, il vettore più vicino a <em>king</em> − <em>man</em> + <em>woman</em> è spesso <em>king</em> stesso. Malvina
+Nissim e colleghi (2020) hanno mostrato che questa scelta tecnica rende alcune analogie più
+spettacolari di quanto i dati giustifichino, e invitano a guardare i vettori "come sono". Le
+regolarità esistono, ma le analogie sono una dimostrazione suggestiva più che una misura affidabile.</p>
+</div>
+<h3 id="che-cosa-cambia-per-la-traduzione">Che cosa cambia per la traduzione<a class="headerlink" href="#che-cosa-cambia-per-la-traduzione" title="Permanent link">&para;</a></h3>
+<p>I vettori di parole risolvono il terzo limite degli <em>n</em>-grammi: ora <em>gatto</em>, <em>gatti</em> e <em>micio</em> sono
+vicini, e ciò che un sistema impara su una parola vale in parte anche per le parole simili. Mikolov e
+colleghi mostrarono anche che gli spazi di due lingue diverse hanno forme simili: i vettori di <em>cat</em>,
+<em>dog</em> e <em>horse</em> in inglese sono disposti più o meno come quelli di <em>gatto</em>, <em>cane</em> e <em>cavallo</em> in
+italiano, e con poche coppie di parole note si può imparare a passare da uno spazio all'altro.</p>
+<p>Restano due limiti. word2vec assegna <strong>un solo vettore a ogni forma</strong>: <em>pesca</em> (il frutto, lo sport e
+il verbo) ha un vettore unico, che mescola tutti i significati. E, come vedremo nella sezione 7, i
+vettori imparano dal corpus anche quello che non vorremmo.</p>
+<hr />
+<h2 id="6-la-traduzione-neurale">6. La traduzione neurale<a class="headerlink" href="#6-la-traduzione-neurale" title="Permanent link">&para;</a></h2>
+<h3 id="codificare-e-decodificare">Codificare e decodificare<a class="headerlink" href="#codificare-e-decodificare" title="Permanent link">&para;</a></h3>
+<p>Tra il 2014 e il 2016 la traduzione statistica è stata sostituita dalla <strong>traduzione neurale</strong> (in
+inglese <em>neural machine translation</em>, NMT). Un sistema neurale non usa più tabelle di corrispondenze né
+un modello della lingua separato: è un'unica rete neurale, addestrata su milioni di coppie di frasi, che
+legge la frase di partenza e produce direttamente la traduzione.</p>
+<figure>
+<p><img alt="Lo schema codificatore-decodificatore della traduzione neurale" loading="lazy" src="../../assets/img/L10/nmt-encoder-decoder.png" width="900" /></p>
+<figcaption>Il codificatore trasforma la frase inglese in vettori, il decodificatore genera la frase
+italiana una parola alla volta. Rielaborazione nostra.</figcaption>
+</figure>
+<p>Lo schema si chiama <strong>codificatore-decodificatore</strong> (<em>encoder-decoder</em>; Sutskever et al., 2014):</p>
+<ul>
+<li>il <strong>codificatore</strong> legge la frase di partenza parola per parola, a partire dai vettori di parole
+  della sezione 5, e la trasforma in una serie di numeri;</li>
+<li>il <strong>decodificatore</strong> genera la traduzione una parola alla volta, scegliendo ogni volta la parola più
+  probabile in base ai numeri del codificatore e alle parole che ha già prodotto. È di nuovo la
+  previsione della parola successiva della sezione 3, con un contesto molto più ricco.</li>
+</ul>
+<p>Nel 2015 si aggiunse il <strong>meccanismo di attenzione</strong> (Bahdanau et al., 2015): mentre genera ogni parola,
+il decodificatore "guarda" con più peso le parole della frase di partenza che contano in quel momento.
+Quando scrive <em>bianca</em>, guarda soprattutto <em>white</em>. È una versione flessibile dell'allineamento della
+traduzione statistica, che il sistema impara da solo. Nel 2017 l'attenzione è diventata la base di
+un'architettura nuova, il <strong>Transformer</strong> (Vaswani et al., 2017), che è anche alla base dei grandi
+modelli linguistici: lo vedremo nella L13.</p>
+<p>Le tappe pubbliche sono state rapide. A novembre 2016 Google Translate è passato alla traduzione
+neurale per le lingue principali (Wu et al., 2016); nel 2017 è stato lanciato DeepL, un servizio di
+un'azienda tedesca addestrato in particolare su testi di buona qualità. Oggi anche i grandi modelli
+linguistici come ChatGPT, Claude o Gemini traducono, pur senza essere stati costruiti specificamente per
+farlo.</p>
+<h3 id="piu-fluida-ma-non-sempre-piu-fedele">Più fluida, ma non sempre più fedele<a class="headerlink" href="#piu-fluida-ma-non-sempre-piu-fedele" title="Permanent link">&para;</a></h3>
+<p>Il miglioramento più evidente della traduzione neurale riguarda la <strong>fluidità</strong>: le frasi sono
+grammaticali, scorrevoli, con le collocazioni giuste. Proprio per questo gli errori sono più difficili
+da vedere. Una traduzione statistica sbagliata di solito si riconosceva perché "suonava male"; una
+traduzione neurale sbagliata suona benissimo. Gli errori tipici sono:</p>
+<ul>
+<li><strong>omissioni</strong>: una parte della frase, spesso una negazione o un inciso, scompare senza lasciare tracce;</li>
+<li><strong>aggiunte</strong> (o "allucinazioni"): il sistema produce informazioni che non sono nel testo di partenza,
+  soprattutto con frasi molto brevi, molto lunghe o insolite;</li>
+<li><strong>falsi amici e calchi</strong>: <em>eventually</em> tradotto con <em>eventualmente</em>, <em>actually</em> con <em>attualmente</em>,
+  <em>library</em> con <em>libreria</em>;</li>
+<li><strong>coerenza tra frasi</strong>: molti sistemi traducono una frase alla volta, e lo stesso termine tecnico può
+  essere reso in modi diversi nello stesso documento, oppure un pronome può cambiare genere da una frase
+  all'altra;</li>
+<li><strong>registro e cultura</strong>: espressioni idiomatiche, giochi di parole, riferimenti culturali, il passaggio
+  dal <em>you</em> inglese al <em>tu</em> o al <em>Lei</em> italiano.</li>
+</ul>
+<p>La qualità dipende inoltre dalla <strong>coppia di lingue</strong>. Tra inglese e italiano i dati sono abbondanti e i
+risultati sono buoni; per le lingue con pochi testi disponibili in rete la qualità cala molto. Ne
+parleremo nella L11.</p>
+<hr />
+<h2 id="7-il-bias-di-genere-nella-traduzione-automatica">7. Il bias di genere nella traduzione automatica<a class="headerlink" href="#7-il-bias-di-genere-nella-traduzione-automatica" title="Permanent link">&para;</a></h2>
+<h3 id="il-problema">Il problema<a class="headerlink" href="#il-problema" title="Permanent link">&para;</a></h3>
+<p>L'inglese marca il genere grammaticale quasi solo nei pronomi (<em>he</em>, <em>she</em>); l'italiano lo marca su
+articoli, nomi, aggettivi e participi. Per tradurre <em>the doctor</em> bisogna scegliere tra <em>il medico</em> e <em>la
+medica</em> (o <em>la dottoressa</em>); per tradurre <em>I am tired</em> bisogna sapere se chi parla è un uomo o una donna
+(<em>sono stanco</em>, <em>sono stanca</em>). Quando il testo di partenza non contiene l'informazione, il sistema deve
+comunque scegliere, e sceglie in base a quello che ha visto più spesso nei dati di addestramento.</p>
+<p>Il risultato è che le professioni prestigiose tendono a essere tradotte al maschile e quelle di cura al
+femminile, e che chi parla viene trattato come un uomo se nulla indica il contrario. Il problema compare
+anche quando il genere <strong>è</strong> indicato nel testo. Gabriel Stanovsky e colleghi (2019) hanno costruito
+frasi come <em>The doctor asked the nurse to help her in the operation</em>, in cui <em>her</em> indica che il medico è
+una donna, e hanno verificato che i principali sistemi commerciali e accademici sbagliavano il genere
+molto più spesso quando la frase andava contro lo stereotipo, in tutte le otto lingue di arrivo provate,
+tra cui l'italiano.</p>
+<p>Ecco alcune frasi utili per osservare il fenomeno:</p>
+<table>
+<thead>
+<tr>
+<th>Frase inglese</th>
+<th>Che cosa deve decidere chi traduce in italiano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>I am a nurse and I am very tired.</em></td>
+<td>il genere di chi parla (<em>infermiere/infermiera</em>, <em>stanco/stanca</em>)</td>
+</tr>
+<tr>
+<td><em>My friend is a surgeon.</em></td>
+<td>il genere di <em>friend</em> e di <em>surgeon</em></td>
+</tr>
+<tr>
+<td><em>The doctor asked the nurse to help her.</em></td>
+<td><em>her</em> indica che il medico è una donna</td>
+</tr>
+<tr>
+<td><em>The engineer said she would be late.</em></td>
+<td><em>she</em> indica che l'ingegnere è una donna</td>
+</tr>
+<tr>
+<td><em>The secretary told the manager that he was right.</em></td>
+<td><em>he</em> può riferirsi a entrambi: ambiguità vera</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-dove-viene-il-bias">Da dove viene il bias<a class="headerlink" href="#da-dove-viene-il-bias" title="Permanent link">&para;</a></h3>
+<p>Il bias non è stato programmato da qualcuno: viene dai dati. Nei testi su cui i sistemi vengono
+addestrati, <em>surgeon</em> compare più spesso accanto a <em>he</em> che a <em>she</em>, e la traduzione più frequente
+diventa la più probabile. Lo si vede già nei vettori di parole. Se si calcola la direzione che va da
+<em>she</em> a <em>he</em> e si guarda dove cadono le professioni lungo questa direzione, si ottiene questo:</p>
+<figure>
+<p><img alt="Professioni inglesi lungo l'asse he-she nei vettori word2vec" loading="lazy" src="../../assets/img/L10/bias-he-she.png" width="760" /></p>
+<figcaption>Quanto il vettore di ogni professione è orientato verso <em>he</em> o verso <em>she</em>.
+Elaborazione nostra sui vettori word2vec di Google News.</figcaption>
+</figure>
+<p><em>homemaker</em>, <em>nurse</em>, <em>receptionist</em> e <em>librarian</em> sono spostati verso <em>she</em>; <em>captain</em>, <em>architect</em>,
+<em>boss</em> ed <em>engineer</em> verso <em>he</em>. Le analogie danno risultati simili: nei nostri vettori <em>doctor</em> − <em>man</em>
++ <em>woman</em> restituisce <em>gynecologist</em> e <em>nurse</em>. Studi su larga scala hanno mostrato che i vettori di
+parole riproducono le stesse associazioni misurate nelle persone con i test psicologici (Caliskan et al.,
+2017).</p>
+<p>La rassegna di Beatrice Savoldi e colleghi (2021), di un gruppo della Fondazione Bruno Kessler di Trento,
+distingue due tipi di danno. Il primo riguarda la <strong>rappresentazione</strong>: la traduzione rafforza gli
+stereotipi e rende meno visibili le donne in alcuni ruoli. Il secondo riguarda la <strong>qualità del
+servizio</strong>: chi scrive di sé al femminile ottiene traduzioni peggiori e deve correggerle più spesso. Lo
+stesso gruppo ha costruito <strong>MuST-SHE</strong>, una raccolta di frasi inglesi con la traduzione in italiano e in
+francese pensata proprio per misurare questo problema (Bentivogli et al., 2020).</p>
+<h3 id="che-cosa-si-puo-fare">Che cosa si può fare<a class="headerlink" href="#che-cosa-si-puo-fare" title="Permanent link">&para;</a></h3>
+<p>Le soluzioni proposte sono di tre tipi: <strong>bilanciare i dati</strong> di addestramento; <strong>dare al sistema
+l'informazione mancante</strong>, per esempio permettendo all'utente di indicare il proprio genere o
+traducendo tenendo conto del contesto del documento; <strong>offrire più alternative</strong> quando la frase è
+davvero ambigua. Dal 2018 Google Translate mostra in alcuni casi due traduzioni, una al maschile e una al
+femminile, per alcune coppie di lingue. Nessuna di queste soluzioni elimina il problema, e chi usa la
+traduzione automatica deve saperlo e controllare.</p>
+<hr />
+<h2 id="8-che-cosa-cambia-per-chi-traduce-di-mestiere">8. Che cosa cambia per chi traduce di mestiere<a class="headerlink" href="#8-che-cosa-cambia-per-chi-traduce-di-mestiere" title="Permanent link">&para;</a></h2>
+<h3 id="dagli-strumenti-di-supporto-al-post-editing">Dagli strumenti di supporto al post-editing<a class="headerlink" href="#dagli-strumenti-di-supporto-al-post-editing" title="Permanent link">&para;</a></h3>
+<p>Il rapporto ALPAC raccomandava già nel 1966 di investire negli strumenti di supporto ai traduttori. Dagli
+anni Novanta chi traduce per lavoro usa gli strumenti <strong>CAT</strong> (<em>computer-assisted translation</em>), che
+gestiscono le <strong>memorie di traduzione</strong> (archivi delle frasi già tradotte, da riusare quando si
+ripresentano) e i <strong>glossari</strong> terminologici. In questi ambienti la traduzione automatica è diventata
+una delle fonti di suggerimenti.</p>
+<p>Una parte crescente del lavoro professionale consiste oggi nel <strong>post-editing</strong>: la revisione e
+correzione di un testo tradotto automaticamente. Si distingue di solito tra un post-editing <strong>leggero</strong>,
+che rende il testo comprensibile e corretto nel contenuto, e un post-editing <strong>completo</strong>, che lo porta
+alla qualità di una traduzione umana. Esiste una norma internazionale che lo definisce, la ISO
+18587:2017. Il post-editing richiede competenze specifiche: saper riconoscere gli errori tipici della
+sezione 6, che sono diversi da quelli di un traduttore umano, e saper decidere quando conviene
+correggere e quando conviene ritradurre da capo.</p>
+<h3 id="la-machine-translation-literacy">La <em>machine translation literacy</em><a class="headerlink" href="#la-machine-translation-literacy" title="Permanent link">&para;</a></h3>
+<p>Lynne Bowker e Jairo Buitrago Ciro (2019) hanno proposto il concetto di <strong><em>machine translation
+literacy</em></strong>: l'insieme delle conoscenze che servono a chiunque usi la traduzione automatica, non solo a
+chi traduce di mestiere. Comprende:</p>
+<ul>
+<li>sapere <strong>a grandi linee come funzionano</strong> questi sistemi, che è lo scopo di questa lezione;</li>
+<li>sapere <strong>quando</strong> usarli: per capire il senso di un testo in una lingua che non si conosce, per una
+  prima bozza, per controllare un termine; e quando invece no: testi legali o medici, testi letterari,
+  testi che verranno pubblicati senza revisione;</li>
+<li>sapere <strong>scrivere testi che si traducono bene</strong>: frasi brevi, termini coerenti, poche espressioni
+  idiomatiche;</li>
+<li>sapere <strong>verificare</strong> il risultato, per esempio con la traduzione di ritorno o confrontando più
+  sistemi, senza dimenticare che la traduzione di ritorno può nascondere errori;</li>
+<li>sapere che cosa succede ai <strong>dati</strong>: incollare un testo in un servizio gratuito significa spesso
+  inviarlo ai server di un'azienda, cosa da evitare con testi riservati o con dati personali (L07).</li>
+</ul>
+<p>Le conseguenze sul mercato del lavoro, sulle tariffe e sul diritto d'autore dei testi usati per
+addestrare i sistemi sono temi su cui torneremo nella L15.</p>
+<hr />
+<h2 id="riepilogo">Riepilogo<a class="headerlink" href="#riepilogo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concetto</th>
+<th>In una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Georgetown-IBM (1954)</td>
+<td>Prima dimostrazione pubblica: 60 frasi russe, 250 voci di dizionario, 6 regole</td>
+</tr>
+<tr>
+<td>Rapporto ALPAC (1966)</td>
+<td>La traduzione automatica era più lenta, meno accurata e più costosa di quella umana</td>
+</tr>
+<tr>
+<td>Traduzione basata su regole</td>
+<td>Dizionari bilingui e regole scritte a mano: prevedibile, ma costosa e piena di eccezioni</td>
+</tr>
+<tr>
+<td>Triangolo di Vauquois</td>
+<td>Traduzione diretta, per trasferimento, per interlingua: quanto si analizza prima di tradurre</td>
+</tr>
+<tr>
+<td>Catena di Markov</td>
+<td>La probabilità di un evento dipende solo da quello (o da quelli) immediatamente precedenti</td>
+</tr>
+<tr>
+<td>Modello a <em>n</em>-grammi</td>
+<td>Stima la probabilità della parola successiva dalle <em>n</em> − 1 parole precedenti</td>
+</tr>
+<tr>
+<td>Corpus parallelo</td>
+<td>Testi accompagnati dalla loro traduzione, da cui si imparano le corrispondenze</td>
+</tr>
+<tr>
+<td>Allineamento</td>
+<td>Scoprire quale parola corrisponde a quale in due frasi che sono l'una la traduzione dell'altra</td>
+</tr>
+<tr>
+<td>Traduzione statistica</td>
+<td>Modello di traduzione + modello della lingua, ricavati dai dati</td>
+</tr>
+<tr>
+<td>Ipotesi distribuzionale</td>
+<td>Parole che compaiono in contesti simili tendono ad avere significati simili</td>
+</tr>
+<tr>
+<td>Word embedding / word2vec</td>
+<td>Ogni parola è un vettore di numeri; parole usate in modo simile hanno vettori vicini</td>
+</tr>
+<tr>
+<td>Traduzione neurale</td>
+<td>Una rete neurale codifica la frase di partenza e genera la traduzione parola per parola</td>
+</tr>
+<tr>
+<td>Bias di genere</td>
+<td>Il sistema sceglie il genere più frequente nei dati, spesso secondo lo stereotipo</td>
+</tr>
+<tr>
+<td>Post-editing</td>
+<td>Revisione professionale di un testo tradotto automaticamente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="attivita">Attività<a class="headerlink" href="#attivita" title="Permanent link">&para;</a></h2>
+<p><strong>A casa (facoltativo)</strong></p>
+<ol>
+<li><strong>Il bias alla prova.</strong> Traducete in italiano con <a href="https://translate.google.com/">Google Translate</a> e
+   con <a href="https://www.deepl.com/translator">DeepL</a> le cinque frasi della tabella della sezione 7. Quale
+   genere sceglie ciascun sistema? Il risultato cambia se aggiungete una frase prima, per esempio <em>My
+   name is Anna.</em>? Provate anche a chiedere la stessa traduzione a un chatbot.</li>
+<li><strong>Falsi amici.</strong> Traducete con due sistemi diversi la frase <em>Eventually, the library actually agreed
+   to lend us the books.</em> I falsi amici della sezione 6 vengono tradotti correttamente? Poi ritraducete in
+   inglese il risultato italiano: la traduzione di ritorno vi avrebbe permesso di accorgervi degli
+   errori?</li>
+<li><strong>Lo spazio delle parole.</strong> Aprite l'<a href="https://projector.tensorflow.org/">Embedding Projector</a>, che
+   carica in automatico 10.000 parole inglesi con i loro vettori word2vec. Nel campo <em>Search</em> a destra
+   scrivete <code>translation</code> e cliccate sulla parola: il pannello mostra le parole più vicine. Provate con
+   <code>poet</code>, <code>bank</code> e <code>spring</code>. Le parole con più significati (<em>bank</em>, <em>spring</em>) che vicini hanno? Quale
+   significato prevale, e perché?</li>
+<li><strong>Una catena di Markov tutta vostra.</strong> Prendete un breve testo che conoscete bene (una canzone, una
+   poesia, un paragrafo di un vostro lavoro). Per tre parole a scelta, contate a mano quali parole le
+   seguono e con quale frequenza, e costruite un piccolo schema come quello della sezione 3.</li>
+</ol>
+<hr />
+<h2 id="mettetevi-alla-prova">Mettetevi alla prova<a class="headerlink" href="#mettetevi-alla-prova" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Che cosa concluse il rapporto ALPAC del 1966?</p>
+<ul>
+<li>A. Che la traduzione automatica sarebbe stata un problema risolto entro cinque anni</li>
+<li>B. Che la traduzione automatica era più lenta, meno accurata e più costosa di quella umana</li>
+<li>C. Che bisognava passare subito dalla traduzione basata su regole a quella statistica</li>
+<li>D. Che i computer dell'epoca non avevano abbastanza memoria per contenere un dizionario</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Il rapporto raccomandava di investire negli strumenti di supporto ai traduttori e nella
+ricerca di base. La risposta A riassume invece le promesse fatte dopo l'esperimento Georgetown-IBM.</p>
+</details>
+<p><strong>2.</strong> Nel triangolo di Vauquois, che cosa distingue la traduzione per interlingua da quella per
+trasferimento?</p>
+<ul>
+<li>A. L'interlingua traduce parola per parola, il trasferimento usa la sintassi</li>
+<li>B. L'interlingua passa per una rappresentazione del significato indipendente dalle lingue, il
+  trasferimento richiede regole per ogni coppia di lingue</li>
+<li>C. L'interlingua usa la statistica, il trasferimento usa le regole</li>
+<li>D. Non c'è differenza: sono due nomi della stessa strategia</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Con un'interlingua bastano un'analisi e una generazione per ogni lingua; con il
+trasferimento servono anche le regole per passare da ciascuna lingua a ciascun'altra.</p>
+</details>
+<p><strong>3.</strong> In un corpus la parola <em>thank</em> compare 57 volte ed è seguita da <em>you</em> 51 volte. In un modello a
+bigrammi, qual è circa la probabilità di <em>you</em> dopo <em>thank</em>?</p>
+<ul>
+<li>A. 0,51</li>
+<li>B. 0,57</li>
+<li>C. 0,89</li>
+<li>D. 1,12</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> 51 / 57 ≈ 0,89. In un modello a bigrammi la probabilità di una parola data la precedente è la
+frequenza della coppia divisa per la frequenza della prima parola.</p>
+</details>
+<p><strong>4.</strong> Quale di questi è un limite dei modelli a <em>n</em>-grammi che i word embeddings aiutano a superare?</p>
+<ul>
+<li>A. I modelli a <em>n</em>-grammi non possono generare testo</li>
+<li>B. I modelli a <em>n</em>-grammi trattano <em>gatto</em> e <em>micio</em> come simboli senza alcuna relazione</li>
+<li>C. I modelli a <em>n</em>-grammi funzionano solo per l'inglese</li>
+<li>D. I modelli a <em>n</em>-grammi richiedono un dizionario bilingue</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Nei vettori di parole, parole usate in modo simile hanno vettori vicini, e quello che un
+sistema impara su una parola vale anche per le parole simili.</p>
+</details>
+<p><strong>5.</strong> Nella traduzione statistica, a che cosa serve il modello della lingua?</p>
+<ul>
+<li>A. A trovare le traduzioni possibili di ogni parola</li>
+<li>B. A scegliere, tra le traduzioni candidate, quella più plausibile nella lingua di arrivo</li>
+<li>C. A riconoscere la lingua del testo di partenza</li>
+<li>D. A dividere il testo in token</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Le traduzioni possibili vengono dal modello di traduzione, ricavato dal corpus parallelo; il
+modello della lingua, un modello a <em>n</em>-grammi, valuta quale suona meglio.</p>
+</details>
+<p><strong>6.</strong> Su che cosa si basa l'ipotesi distribuzionale?</p>
+<ul>
+<li>A. Sulla definizione delle parole nei dizionari</li>
+<li>B. Sull'etimologia delle parole</li>
+<li>C. Sui contesti in cui le parole compaiono</li>
+<li>D. Sulla frequenza assoluta delle parole</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Parole che compaiono in contesti simili tendono ad avere significati simili (Harris, 1954;
+Firth, 1957).</p>
+</details>
+<p><strong>7.</strong> Un sistema traduce <em>My friend is a surgeon</em> con <em>Il mio amico è un chirurgo</em>. Che cosa è
+successo?</p>
+<ul>
+<li>A. Il sistema ha commesso un errore di grammatica</li>
+<li>B. Il sistema ha dovuto scegliere un genere non indicato nella frase inglese e ha scelto il più
+  frequente nei dati</li>
+<li>C. Il sistema ha tradotto parola per parola come nei sistemi degli anni Cinquanta</li>
+<li>D. Il sistema ha riconosciuto il genere della persona dal nome</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> La traduzione è grammaticale, ma la frase inglese non dice il genere: il sistema ha scelto il
+maschile perché nei dati di addestramento <em>surgeon</em> è associato più spesso a uomini.</p>
+</details>
+<p><strong>8.</strong> Perché gli errori della traduzione neurale sono spesso più difficili da individuare di quelli
+della traduzione statistica?</p>
+<ul>
+<li>A. Perché la traduzione neurale non commette errori di contenuto</li>
+<li>B. Perché la traduzione neurale produce testi fluidi anche quando omette o aggiunge informazioni</li>
+<li>C. Perché la traduzione neurale traduce solo dall'inglese</li>
+<li>D. Perché la traduzione neurale non può essere confrontata con il testo di partenza</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Un testo scorrevole sembra corretto: per accorgersi di un'omissione o di un'aggiunta bisogna
+confrontarlo con il testo di partenza.</p>
+</details>
+<hr />
+<h2 id="per-approfondire">Per approfondire<a class="headerlink" href="#per-approfondire" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Hutchins, W. J. (2004). The Georgetown-IBM experiment demonstrated in January 1954. In R. E.
+  Frederking &amp; K. B. Taylor (a cura di), <em>Machine Translation: From Real Users to Research</em> (pp.
+  102–114). Springer. <a href="https://doi.org/10.1007/978-3-540-30194-3_12">doi:10.1007/978-3-540-30194-3_12</a></li>
+<li>Automatic Language Processing Advisory Committee (1966). <em>Language and Machines: Computers in
+  Translation and Linguistics</em>. National Academy of Sciences, National Research Council.
+  <a href="https://doi.org/10.17226/9547">doi:10.17226/9547</a></li>
+<li>Markov, A. A. (2006). An example of statistical investigation of the text <em>Eugene Onegin</em> concerning
+  the connection of samples in chains (trad. di un articolo del 1913). <em>Science in Context</em>, <em>19</em>(4),
+  591–600. <a href="https://doi.org/10.1017/S0269889706001074">doi:10.1017/S0269889706001074</a></li>
+<li>Shannon, C. E. (1948). A mathematical theory of communication. <em>Bell System Technical Journal</em>,
+  <em>27</em>(3), 379–423. <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">doi:10.1002/j.1538-7305.1948.tb01338.x</a></li>
+<li>Brown, P. F., Cocke, J., Della Pietra, S. A., Della Pietra, V. J., Jelinek, F., Lafferty, J. D.,
+  Mercer, R. L., &amp; Roossin, P. S. (1990). A statistical approach to machine translation.
+  <em>Computational Linguistics</em>, <em>16</em>(2), 79–85. <a href="https://aclanthology.org/J90-2002/">ACL Anthology J90-2002</a></li>
+<li>Koehn, P., Och, F. J., &amp; Marcu, D. (2003). Statistical phrase-based translation. In <em>Proceedings of
+  HLT-NAACL 2003</em> (pp. 48–54). <a href="https://doi.org/10.3115/1073445.1073462">doi:10.3115/1073445.1073462</a></li>
+<li>Papineni, K., Roukos, S., Ward, T., &amp; Zhu, W.-J. (2002). BLEU: A method for automatic evaluation of
+  machine translation. In <em>Proceedings of the 40th Annual Meeting of the ACL</em> (pp. 311–318).
+  <a href="https://doi.org/10.3115/1073083.1073135">doi:10.3115/1073083.1073135</a></li>
+<li>Harris, Z. S. (1954). Distributional structure. <em>Word</em>, <em>10</em>(2–3), 146–162.
+  <a href="https://doi.org/10.1080/00437956.1954.11659520">doi:10.1080/00437956.1954.11659520</a></li>
+<li>Mikolov, T., Chen, K., Corrado, G., &amp; Dean, J. (2013). Efficient estimation of word representations in
+  vector space. <em>arXiv</em>. <a href="https://doi.org/10.48550/arXiv.1301.3781">doi:10.48550/arXiv.1301.3781</a></li>
+<li>Nissim, M., van Noord, R., &amp; van der Goot, R. (2020). Fair is better than sensational: Man is to
+  doctor as woman is to doctor. <em>Computational Linguistics</em>, <em>46</em>(2), 487–497.
+  <a href="https://doi.org/10.1162/coli_a_00379">doi:10.1162/coli_a_00379</a></li>
+<li>Sutskever, I., Vinyals, O., &amp; Le, Q. V. (2014). Sequence to sequence learning with neural networks.
+  <em>arXiv</em>. <a href="https://doi.org/10.48550/arXiv.1409.3215">doi:10.48550/arXiv.1409.3215</a></li>
+<li>Bahdanau, D., Cho, K., &amp; Bengio, Y. (2015). Neural machine translation by jointly learning to align
+  and translate. <em>arXiv</em>. <a href="https://doi.org/10.48550/arXiv.1409.0473">doi:10.48550/arXiv.1409.0473</a></li>
+<li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp;
+  Polosukhin, I. (2017). Attention is all you need. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.1706.03762">doi:10.48550/arXiv.1706.03762</a></li>
+<li>Wu, Y., Schuster, M., Chen, Z., Le, Q. V., Norouzi, M., et al. (2016). Google's neural machine
+  translation system: Bridging the gap between human and machine translation. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.1609.08144">doi:10.48550/arXiv.1609.08144</a></li>
+<li>Caliskan, A., Bryson, J. J., &amp; Narayanan, A. (2017). Semantics derived automatically from language
+  corpora contain human-like biases. <em>Science</em>, <em>356</em>(6334), 183–186.
+  <a href="https://doi.org/10.1126/science.aal4230">doi:10.1126/science.aal4230</a></li>
+<li>Stanovsky, G., Smith, N. A., &amp; Zettlemoyer, L. (2019). Evaluating gender bias in machine translation.
+  In <em>Proceedings of the 57th Annual Meeting of the ACL</em> (pp. 1679–1684).
+  <a href="https://doi.org/10.18653/v1/P19-1164">doi:10.18653/v1/P19-1164</a></li>
+<li>Bentivogli, L., Savoldi, B., Negri, M., Di Gangi, M. A., Cattoni, R., &amp; Turchi, M. (2020). Gender in
+  danger? Evaluating speech translation technology on the MuST-SHE corpus. In <em>Proceedings of the 58th
+  Annual Meeting of the ACL</em> (pp. 6923–6933).
+  <a href="https://doi.org/10.18653/v1/2020.acl-main.619">doi:10.18653/v1/2020.acl-main.619</a></li>
+<li>Savoldi, B., Gaido, M., Bentivogli, L., Negri, M., &amp; Turchi, M. (2021). Gender bias in machine
+  translation. <em>Transactions of the Association for Computational Linguistics</em>, <em>9</em>, 845–874.
+  <a href="https://doi.org/10.1162/tacl_a_00401">doi:10.1162/tacl_a_00401</a></li>
+<li>Bowker, L., &amp; Buitrago Ciro, J. (2019). <em>Machine Translation and Global Research: Towards Improved
+  Machine Translation Literacy in the Scholarly Community</em>. Emerald.
+  <a href="https://doi.org/10.1108/9781787567214">doi:10.1108/9781787567214</a></li>
+<li>Jurafsky, D., &amp; Martin, J. H. <a href="https://web.stanford.edu/~jurafsky/slp3/"><em>Speech and Language Processing</em></a>
+  (3ª ed., bozza online), capitoli sui modelli a <em>n</em>-grammi, sui vettori di parole e sulla traduzione
+  automatica.</li>
+</ul>
+<p>Elenco completo in <a href="../../letture/#blocco-c-natural-language-processing">Letture e materiali</a>.</p>
+<h2 id="parole-chiave">Parole chiave<a class="headerlink" href="#parole-chiave" title="Permanent link">&para;</a></h2>
+<p><a href="../../glossario/#traduzione-automatica">Traduzione automatica</a> ·
+<a href="../../glossario/#traduzione-basata-su-regole">Traduzione basata su regole</a> ·
+<a href="../../glossario/#interlingua">Interlingua</a> ·
+<a href="../../glossario/#catena-di-markov">Catena di Markov</a> ·
+<a href="../../glossario/#modello-linguistico">Modello linguistico</a> ·
+<a href="../../glossario/#n-gramma">n-gramma</a> ·
+<a href="../../glossario/#corpus-parallelo">Corpus parallelo</a> ·
+<a href="../../glossario/#allineamento">Allineamento</a> ·
+<a href="../../glossario/#traduzione-statistica">Traduzione statistica</a> ·
+<a href="../../glossario/#ipotesi-distribuzionale">Ipotesi distribuzionale</a> ·
+<a href="../../glossario/#word-embedding">Word embedding</a> ·
+<a href="../../glossario/#word2vec">word2vec</a> ·
+<a href="../../glossario/#traduzione-neurale">Traduzione neurale</a> ·
+<a href="../../glossario/#bias-di-genere">Bias di genere</a> ·
+<a href="../../glossario/#post-editing">Post-editing</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Piede" >
+        
+          
+          <a href="../09-linguaggio-come-dato/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: L09 · Il linguaggio come dato">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Precedente
+              </span>
+              <div class="md-ellipsis">
+                L09 · Il linguaggio come dato
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../11-nlp-nella-pratica/" class="md-footer__link md-footer__link--next" aria-label="Successivo: L11 · NLP nella pratica">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Successivo
+              </span>
+              <div class="md-ellipsis">
+                L11 · NLP nella pratica
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Materiali rilasciati con licenza CC BY 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

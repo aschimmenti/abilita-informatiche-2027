@@ -1,0 +1,3368 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Corso di idoneità per le lauree magistrali di area linguistica e letteraria — Università di Bologna">
+      
+      
+        <meta name="author" content="Andrea Schimmenti">
+      
+      
+        <link rel="canonical" href="https://aschimmenti.github.io/abilita-informatiche-2027/lezioni/12-intelligenza-artificiale/">
+      
+      
+        <link rel="prev" href="../11-nlp-nella-pratica/">
+      
+      
+        <link rel="next" href="../../laboratorio-nlp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>L12 · Che cos'è l'intelligenza artificiale - Abilità Informatiche 2026/27</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Atkinson Hyperlegible";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#l12-che-cose-lintelligenza-artificiale" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-header__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Abilità Informatiche 2026/27
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L12 · Che cos'è l'intelligenza artificiale
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema scuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tema scuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema chiaro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tema chiaro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../info/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Il corso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Lezioni
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../laboratorio-nlp/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Laboratorio NLP
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../letture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Risorse
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-nav__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Abilità Informatiche 2026/27
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il corso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il corso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informazioni ed esame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lezioni
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lezioni
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco A · Fondamenti
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco A · Fondamenti
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-dati-e-macchine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L01 · Dati e macchine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-rappresentazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02 · Come si rappresenta l'informazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-strutturare-i-dati/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03 · Strutturare i dati
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-algoritmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L04 · Algoritmi e pensiero computazionale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bibliografia-e-zotero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L05 · Bibliografia e Zotero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco B · Internet e Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco B · Internet e Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L06 · Internet: la rete delle reti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-web-e-societa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L07 · Il Web e la società
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-laboratorio-pagina-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L08 · Laboratorio: una pagina web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco C · Natural Language Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco C · Natural Language Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-linguaggio-come-dato/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L09 · Il linguaggio come dato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-traduzione-automatica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10 · La traduzione automatica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-nlp-nella-pratica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L11 · NLP nella pratica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L12 · Che cos'è l'intelligenza artificiale
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L12 · Che cos'è l'intelligenza artificiale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-mappa-della-lezione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La mappa della lezione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-che-cosa-chiamiamo-intelligenza-artificiale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Che cosa chiamiamo intelligenza artificiale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Che cosa chiamiamo intelligenza artificiale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#una-definizione-che-si-sposta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una definizione che si sposta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tre-capacita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tre capacità
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-definizione-di-legge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La definizione di legge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-ristretta-e-ai-generale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI ristretta e AI generale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-strade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due strade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-una-storia-per-tappe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Una storia per tappe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Una storia per tappe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1950-il-gioco-dellimitazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1950: il gioco dell'imitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1956-dartmouth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1956: Dartmouth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1966-eliza-e-leffetto-eliza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1966: ELIZA e l'effetto ELIZA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gli-anni-settanta-e-ottanta-i-sistemi-esperti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gli anni Settanta e Ottanta: i sistemi esperti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-limite-delle-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il limite delle regole
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-il-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Il machine learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Il machine learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-vuol-dire-imparare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa vuol dire imparare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#primo-modo-una-regola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primo modo: una regola
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secondo-modo-gli-esempi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondo modo: gli esempi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-modello-sa-solo-cio-che-gli-mostriamo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il modello sa solo ciò che gli mostriamo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imparare-o-imparare-a-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imparare o imparare a memoria?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tre-modi-di-imparare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tre modi di imparare
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-le-reti-neurali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Le reti neurali
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Le reti neurali">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-neurone-artificiale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il neurone artificiale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-neurone-impara-passo-per-passo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un neurone impara, passo per passo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-limite-di-un-neurone-solo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il limite di un neurone solo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-impara-una-rete-intera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come impara una rete intera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terzo-modo-una-rete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terzo modo: una rete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-il-deep-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Il deep learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Il deep learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#profondo-vuol-dire-molti-strati" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Profondo" vuol dire molti strati
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-proprio-nel-2012" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché proprio nel 2012?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sempre-piu-grandi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sempre più grandi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architetture-diverse-per-dati-diversi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architetture diverse per dati diversi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-guadagna-e-che-cosa-si-perde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si guadagna e che cosa si perde
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../laboratorio-nlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratorio NLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risorse
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Risorse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../letture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letture e materiali
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-mappa-della-lezione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La mappa della lezione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-che-cosa-chiamiamo-intelligenza-artificiale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Che cosa chiamiamo intelligenza artificiale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Che cosa chiamiamo intelligenza artificiale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#una-definizione-che-si-sposta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una definizione che si sposta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tre-capacita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tre capacità
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-definizione-di-legge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La definizione di legge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-ristretta-e-ai-generale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI ristretta e AI generale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-strade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due strade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-una-storia-per-tappe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Una storia per tappe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Una storia per tappe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1950-il-gioco-dellimitazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1950: il gioco dell'imitazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1956-dartmouth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1956: Dartmouth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1966-eliza-e-leffetto-eliza" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1966: ELIZA e l'effetto ELIZA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gli-anni-settanta-e-ottanta-i-sistemi-esperti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gli anni Settanta e Ottanta: i sistemi esperti
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-limite-delle-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il limite delle regole
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-il-machine-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Il machine learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Il machine learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-vuol-dire-imparare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa vuol dire imparare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#primo-modo-una-regola" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primo modo: una regola
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secondo-modo-gli-esempi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secondo modo: gli esempi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-modello-sa-solo-cio-che-gli-mostriamo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il modello sa solo ciò che gli mostriamo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imparare-o-imparare-a-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imparare o imparare a memoria?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tre-modi-di-imparare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tre modi di imparare
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-le-reti-neurali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Le reti neurali
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Le reti neurali">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-neurone-artificiale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il neurone artificiale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-neurone-impara-passo-per-passo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un neurone impara, passo per passo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-limite-di-un-neurone-solo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il limite di un neurone solo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-impara-una-rete-intera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come impara una rete intera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terzo-modo-una-rete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terzo modo: una rete
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-il-deep-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Il deep learning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Il deep learning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#profondo-vuol-dire-molti-strati" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "Profondo" vuol dire molti strati
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-proprio-nel-2012" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché proprio nel 2012?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sempre-piu-grandi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sempre più grandi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architetture-diverse-per-dati-diversi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architetture diverse per dati diversi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-guadagna-e-che-cosa-si-perde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si guadagna e che cosa si perde
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="l12-che-cose-lintelligenza-artificiale">L12 · Che cos'è l'intelligenza artificiale<a class="headerlink" href="#l12-che-cose-lintelligenza-artificiale" title="Permanent link">&para;</a></h1>
+<p class="meta">Online · 2 ore · Blocco D — Intelligenza artificiale e LLM</p>
+
+<div class="admonition abstract">
+<p class="admonition-title">In sintesi</p>
+<p>Nelle ultime lezioni abbiamo incontrato le reti neurali, il Transformer e BERT senza spiegare che cosa
+siano. In questa lezione facciamo un passo indietro. Partiamo dalla <strong>definizione di intelligenza
+artificiale</strong> e da una breve <strong>storia per tappe</strong>: il test di Turing, il seminario di Dartmouth, il
+programma ELIZA, i sistemi esperti. Vediamo poi il cambio di strada che ha portato all'AI di oggi: dalle
+regole scritte da persone al <strong><em>machine learning</em></strong>, in cui il programma impara dagli esempi. Infine
+costruiamo una <strong>rete neurale</strong> un pezzo alla volta, a partire da un solo neurone, e vediamo che cosa
+succede quando gli strati diventano molti: è il <strong><em>deep learning</em></strong>. Un unico problema ci accompagna per
+tutta la lezione: capire se una parola è italiana o inglese.</p>
+</div>
+<div class="slides-embed">
+  <iframe src="../../slides/L12.html" title="Slide della lezione 12" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="slides-links">
+  <a class="md-button" href="../../slides/L12.html" target="_blank" rel="noopener">Slide a schermo intero</a>
+  <a class="md-button" href="../../slides/L12.pdf" target="_blank" rel="noopener">Slide in PDF</a>
+</p>
+
+<h2 id="obiettivi">Obiettivi<a class="headerlink" href="#obiettivi" title="Permanent link">&para;</a></h2>
+<p>Alla fine della lezione saprete:</p>
+<ul>
+<li>spiegare che cosa si intende per <strong>intelligenza artificiale</strong> e perché la definizione cambia nel tempo;</li>
+<li>mettere in relazione <strong>AI</strong>, <strong><em>machine learning</em></strong>, <strong><em>deep learning</em></strong> e <strong>Transformer</strong>;</li>
+<li>distinguere l'<strong>AI simbolica</strong>, basata su regole, dall'apprendimento dagli esempi, con i pregi e i
+  limiti di ciascuna strada;</li>
+<li>raccontare le tappe principali della storia dell'AI e spiegare che cosa misura il <strong>test di Turing</strong> e
+  che cos'è l'<strong>effetto ELIZA</strong>;</li>
+<li>distinguere l'apprendimento <strong>supervisionato</strong>, <strong>non supervisionato</strong>, <strong>per rinforzo</strong> e
+  <strong>auto-supervisionato</strong>;</li>
+<li>riconoscere un caso di <strong>sovradattamento</strong> e spiegare perché un modello si valuta su dati mai visti;</li>
+<li>descrivere come un <strong>neurone artificiale</strong> calcola una risposta e come una <strong>rete</strong> impara dai propri
+  errori;</li>
+<li>spiegare che cosa vuol dire "profondo" in <em>deep learning</em> e che cosa si perde in trasparenza.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">I dati degli esempi</p>
+<p>I numeri sulle parole italiane e inglesi li abbiamo calcolati noi sui due treebank della L09, UD
+Italian-ISDT e UD English-EWT. Abbiamo tenuto le parole di almeno tre lettere che compaiono almeno tre
+volte, abbiamo tolto gli accenti (per non rendere il compito troppo facile), i nomi propri e le parole
+presenti in entrambi i corpora, come <em>radio</em>, <em>film</em> e <em>idea</em>. Ne abbiamo estratte a caso 3.000 per lingua:
+5.000 servono per imparare, 1.000 per la verifica.</p>
+</div>
+<hr />
+<h2 id="la-mappa-della-lezione">La mappa della lezione<a class="headerlink" href="#la-mappa-della-lezione" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="Intelligenza artificiale, machine learning, deep learning e Transformer come insiemi contenuti uno nell'altro" loading="lazy" src="../../assets/img/L12/insiemi.png" width="850" /></p>
+<figcaption>Ogni insieme contiene il successivo. Rielaborazione nostra.</figcaption>
+</figure>
+<p>Le parole <em>intelligenza artificiale</em>, <em>machine learning</em> e <em>deep learning</em> si usano spesso come sinonimi, ma
+indicano insiemi contenuti uno nell'altro. L'<strong>intelligenza artificiale</strong> è il campo più ampio e comprende
+anche programmi che non imparano nulla, come ELIZA. Il <strong><em>machine learning</em></strong> è la parte dell'AI in cui i
+programmi imparano dagli esempi. Il <strong><em>deep learning</em></strong> è il <em>machine learning</em> fatto con reti neurali a
+molti strati, e il <strong>Transformer</strong> è un particolare tipo di rete. In questa lezione percorriamo la figura
+dall'esterno verso l'interno.</p>
+<hr />
+<h2 id="1-che-cosa-chiamiamo-intelligenza-artificiale">1. Che cosa chiamiamo intelligenza artificiale<a class="headerlink" href="#1-che-cosa-chiamiamo-intelligenza-artificiale" title="Permanent link">&para;</a></h2>
+<h3 id="una-definizione-che-si-sposta">Una definizione che si sposta<a class="headerlink" href="#una-definizione-che-si-sposta" title="Permanent link">&para;</a></h3>
+<p>Nel 1955 John McCarthy e altri tre ricercatori proposero di studiare come costruire macchine capaci di
+comportamenti che chiameremmo <strong>intelligenti</strong>, se a tenerli fosse una persona. È ancora la definizione più
+usata, e ha un difetto: quello che consideriamo intelligente cambia nel tempo. Giocare a scacchi, leggere un
+testo stampato, trovare la strada più breve tra due città sono stati problemi di intelligenza artificiale.
+Oggi li chiamiamo <em>app di scacchi</em>, <em>OCR</em> e <em>navigatore</em>. Questo fenomeno ha un nome, <strong>effetto AI</strong>: quando
+un problema è risolto, la soluzione sembra un programma come gli altri.</p>
+<h3 id="tre-capacita">Tre capacità<a class="headerlink" href="#tre-capacita" title="Permanent link">&para;</a></h3>
+<p>Un modo utile di orientarsi è chiedersi quali di queste tre capacità possiede un sistema.</p>
+<table>
+<thead>
+<tr>
+<th>Capacità</th>
+<th>Che cosa vuol dire</th>
+<th>Esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ragionamento</strong></td>
+<td>trarre conclusioni da ciò che si sa, risolvere problemi, pianificare</td>
+<td>scegliere una mossa a scacchi</td>
+</tr>
+<tr>
+<td><strong>Apprendimento</strong></td>
+<td>migliorare con l'esperienza o con i dati</td>
+<td>un filtro antispam che si aggiorna</td>
+</tr>
+<tr>
+<td><strong>Azione autonoma</strong></td>
+<td>percepire l'ambiente, decidere e agire senza una guida continua</td>
+<td>un robot aspirapolvere</td>
+</tr>
+</tbody>
+</table>
+<p>Pochi sistemi le hanno tutte e tre. <em>Deep Blue</em>, il computer che nel 1997 vinse a scacchi contro il campione
+del mondo, ragionava molto bene e non imparava quasi nulla. Un riconoscitore di entità come quello della L11
+impara dagli esempi, ma non agisce. Un robot aspirapolvere agisce da solo, con un ragionamento molto limitato.
+Su altri casi gli studiosi discutono: se quello che fa un chatbot si possa chiamare "ragionamento" è una
+questione aperta.</p>
+<h3 id="la-definizione-di-legge">La definizione di legge<a class="headerlink" href="#la-definizione-di-legge" title="Permanent link">&para;</a></h3>
+<p>Dal 2024 in Europa esiste anche una definizione giuridica, quella dell'<strong>AI Act</strong> (Regolamento UE
+2024/1689, art. 3). Un sistema di AI è un sistema automatizzato che lavora con <strong>livelli di autonomia
+variabili</strong>, che <strong>può</strong> adattarsi dopo la messa in uso e che <strong>deduce</strong> dall'input ricevuto come generare un
+output (previsioni, contenuti, raccomandazioni o decisioni) capace di influenzare l'ambiente fisico o
+virtuale. Il considerando 12 chiarisce che restano fuori i programmi che si limitano a eseguire in automatico
+regole scritte da persone. Dell'AI Act parleremo nella L15.</p>
+<h3 id="ai-ristretta-e-ai-generale">AI ristretta e AI generale<a class="headerlink" href="#ai-ristretta-e-ai-generale" title="Permanent link">&para;</a></h3>
+<p>Tutti i sistemi che abbiamo sono esempi di <strong>AI ristretta</strong> (<em>narrow AI</em>): sanno fare un compito o una
+famiglia di compiti. Deep Blue, che batteva i campioni di scacchi, non sapeva giocare a tris. L'<strong>AI
+generale</strong> (<em>artificial general intelligence</em>, AGI) saprebbe invece affrontare qualsiasi compito intellettuale
+umano. È un'ipotesi, e non c'è accordo nemmeno su come la riconosceremmo. I grandi modelli linguistici
+rendono il confine meno netto, perché lo stesso sistema traduce, riassume e scrive programmi; i loro errori
+mostrano però che questa capacità è ancora irregolare.</p>
+<h3 id="due-strade">Due strade<a class="headerlink" href="#due-strade" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Nell'AI simbolica una persona scrive le regole; nel machine learning il computer ricava un modello dagli esempi" loading="lazy" src="../../assets/img/L12/regole-esempi.png" width="850" /></p>
+</figure>
+<p>Nella storia dell'AI si alternano due strade, che in questo corso avete già incontrato più volte.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Con le regole (AI simbolica)</th>
+<th>Con gli esempi (<em>machine learning</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plurale italiano (L04)</td>
+<td><em>-o → -i</em>, <em>-a → -e</em>, elenco di eccezioni</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Traduzione (L10)</td>
+<td>dizionari e grammatiche</td>
+<td>corpora paralleli</td>
+</tr>
+<tr>
+<td>Sentiment (L11)</td>
+<td>lessico di parole con un punteggio</td>
+<td>frasi annotate</td>
+</tr>
+<tr>
+<td><strong>Pregio</strong></td>
+<td>si sa sempre perché il sistema ha risposto così</td>
+<td>funziona anche in casi imprevisti</td>
+</tr>
+<tr>
+<td><strong>Difetto</strong></td>
+<td>le eccezioni non finiscono mai</td>
+<td>è difficile sapere perché ha risposto così</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-una-storia-per-tappe">2. Una storia per tappe<a class="headerlink" href="#2-una-storia-per-tappe" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="Linea del tempo dell'intelligenza artificiale dal 1950 a oggi" loading="lazy" src="../../assets/img/L12/linea-del-tempo.png" width="900" /></p>
+<figcaption>Le tappe principali. La curva è indicativa e serve solo a mostrare l'alternanza di entusiasmi e
+delusioni. Rielaborazione nostra.</figcaption>
+</figure>
+<h3 id="1950-il-gioco-dellimitazione">1950: il gioco dell'imitazione<a class="headerlink" href="#1950-il-gioco-dellimitazione" title="Permanent link">&para;</a></h3>
+<p>Alan Turing, che abbiamo incontrato nella L01, nel 1950 pubblica un articolo che si apre con una domanda: le
+macchine possono pensare? Poiché nessuno sa definire con precisione "pensare", Turing propone di sostituire la
+domanda con un <strong>gioco</strong>. Una persona conversa per iscritto con due interlocutori, un essere umano e una
+macchina, e deve capire chi è chi. Se non ci riesce, la macchina ha superato la prova. È quello che oggi
+chiamiamo <strong>test di Turing</strong>.</p>
+<p>Il test misura la capacità di <strong>sembrare umani in una conversazione</strong>. Lascia fuori altre forme di
+intelligenza e premia chi sa ingannare bene. Uno studio recente lo mostra con chiarezza. Jones e Bergen (2026)
+hanno fatto giocare circa 500 persone, con conversazioni di cinque minuti.</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Quante volte è stato scambiato per l'umano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-4.5, istruito a recitare un personaggio</td>
+<td>73%</td>
+</tr>
+<tr>
+<td>LLaMA 3.1, con le stesse istruzioni</td>
+<td>56%</td>
+</tr>
+<tr>
+<td><em>affidandosi al caso</em></td>
+<td><em>50%</em></td>
+</tr>
+<tr>
+<td>ELIZA, un programma del 1966</td>
+<td>23%</td>
+</tr>
+<tr>
+<td>GPT-4o, senza istruzioni</td>
+<td>21%</td>
+</tr>
+</tbody>
+</table>
+<p>GPT-4.5 è stato scelto come umano più spesso delle persone vere. Allo stesso tempo GPT-4o, un sistema molto
+più capace di ELIZA, ha ottenuto un risultato simile al suo, perché nessuno gli aveva chiesto di recitare.</p>
+<div class="admonition note">
+<p class="admonition-title">Sembrare e capire: la stanza cinese</p>
+<p>Nel 1980 il filosofo John Searle propose un esperimento mentale. Una persona che <strong>non sa il cinese</strong> è
+chiusa in una stanza con un manuale, che le dice con quali simboli rispondere ai simboli che riceve. Chi
+sta fuori legge risposte perfette e pensa di parlare con un madrelingua. La persona nella stanza però
+manipola segni senza capirli, e per Searle un computer fa la stessa cosa. Tra le obiezioni, la più nota
+dice che a capire potrebbe essere il sistema nel suo insieme, cioè la persona con il suo manuale. La
+discussione è tornata attuale con i modelli linguistici: un sistema che ha visto solo la <strong>forma</strong> dei
+testi può arrivare al loro <strong>significato</strong>? (Bender e Koller, 2020).</p>
+</div>
+<h3 id="1956-dartmouth">1956: Dartmouth<a class="headerlink" href="#1956-dartmouth" title="Permanent link">&para;</a></h3>
+<p>L'espressione <strong><em>artificial intelligence</em></strong> nasce con un seminario estivo organizzato nel 1956 al Dartmouth
+College, nel New Hampshire, da McCarthy con Marvin Minsky, Nathaniel Rochester e Claude Shannon. La proposta
+di finanziamento partiva da un'ipotesi: ogni aspetto dell'intelligenza si può descrivere in modo così preciso
+da permettere a una macchina di simularlo. Da questa idea discende l'<strong>AI simbolica</strong>, che rappresenta la
+conoscenza con simboli e il ragionamento con regole. Gli organizzatori contavano di fare progressi importanti
+in una sola estate, con una decina di persone.</p>
+<h3 id="1966-eliza-e-leffetto-eliza">1966: ELIZA e l'effetto ELIZA<a class="headerlink" href="#1966-eliza-e-leffetto-eliza" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Una conversazione con ELIZA su un vecchio terminale" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/ELIZA_conversation.png?width=900" width="560" /></p>
+<figcaption>Una conversazione con ELIZA. Fonte: Wikimedia Commons, pubblico dominio.</figcaption>
+</figure>
+<p><strong>ELIZA</strong>, scritta da Joseph Weizenbaum al MIT, imita uno psicoterapeuta che rimanda al paziente le sue stesse
+parole. La scelta del personaggio è astuta: un terapeuta che fa domande può conversare a lungo senza sapere
+nulla del mondo. Il programma cerca nella frase una parola chiave, applica uno schema di risposta e, se non
+trova nulla, dice qualcosa di generico. Possiamo scriverne una versione italiana in poche righe di Python:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">REGOLE</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"\b(madre|padre|sorella|fratello)\b"</span><span class="p">,</span> <span class="s2">"Mi parli ancora della sua famiglia."</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"\bsono (.+)"</span><span class="p">,</span>                        <span class="s2">"Da quanto tempo è </span><span class="si">{}</span><span class="s2">?"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"\bmi sento (.+)"</span><span class="p">,</span>                    <span class="s2">"Le capita spesso di sentirsi </span><span class="si">{}</span><span class="s2">?"</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">r</span><span class="s2">"\b(sempre|mai|tutti|nessuno)\b"</span><span class="p">,</span>     <span class="s2">"Può farmi un esempio preciso?"</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">eliza</span><span class="p">(</span><span class="n">frase</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">schema</span><span class="p">,</span> <span class="n">risposta</span> <span class="ow">in</span> <span class="n">REGOLE</span><span class="p">:</span>
+        <span class="n">trovato</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">frase</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">".!"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">trovato</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">risposta</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">trovato</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">"Capisco. Continui pure."</span>
+</code></pre></div>
+<p><code>(.+)</code> significa "qualsiasi cosa" e la parte che corrisponde finisce al posto di <code>{}</code> nella risposta. Il
+programma prova le regole nell'ordine, con la stessa struttura <em>se… allora…</em> della L04. Ecco che cosa risponde:</p>
+<table>
+<thead>
+<tr>
+<th>Noi</th>
+<th>Il programma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sono stanca di studiare.</td>
+<td>Da quanto tempo è stanca di studiare?</td>
+</tr>
+<tr>
+<td>Mia madre dice che esagero.</td>
+<td>Mi parli ancora della sua famiglia.</td>
+</tr>
+<tr>
+<td>Gli esami vanno sempre male.</td>
+<td>Può farmi un esempio preciso?</td>
+</tr>
+<tr>
+<td>Ieri ho mangiato la pizza.</td>
+<td>Capisco. Continui pure.</td>
+</tr>
+<tr>
+<td>Sono una lavatrice.</td>
+<td>Da quanto tempo è una lavatrice?</td>
+</tr>
+</tbody>
+</table>
+<p>Finché stiamo al gioco, il programma sembra ascoltare. L'ultima riga mostra che cosa c'è sotto.</p>
+<p>Weizenbaum raccontò dieci anni dopo che la sua segretaria, che lo aveva visto lavorare al programma per mesi,
+dopo qualche battuta gli chiese di uscire dalla stanza per parlare con ELIZA da sola. La tendenza ad attribuire
+comprensione, intenzioni ed emozioni a una macchina che usa il linguaggio si chiama oggi <strong>effetto ELIZA</strong>.
+Funziona anche su chi sa come è fatto il programma, e con i chatbot di oggi, che parlano molto meglio, è ancora
+più forte. Ne terremo conto nella L14.</p>
+<div class="admonition tip">
+<p class="admonition-title">ELIZA è tornata</p>
+<p>Il codice originale di ELIZA, creduto perduto, è stato ritrovato nel 2021 negli archivi del MIT e rimesso
+in funzione alla fine del 2024 (Lane et al., 2025). Una ricostruzione fedele si può provare nel browser, in
+inglese: <a href="https://anthay.github.io/eliza.html">anthay.github.io/eliza.html</a>.</p>
+</div>
+<h3 id="gli-anni-settanta-e-ottanta-i-sistemi-esperti">Gli anni Settanta e Ottanta: i sistemi esperti<a class="headerlink" href="#gli-anni-settanta-e-ottanta-i-sistemi-esperti" title="Permanent link">&para;</a></h3>
+<p>Se l'intelligenza generale era troppo difficile, si poteva provare con quella di uno specialista. Un <strong>sistema
+esperto</strong> raccoglie il sapere di un esperto in centinaia di regole (la <strong>base di conoscenza</strong>) e le combina con
+un programma, il <strong>motore di inferenza</strong>, per arrivare a una conclusione. Il più noto è <strong>MYCIN</strong>, sviluppato a
+Stanford per le infezioni del sangue e le meningiti. Una sua regola, semplificata, dice: <em>se il batterio è
+gram-positivo, ha forma di cocco e cresce in catene, allora c'è un indizio (con forza 0,7) che sia uno
+streptococco</em>. In una valutazione in cui i giudici non sapevano chi avesse proposto ciascuna terapia, MYCIN
+ottenne il 65% di giudizi favorevoli; cinque specialisti di Stanford ottennero tra il 42,5% e il 62,5% (Yu et
+al., 1979). Nonostante questo MYCIN non fu mai usato in corsia: non era chiaro chi avrebbe risposto di un suo
+errore.</p>
+<h3 id="il-limite-delle-regole">Il limite delle regole<a class="headerlink" href="#il-limite-delle-regole" title="Permanent link">&para;</a></h3>
+<p>Un esempio classico di ragionamento automatico: <em>tutti gli uccelli volano; Titti è un uccello; quindi Titti
+vola</em>. E se Titti è un pinguino? Un pulcino? Se ha un'ala rotta, o è in gabbia? L'approccio basato su regole
+si scontra con tre difficoltà:</p>
+<ul>
+<li><strong>le eccezioni non finiscono mai</strong>, come avevamo visto nella L04 con <em>uomo → uomini</em> e <em>dito → dita</em>;</li>
+<li><strong>molto di ciò che sappiamo non sappiamo dirlo</strong>: riconosciamo la faccia di un'amica, ma nessuno saprebbe
+  scrivere le regole per farlo;</li>
+<li><strong>le regole non si aggiornano da sole</strong>: ogni novità richiede l'intervento di una persona.</li>
+</ul>
+<p>Più volte le promesse superarono i risultati e i finanziamenti vennero tagliati. Questi periodi si chiamano
+<strong>inverni dell'AI</strong>; i due principali cadono negli anni Settanta e tra la fine degli anni Ottanta e i primi
+Novanta. Il rapporto ALPAC del 1966, di cui abbiamo parlato nella L10, anticipò il primo.</p>
+<p>Il punto più alto di questa strada è <strong>Deep Blue</strong>, il computer IBM che nel 1997 batté Garry Kasparov
+valutando circa 200 milioni di posizioni al secondo, con criteri definiti in buona parte da persone. Per il Go,
+un gioco con molte più mosse possibili, la forza di calcolo non sarebbe bastata: serviva l'altra strada.</p>
+<hr />
+<h2 id="3-il-machine-learning">3. Il <em>machine learning</em><a class="headerlink" href="#3-il-machine-learning" title="Permanent link">&para;</a></h2>
+<h3 id="che-cosa-vuol-dire-imparare">Che cosa vuol dire imparare<a class="headerlink" href="#che-cosa-vuol-dire-imparare" title="Permanent link">&para;</a></h3>
+<p>Tom Mitchell (1997) ha dato una definizione diventata classica: un programma <strong>impara</strong> se, con l'esperienza,
+migliora in un certo compito secondo una certa misura. Servono quindi tre cose, e nel nostro esempio sono
+queste: un <strong>compito</strong> (dire se una parola è italiana o inglese), un'<strong>esperienza</strong> (5.000 parole di cui
+conosciamo la lingua), una <strong>misura</strong> (quante ne indovina su 1.000 che non ha mai visto). In italiano il
+<em>machine learning</em> si chiama <strong>apprendimento automatico</strong>.</p>
+<h3 id="primo-modo-una-regola">Primo modo: una regola<a class="headerlink" href="#primo-modo-una-regola" title="Permanent link">&para;</a></h3>
+<p>Risolviamo prima il problema senza apprendimento, con una regola scritta da noi: <strong>se la parola finisce per
+vocale, è italiana; altrimenti è inglese</strong>. Sulle 1.000 parole di verifica la regola indovina il <strong>92,1%</strong>
+delle volte. Sbaglia 70 parole inglesi (<em>bike</em>, <em>name</em>, <em>eye</em>, <em>more</em>, <em>snake</em>) e 9 italiane (<em>ovest</em>, <em>nord</em>,
+<em>nessun</em>, <em>tunnel</em>, <em>caos</em>). Per migliorare dovremmo aggiungere altre regole, una per ogni eccezione.</p>
+<h3 id="secondo-modo-gli-esempi">Secondo modo: gli esempi<a class="headerlink" href="#secondo-modo-gli-esempi" title="Permanent link">&para;</a></h3>
+<p>Proviamo con l'apprendimento. Descriviamo ogni parola con <strong>52 tratti</strong>: quali lettere contiene (26) e con
+quale lettera finisce (altri 26). Il programma assegna a ogni tratto un <strong>peso</strong>, positivo se spinge verso
+l'italiano e negativo se spinge verso l'inglese. All'inizio i pesi non dicono nulla; il programma guarda le
+5.000 parole e li corregge finché sbaglia il meno possibile. Ecco alcuni dei pesi che ha trovato:</p>
+<figure>
+<p><img alt="I pesi appresi: le finali in i, a, o spingono verso l'italiano; w, k, y e le finali in s, d, t verso l'inglese" loading="lazy" src="../../assets/img/L12/pesi.png" width="800" /></p>
+<figcaption>Alcuni dei 52 pesi appresi. Elaborazione nostra su UD Italian-ISDT e UD English-EWT.</figcaption>
+</figure>
+<p>Senza che nessuno glielo dicesse, il programma ha <strong>riscoperto la nostra regola</strong>: le finali in <em>-i</em>, <em>-a</em> e
+<em>-o</em> sono l'indizio più forte. L'ha anche resa più precisa, perché la <em>-e</em> finale vale circa la metà: molte
+parole inglesi finiscono così. E ha trovato indizi che non avevamo scritto, come la <em>w</em>, la <em>k</em>, la <em>y</em> e le
+finali in <em>-s</em>, <em>-d</em> e <em>-t</em>. Il risultato sale al <strong>93,3%</strong>: ora <em>bike</em>, <em>eye</em> e <em>snake</em> sono riconosciute
+come inglesi. Continua invece a sbagliare <em>name</em>, che con i tratti a disposizione somiglia davvero a una parola
+italiana (si pensi a <em>mane</em>).</p>
+<h3 id="il-modello-sa-solo-cio-che-gli-mostriamo">Il modello sa solo ciò che gli mostriamo<a class="headerlink" href="#il-modello-sa-solo-cio-che-gli-mostriamo" title="Permanent link">&para;</a></h3>
+<p>L'esempio mette in luce due scelte che abbiamo fatto noi. Abbiamo scelto <strong>i tratti</strong>: contando solo le lettere,
+<em>name</em> e <em>mane</em> sono quasi uguali. E abbiamo scelto <strong>gli esempi</strong>: nel treebank italiano si trovano
+<em>kalashnikov</em> e <em>tunnel</em>, che il programma impara come parole italiane.</p>
+<p>Queste scelte possono portare a risposte giuste per ragioni sbagliate. In un esperimento celebre, Ribeiro e
+colleghi (2016) addestrarono apposta un classificatore con foto di lupi sulla neve e di husky senza neve. Il
+sistema distingueva bene i due animali nelle foto simili a quelle viste, e quando i ricercatori controllarono
+che cosa guardasse scoprirono che guardava la <strong>neve</strong>.</p>
+<h3 id="imparare-o-imparare-a-memoria">Imparare o imparare a memoria?<a class="headerlink" href="#imparare-o-imparare-a-memoria" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Con poche parole la rete indovina tutte quelle viste e solo il 65% delle altre; con 5.000 parole arriva al 95%" loading="lazy" src="../../assets/img/L12/curva-esempi.png" width="800" /></p>
+<figcaption>Una rete neurale addestrata su un numero crescente di parole (media di sei prove). Elaborazione
+nostra.</figcaption>
+</figure>
+<p>Se addestriamo un modello abbastanza grande su sole 20 parole, le indovina tutte; sulle parole nuove però si
+ferma al 65%, e tirando a sorte si arriverebbe già al 50%. Ha imparato le soluzioni a memoria, come uno studente che sa
+rifare solo gli esercizi già visti. Questo difetto si chiama <strong>sovradattamento</strong> (<em>overfitting</em>). I rimedi
+principali sono due: <strong>più esempi</strong> (con 5.000 parole si arriva al 95%) e una <strong>verifica su dati mai visti</strong>,
+per accorgersi del problema. È il motivo per cui nella L11 abbiamo detto che una parte del <em>gold standard</em> va
+tenuta da parte.</p>
+<h3 id="tre-modi-di-imparare">Tre modi di imparare<a class="headerlink" href="#tre-modi-di-imparare" title="Permanent link">&para;</a></h3>
+<p><strong>Apprendimento supervisionato.</strong> Il modello riceve esempi con la risposta giusta e impara a darla sui casi
+nuovi. La risposta può essere una categoria (<em>italiano</em> o <em>inglese</em>, <em>spam</em> o <em>non spam</em>) oppure un numero (il
+prezzo di una casa). Sono supervisionati il riconoscimento delle entità e l'analisi del sentiment della L11. Il
+costo principale è l'annotazione: qualcuno deve scrivere le risposte, e il modello impara anche gli errori e i
+pregiudizi di chi le ha scritte.</p>
+<p><strong>Apprendimento non supervisionato.</strong> Il modello riceve esempi senza risposta e cerca delle regolarità. Abbiamo
+preso 400 brani di circa 1.000 caratteri, metà italiani e metà inglesi, e abbiamo chiesto a un programma di
+dividerli in due gruppi guardando solo la frequenza delle lettere, senza dirgli che c'erano due lingue.</p>
+<figure>
+<p><img alt="I brani disposti secondo la frequenza di h e i formano due nuvole, che l'algoritmo separa" loading="lazy" src="../../assets/img/L12/raggruppamento.png" width="900" /></p>
+<figcaption>Ogni punto è un brano. Per poterlo disegnare mostriamo due lettere, il calcolo ne usa 26 (algoritmo
+<em>k-means</em>). Elaborazione nostra.</figcaption>
+</figure>
+<p>I due gruppi corrispondono alle due lingue: 400 brani su 400. Ci sono però alcune cautele. Il programma non sa
+che cosa sia una lingua, e il nome dei gruppi lo mettiamo noi, come per i topic della L11. Con brani di soli 100
+caratteri la corrispondenza scende al 94,5%. E se chiediamo <strong>tre</strong> gruppi il programma ne trova tre: divide in
+due i testi italiani, senza un motivo evidente. Un algoritmo di raggruppamento trova sempre il numero di gruppi
+che gli chiediamo.</p>
+<p><strong>Apprendimento per rinforzo.</strong> Un <strong>agente</strong> sceglie delle azioni in un <strong>ambiente</strong> e riceve premi o
+penalità. Nessuno gli mostra la mossa giusta: scopre solo alla fine se è andata bene, e impara per tentativi ed
+errori.</p>
+<figure>
+<p><img alt="L'agente compie un'azione, l'ambiente restituisce una nuova situazione e una ricompensa" loading="lazy" src="../../assets/img/L12/rinforzo.png" width="650" /></p>
+</figure>
+<p>Così ha imparato <strong>AlphaGo</strong>, il programma che nel 2016 ha battuto a Go il campione Lee Sedol: prima ha studiato
+partite umane, poi ha giocato un numero enorme di partite contro sé stesso (Silver et al., 2016). Nella seconda
+partita la sua mossa 37 sembrò un errore a tutti i commentatori e si rivelò decisiva.</p>
+<div class="admonition note">
+<p class="admonition-title">E i modelli linguistici?</p>
+<p>I modelli linguistici usano una variante del primo modo, l'apprendimento <strong>auto-supervisionato</strong>: le
+risposte giuste sono già nel testo. Si copre una parola (<em>C'era una volta un pezzo di…</em>), si chiede al
+modello di indovinarla e si confronta la risposta con l'originale. Nessuno deve annotare nulla, e ogni
+pagina scritta diventa un esercizio. È l'idea di word2vec (L10) e di BERT (L11). I chatbot aggiungono poi
+l'apprendimento per rinforzo, usando i giudizi di persone: ne parleremo nella L13.</p>
+</div>
+<hr />
+<h2 id="4-le-reti-neurali">4. Le reti neurali<a class="headerlink" href="#4-le-reti-neurali" title="Permanent link">&para;</a></h2>
+<h3 id="il-neurone-artificiale">Il neurone artificiale<a class="headerlink" href="#il-neurone-artificiale" title="Permanent link">&para;</a></h3>
+<p>Nel 1943 Warren McCulloch e Walter Pitts descrissero un modello matematico molto semplificato del neurone: riceve
+dei segnali, li somma e <strong>si attiva</strong> se la somma supera una <strong>soglia</strong>. Il cervello è stato l'ispirazione, ma un
+neurone artificiale esegue solo moltiplicazioni e somme.</p>
+<figure>
+<p><img alt="Un neurone con due tratti in ingresso, due pesi, una somma e una soglia" loading="lazy" src="../../assets/img/L12/neurone.png" width="850" /></p>
+<figcaption>Il neurone moltiplica ogni tratto per il suo peso, somma i risultati e decide.</figcaption>
+</figure>
+<p>Il programma con 52 pesi della sezione 3 è già un neurone artificiale.</p>
+<h3 id="un-neurone-impara-passo-per-passo">Un neurone impara, passo per passo<a class="headerlink" href="#un-neurone-impara-passo-per-passo" title="Permanent link">&para;</a></h3>
+<p>Nel 1958 Frank Rosenblatt presentò il <strong>percettrone</strong>, un neurone capace di trovare i pesi da solo. La regola è
+semplice:</p>
+<ul>
+<li>se la risposta è giusta, i pesi restano come sono;</li>
+<li>se ha risposto <em>inglese</em> ma la parola è italiana, aumenta di 1 i pesi dei tratti presenti;</li>
+<li>se ha risposto <em>italiano</em> ma la parola è inglese, diminuisce di 1 i pesi dei tratti presenti.</li>
+</ul>
+<p>Proviamo con due soli tratti: <strong>V</strong> (<em>finisce per vocale</em>) e <strong>K</strong> (<em>contiene k, w, x o y</em>). Ogni tratto vale 1
+se è presente e 0 se manca. I pesi partono da 0 e 0; se la somma è <strong>maggiore di 0</strong> la risposta è <em>italiano</em>,
+altrimenti <em>inglese</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Parola</th>
+<th>V</th>
+<th>K</th>
+<th>Somma</th>
+<th>Risposta</th>
+<th>Giusta?</th>
+<th>Nuovi pesi (V, K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>casa</em></td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>inglese</td>
+<td>no</td>
+<td><strong>1</strong>, 0</td>
+</tr>
+<tr>
+<td><em>window</em></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>inglese</td>
+<td>sì</td>
+<td>1, 0</td>
+</tr>
+<tr>
+<td><em>maybe</em></td>
+<td>1</td>
+<td>1</td>
+<td>1 + 0 = 1</td>
+<td>italiano</td>
+<td>no</td>
+<td><strong>0</strong>, <strong>−1</strong></td>
+</tr>
+<tr>
+<td><em>luna</em></td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>inglese</td>
+<td>no</td>
+<td><strong>1</strong>, −1</td>
+</tr>
+<tr>
+<td><em>maybe</em></td>
+<td>1</td>
+<td>1</td>
+<td>1 − 1 = 0</td>
+<td>inglese</td>
+<td>sì</td>
+<td>1, −1</td>
+</tr>
+<tr>
+<td><em>casa</em></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>italiano</td>
+<td>sì</td>
+<td>1, −1</td>
+</tr>
+<tr>
+<td><em>window</em></td>
+<td>0</td>
+<td>1</td>
+<td>−1</td>
+<td>inglese</td>
+<td>sì</td>
+<td>1, −1</td>
+</tr>
+</tbody>
+</table>
+<p>Dopo tre errori e tre correzioni il neurone ha capito che la vocale finale è un indizio a favore dell'italiano
+e che <em>k, w, x, y</em> sono indizi contrari. Tutto l'apprendimento delle reti neurali, anche di quelle più grandi,
+segue questo schema: sbagliare e ritoccare dei numeri.</p>
+<h3 id="il-limite-di-un-neurone-solo">Il limite di un neurone solo<a class="headerlink" href="#il-limite-di-un-neurone-solo" title="Permanent link">&para;</a></h3>
+<p>Proviamo un compito che per noi è banale: controllare l'accordo tra soggetto e verbo. La frase è corretta se
+sono tutti e due singolari (<em>il cane abbaia</em>) o tutti e due plurali (<em>i cani abbaiano</em>).</p>
+<figure>
+<p><img alt="A sinistra, le quattro combinazioni di soggetto e verbo: nessuna retta separa quelle corrette. A destra, una rete con due neuroni intermedi risolve il problema" loading="lazy" src="../../assets/img/L12/concordanza.png" width="900" /></p>
+<figcaption>L'asterisco indica le frasi scorrette. Rielaborazione nostra.</figcaption>
+</figure>
+<p>Un neurone solo non può riuscirci, con nessuna coppia di pesi: equivale a separare con una riga dritta i punti
+blu da quelli arancioni nella parte sinistra della figura, e quella riga non esiste. Marvin Minsky e Seymour
+Papert lo dimostrarono nel 1969 con un problema equivalente, e il loro libro contribuì a raffreddare l'interesse
+per i neuroni artificiali.</p>
+<p>La soluzione è aggiungere uno <strong>strato</strong> intermedio. Un neurone si attiva solo per <em>*i cani abbaia</em>, un altro
+solo per <em>*il cane abbaiano</em>, e l'ultimo segnala un errore se almeno uno dei due è attivo. I neuroni intermedi
+hanno costruito dei <strong>tratti nuovi</strong>, che nell'ingresso non c'erano. Una <strong>rete neurale</strong> è questo: neuroni
+disposti a strati, in cui ogni strato lavora sui risultati del precedente.</p>
+<h3 id="come-impara-una-rete-intera">Come impara una rete intera<a class="headerlink" href="#come-impara-una-rete-intera" title="Permanent link">&para;</a></h3>
+<p>Con molti strati nasce un problema: quando la rete sbaglia, quale dei tanti pesi va corretto? La risposta è la
+<strong>retropropagazione</strong> (<em>backpropagation</em>), resa popolare da Rumelhart, Hinton e Williams (1986). Si misura
+quanto la rete ha sbagliato, si risale dall'ultimo strato al primo calcolando quanto ogni peso ha contribuito
+all'errore e si ritocca ogni peso di pochissimo, nella direzione che lo riduce. Poi si ripete, milioni di volte.</p>
+<figure>
+<p><img alt="Una pallina scende a piccoli passi lungo una curva, dai pesi casuali ai pesi buoni" loading="lazy" src="../../assets/img/L12/discesa.png" width="750" /></p>
+<figcaption>Schema illustrativo con un solo peso.</figcaption>
+</figure>
+<p>L'immagine più usata è quella di chi scende da una montagna nella nebbia: non vede la valle, ma sente sotto i
+piedi da che parte il terreno scende, e fa un piccolo passo alla volta. Il procedimento si chiama <strong>discesa del
+gradiente</strong>.</p>
+<h3 id="terzo-modo-una-rete">Terzo modo: una rete<a class="headerlink" href="#terzo-modo-una-rete" title="Permanent link">&para;</a></h3>
+<p>Torniamo al nostro problema con una rete che vede le prime e le ultime sei lettere di ogni parola, ciascuna con
+la sua posizione.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Chi decide che cosa conta</th>
+<th>Pesi</th>
+<th>Risposte giuste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Regola</strong></td>
+<td>noi</td>
+<td>0</td>
+<td>92,1%</td>
+</tr>
+<tr>
+<td><strong>Neurone</strong></td>
+<td>noi scegliamo i tratti, lui i pesi</td>
+<td>53</td>
+<td>93,3%</td>
+</tr>
+<tr>
+<td><strong>Rete</strong> con tre strati di pesi</td>
+<td>la rete, a partire dalle lettere</td>
+<td>22.145</td>
+<td>circa 94,5%</td>
+</tr>
+</tbody>
+</table>
+<p>La rete ha quattrocento volte più pesi del neurone e guadagna poco più di un punto. Su un problema semplice come
+questo una regola di mezza riga basta: vale la pena ricordarsene ogni volta che qualcuno propone l'intelligenza
+artificiale come soluzione a tutto. Le reti grandi sono utili dove <strong>le regole non le sappiamo scrivere</strong>.</p>
+<hr />
+<h2 id="5-il-deep-learning">5. Il <em>deep learning</em><a class="headerlink" href="#5-il-deep-learning" title="Permanent link">&para;</a></h2>
+<h3 id="profondo-vuol-dire-molti-strati">"Profondo" vuol dire molti strati<a class="headerlink" href="#profondo-vuol-dire-molti-strati" title="Permanent link">&para;</a></h3>
+<p>Il <strong><em>deep learning</em></strong>, o apprendimento profondo, usa reti con molti strati. Ogni strato combina i risultati del
+precedente e costruisce tratti via via più complessi.</p>
+<figure>
+<p><img alt="Dai pixel ai bordi, alle parti, al gatto; dai token alle parti del discorso, alla sintassi, alle entità" loading="lazy" src="../../assets/img/L12/strati.png" width="900" /></p>
+<figcaption>Schema semplificato. Nessuno dice alla rete che cosa cercare in ogni strato.</figcaption>
+</figure>
+<p>Per la lingua il risultato è sorprendente. Tenney e colleghi (2019) hanno cercato in quali strati di BERT si
+trovano le diverse informazioni linguistiche. Hanno trovato in media prima le parti del discorso, poi la
+sintassi, poi le entità, i ruoli semantici e la coreferenza (a chi si riferisce <em>lui</em>). È quasi l'ordine dei
+livelli di analisi della L09, eppure BERT non ha mai visto una grammatica: si è esercitato a indovinare parole
+coperte. Il risultato va letto con cautela, perché l'ordine vale in media, e trovare un'informazione in uno
+strato non dimostra che la rete la usi come faremmo noi.</p>
+<h3 id="perche-proprio-nel-2012">Perché proprio nel 2012?<a class="headerlink" href="#perche-proprio-nel-2012" title="Permanent link">&para;</a></h3>
+<p>Le idee fondamentali erano note dagli anni Ottanta. Mancavano tre cose:</p>
+<ul>
+<li><strong>i dati</strong>: il Web li ha resi disponibili; <strong>ImageNet</strong>, per esempio, raccoglie oltre un milione di fotografie
+  etichettate a mano in mille categorie per la sua gara annuale;</li>
+<li><strong>la potenza di calcolo</strong>: le schede grafiche nate per i videogiochi (L01) eseguono migliaia di operazioni
+  insieme, proprio ciò che serve a una rete;</li>
+<li><strong>le tecniche</strong> per addestrare reti con molti strati.</li>
+</ul>
+<p>Nel 2012 una rete chiamata <strong>AlexNet</strong> vinse la gara di ImageNet con il 15,3% di errore, contro il 26,2% del
+secondo classificato (Krizhevsky et al., 2012). In pochi anni il <em>deep learning</em> si impose nel riconoscimento
+vocale, nelle immagini e, dal 2014, nella traduzione (L10).</p>
+<h3 id="sempre-piu-grandi">Sempre più grandi<a class="headerlink" href="#sempre-piu-grandi" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Dal neurone con 53 pesi ai 175 miliardi di GPT-3" loading="lazy" src="../../assets/img/L12/numero-pesi.png" width="850" /></p>
+<figcaption>Il numero di pesi, in scala logaritmica come nel grafico di Zipf della L09.</figcaption>
+</figure>
+<p>I pesi si chiamano anche <strong>parametri</strong>: "un modello da 175 miliardi di parametri" ha 175 miliardi di numeri da
+ritoccare durante l'addestramento. Il principio è lo stesso della tabella con sette parole.</p>
+<h3 id="architetture-diverse-per-dati-diversi">Architetture diverse per dati diversi<a class="headerlink" href="#architetture-diverse-per-dati-diversi" title="Permanent link">&para;</a></h3>
+<p>Il modo in cui i neuroni sono collegati si chiama <strong>architettura</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Architettura</th>
+<th>Come legge i dati</th>
+<th>Usi tipici</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rete convoluzionale</strong> (CNN)</td>
+<td>a piccole finestre che scorrono sull'immagine</td>
+<td>immagini, OCR</td>
+</tr>
+<tr>
+<td><strong>Rete ricorrente</strong> (RNN)</td>
+<td>una parola dopo l'altra, con una memoria</td>
+<td>testo e voce, fino al 2017 circa</td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>tutte le parole insieme, decidendo a quali prestare attenzione</td>
+<td>lingua, e oggi quasi tutto</td>
+</tr>
+</tbody>
+</table>
+<p>Le reti ricorrenti hanno un difetto: arrivate in fondo a una frase lunga, ricordano poco l'inizio. In <em>Il
+<strong>libro</strong> che la professoressa ci aveva consigliato di leggere prima delle vacanze <strong>è</strong>…</em> il verbo si accorda
+con una parola molto lontana. Il Transformer le collega direttamente, grazie all'<strong>attenzione</strong> che abbiamo
+incontrato nella L10. Come ci riesca è l'argomento della L13.</p>
+<h3 id="che-cosa-si-guadagna-e-che-cosa-si-perde">Che cosa si guadagna e che cosa si perde<a class="headerlink" href="#che-cosa-si-guadagna-e-che-cosa-si-perde" title="Permanent link">&para;</a></h3>
+<p>Con il <em>deep learning</em> si affrontano compiti che nessuno saprebbe descrivere con regole, senza dover scegliere a
+mano i tratti, e i risultati migliorano con più dati. Il prezzo è alto. Si perde <strong>trasparenza</strong>: i 53 pesi del
+neurone si leggono uno per uno, i 22.145 della rete no. Per questo i modelli profondi vengono chiamati <strong>scatole
+nere</strong> (<em>black box</em>). Si perde <strong>controllo</strong>, perché non sappiamo con certezza che cosa il modello abbia
+imparato, come nel caso della neve. E servono dati, macchine ed energia che pochi possiedono. Di chi risponde
+degli errori e di chi paga questi costi parleremo nella L15.</p>
+<p>Ora possiamo descrivere con precisione il modello che nel Laboratorio NLP riconosce le entità: è una rete
+<strong>profonda</strong> di tipo <strong>Transformer</strong> (BERT), addestrata prima in modo <strong>auto-supervisionato</strong> su molti testi e poi
+in modo <strong>supervisionato</strong> su notizie annotate.</p>
+<hr />
+<h2 id="riepilogo">Riepilogo<a class="headerlink" href="#riepilogo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concetto</th>
+<th>In una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intelligenza artificiale</td>
+<td>Sistemi che svolgono compiti per i quali alle persone serve intelligenza</td>
+</tr>
+<tr>
+<td>Effetto AI</td>
+<td>Quando un problema è risolto, smettiamo di chiamarlo AI</td>
+</tr>
+<tr>
+<td>AI simbolica</td>
+<td>Conoscenza e ragionamento espressi con regole scritte da persone</td>
+</tr>
+<tr>
+<td><em>Machine learning</em></td>
+<td>Il programma ricava un modello dagli esempi</td>
+</tr>
+<tr>
+<td>Test di Turing</td>
+<td>Misura quanto una macchina sembra umana in una conversazione</td>
+</tr>
+<tr>
+<td>Effetto ELIZA</td>
+<td>La tendenza ad attribuire comprensione a una macchina che usa il linguaggio</td>
+</tr>
+<tr>
+<td>Sistema esperto</td>
+<td>Il sapere di uno specialista scritto in regole, più un motore di inferenza</td>
+</tr>
+<tr>
+<td>Sovradattamento</td>
+<td>Il modello va bene sui dati visti e male su quelli nuovi</td>
+</tr>
+<tr>
+<td>Supervisionato / non supervisionato / per rinforzo</td>
+<td>Esempi con risposta / senza risposta / premi e penalità</td>
+</tr>
+<tr>
+<td>Auto-supervisionato</td>
+<td>Le risposte giuste sono già nel testo: si copre una parola e la si indovina</td>
+</tr>
+<tr>
+<td>Neurone artificiale</td>
+<td>Somma pesata dei tratti, seguita da una decisione</td>
+</tr>
+<tr>
+<td>Rete neurale</td>
+<td>Neuroni disposti a strati, che imparano correggendo i pesi</td>
+</tr>
+<tr>
+<td>Retropropagazione</td>
+<td>Risalire dall'errore ai pesi che l'hanno causato</td>
+</tr>
+<tr>
+<td><em>Deep learning</em></td>
+<td>Reti con molti strati, che costruiscono tratti sempre più complessi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="attivita">Attività<a class="headerlink" href="#attivita" title="Permanent link">&para;</a></h2>
+<p><strong>A casa (facoltativo)</strong></p>
+<ol>
+<li><strong>Parlate con ELIZA.</strong> Provate la <a href="https://anthay.github.io/eliza.html">ricostruzione di ELIZA</a> (in inglese).
+   Dopo quante battute si scopre il trucco? Cercate una frase che la faccia sembrare davvero comprensiva e una che
+   la smascheri.</li>
+<li><strong>La vostra mini-ELIZA.</strong> Scrivete due regole da aggiungere alla tabella della sezione 2, su carta o nel codice
+   Python. In quale posizione vanno messe perché funzionino? Trovate una frase a cui due regole potrebbero
+   rispondere.</li>
+<li><strong>Il percettrone a mano.</strong> Continuate la tabella della sezione 4 con <em>yoga</em> (italiano), <em>strada</em> (italiano) e
+   <em>movie</em> (inglese). Che cosa succede ai pesi? Confrontate poi i tratti di <em>movie</em> con quelli di <em>casa</em>: il
+   neurone potrà mai classificarle bene tutte e due?</li>
+<li><strong>Addestrate una rete.</strong> Aprite <a href="https://teachablemachine.withgoogle.com/">Teachable Machine</a>, scegliete un
+   progetto con le immagini e insegnate al computer a distinguere due oggetti con la webcam. Non serve
+   registrarsi e le immagini restano sul vostro computer. Poi provate a ingannarlo: cambiate lo sfondo, la luce, la
+   mano che tiene l'oggetto.</li>
+<li><strong>Guardate una rete imparare.</strong> In <a href="https://playground.tensorflow.org/">TensorFlow Playground</a> scegliete, tra i
+   dati, quello con quattro riquadri alternati: è il problema dell'accordo. Togliete tutti gli strati intermedi e
+   premete <em>play</em>; poi aggiungetene uno con quattro neuroni. Che cosa cambia?</li>
+</ol>
+<details class="success">
+<summary>Soluzione dell'attività 3</summary>
+<p>Con i pesi 1 e −1, <em>yoga</em> ha V = 1 e K = 1: la somma è 0, la risposta è <em>inglese</em>, sbagliata. I pesi
+diventano 2 e 0. <em>strada</em> (V = 1, K = 0) dà 2: <em>italiano</em>, giusto. <em>movie</em> (V = 1, K = 0) dà 2: <em>italiano</em>,
+sbagliato. I pesi scendono a 1 e 0. Poiché <em>movie</em> e <em>casa</em> hanno gli stessi tratti, per il neurone sono la
+stessa parola: nessuna coppia di pesi può dare risposte diverse. Servono altri tratti.</p>
+</details>
+<hr />
+<h2 id="mettetevi-alla-prova">Mettetevi alla prova<a class="headerlink" href="#mettetevi-alla-prova" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Quale relazione c'è tra intelligenza artificiale, <em>machine learning</em> e <em>deep learning</em>?</p>
+<ul>
+<li>A. Sono tre nomi per la stessa cosa</li>
+<li>B. Il <em>deep learning</em> è una parte del <em>machine learning</em>, che è una parte dell'intelligenza artificiale</li>
+<li>C. L'intelligenza artificiale è una parte del <em>deep learning</em></li>
+<li>D. Il <em>machine learning</em> ha sostituito l'intelligenza artificiale</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Sono insiemi contenuti uno nell'altro. Esistono sistemi di AI che non imparano, come ELIZA, e sistemi
+di <em>machine learning</em> senza reti profonde, come il nostro neurone.</p>
+</details>
+<p><strong>2.</strong> Che cosa misura il test di Turing?</p>
+<ul>
+<li>A. La velocità di calcolo di un computer</li>
+<li>B. La quantità di conoscenze di un sistema</li>
+<li>C. La capacità di una macchina di sembrare umana in una conversazione scritta</li>
+<li>D. La capacità di un sistema di imparare dagli esempi</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Il test non dice nulla su altre forme di intelligenza. Nello studio di Jones e Bergen, lo stesso tipo
+di sistema ottiene risultati molto diversi se gli si chiede o no di recitare un personaggio.</p>
+</details>
+<p><strong>3.</strong> Un'utente si confida con un chatbot e ha l'impressione che il programma la capisca e tenga a lei. Di che
+cosa è un esempio?</p>
+<ul>
+<li>A. Effetto ELIZA</li>
+<li>B. Sovradattamento</li>
+<li>C. Effetto AI</li>
+<li>D. Apprendimento per rinforzo</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>A.</strong> È la tendenza ad attribuire comprensione ed emozioni a una macchina che usa il linguaggio.</p>
+</details>
+<p><strong>4.</strong> Un modello riconosce correttamente tutte le 500 recensioni su cui è stato addestrato, ma solo il 60% di
+quelle nuove. Che cosa è successo?</p>
+<ul>
+<li>A. Il modello è troppo piccolo</li>
+<li>B. Le recensioni nuove sono scritte male</li>
+<li>C. Il modello è andato in sovradattamento: ha imparato a memoria gli esempi</li>
+<li>D. Il modello usa l'apprendimento non supervisionato</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Va bene sui dati visti e male su quelli nuovi. Di solito si rimedia con più esempi, oppure con un modello
+più semplice.</p>
+</details>
+<p><strong>5.</strong> Un programma riceve 10.000 lettere senza nessuna etichetta e le divide in gruppi simili tra loro. Quale
+tipo di apprendimento usa?</p>
+<ul>
+<li>A. Supervisionato</li>
+<li>B. Non supervisionato</li>
+<li>C. Per rinforzo</li>
+<li>D. Nessuno: è un sistema esperto</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Non ci sono risposte giuste da imitare. Il significato dei gruppi lo decide chi legge i risultati.</p>
+</details>
+<p><strong>6.</strong> Come impara un neurone artificiale?</p>
+<ul>
+<li>A. Riceve nuove regole scritte da un programmatore</li>
+<li>B. Memorizza tutte le parole che ha visto</li>
+<li>C. Corregge i propri pesi quando dà una risposta sbagliata</li>
+<li>D. Aumenta il numero dei propri strati</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Se la risposta è sbagliata, i pesi vengono ritoccati nella direzione che riduce l'errore.</p>
+</details>
+<p><strong>7.</strong> Che cosa vuol dire "profondo" in <em>deep learning</em>?</p>
+<ul>
+<li>A. Che il sistema capisce a fondo i dati</li>
+<li>B. Che la rete ha molti strati</li>
+<li>C. Che i dati di addestramento sono molto numerosi</li>
+<li>D. Che il sistema è difficile da programmare</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Ogni strato lavora sui risultati del precedente e costruisce tratti via via più complessi.</p>
+</details>
+<p><strong>8.</strong> Perché BERT si può addestrare su enormi quantità di testo senza che nessuno lo annoti?</p>
+<ul>
+<li>A. Perché usa regole grammaticali scritte da linguisti</li>
+<li>B. Perché i testi del Web sono già annotati</li>
+<li>C. Perché si coprono alcune parole e il modello deve indovinarle: la risposta giusta è il testo originale</li>
+<li>D. Perché riceve un premio per ogni testo letto</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> È l'apprendimento auto-supervisionato. L'annotazione serve solo nella seconda fase, quando il modello
+viene specializzato su un compito come il riconoscimento delle entità.</p>
+</details>
+<hr />
+<h2 id="per-approfondire">Per approfondire<a class="headerlink" href="#per-approfondire" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Turing, A. M. (1950). Computing machinery and intelligence. <em>Mind</em>, <em>59</em>(236), 433–460.
+  <a href="https://doi.org/10.1093/mind/LIX.236.433">doi:10.1093/mind/LIX.236.433</a></li>
+<li>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (2006). A proposal for the Dartmouth summer
+  research project on artificial intelligence, August 31, 1955. <em>AI Magazine</em>, <em>27</em>(4), 12–14.
+  <a href="https://doi.org/10.1609/aimag.v27i4.1904">doi:10.1609/aimag.v27i4.1904</a></li>
+<li>Haenlein, M., &amp; Kaplan, A. (2019). A brief history of artificial intelligence: On the past, present, and future of
+  artificial intelligence. <em>California Management Review</em>, <em>61</em>(4), 5–14.
+  <a href="https://doi.org/10.1177/0008125619864925">doi:10.1177/0008125619864925</a></li>
+<li>Jones, C. R., &amp; Bergen, B. K. (2026). Large language models pass a standard three-party Turing test.
+  <em>Proceedings of the National Academy of Sciences</em>.
+  <a href="https://doi.org/10.1073/pnas.2524472123">doi:10.1073/pnas.2524472123</a>. Le percentuali della tabella vengono
+  dalla versione ad accesso aperto: <a href="https://doi.org/10.48550/arXiv.2503.23674">doi:10.48550/arXiv.2503.23674</a></li>
+<li>Searle, J. R. (1980). Minds, brains, and programs. <em>Behavioral and Brain Sciences</em>, <em>3</em>(3), 417–424.
+  <a href="https://doi.org/10.1017/S0140525X00005756">doi:10.1017/S0140525X00005756</a></li>
+<li>Bender, E. M., &amp; Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of
+  data. In <em>Proceedings of ACL 2020</em> (pp. 5185–5198).
+  <a href="https://doi.org/10.18653/v1/2020.acl-main.463">doi:10.18653/v1/2020.acl-main.463</a></li>
+<li>Weizenbaum, J. (1966). ELIZA: A computer program for the study of natural language communication between man and
+  machine. <em>Communications of the ACM</em>, <em>9</em>(1), 36–45.
+  <a href="https://doi.org/10.1145/365153.365168">doi:10.1145/365153.365168</a></li>
+<li>Lane, R., Hay, A., Schwarz, A., Berry, D. M., &amp; Shrager, J. (2025). ELIZA reanimated: The world's first chatbot
+  restored on the world's first time sharing system. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.2501.06707">doi:10.48550/arXiv.2501.06707</a></li>
+<li>Shortliffe, E. H., &amp; Buchanan, B. G. (1975). A model of inexact reasoning in medicine. <em>Mathematical
+  Biosciences</em>, <em>23</em>(3–4), 351–379.
+  <a href="https://doi.org/10.1016/0025-5564(75)90047-4">doi:10.1016/0025-5564(75)90047-4</a></li>
+<li>Yu, V. L., Fagan, L. M., Wraith, S. M., et al. (1979). Antimicrobial selection by a computer: A blinded
+  evaluation by infectious diseases experts. <em>JAMA</em>, <em>242</em>(12), 1279–1282.
+  <a href="https://doi.org/10.1001/jama.1979.03300120033020">doi:10.1001/jama.1979.03300120033020</a></li>
+<li>Campbell, M., Hoane, A. J., &amp; Hsu, F. (2002). Deep Blue. <em>Artificial Intelligence</em>, <em>134</em>(1–2), 57–83.
+  <a href="https://doi.org/10.1016/S0004-3702(01)00129-1">doi:10.1016/S0004-3702(01)00129-1</a></li>
+<li>Mitchell, T. M. (1997). <em>Machine Learning</em>. McGraw-Hill.</li>
+<li>Ribeiro, M. T., Singh, S., &amp; Guestrin, C. (2016). "Why should I trust you?": Explaining the predictions of any
+  classifier. In <em>Proceedings of KDD 2016</em> (pp. 1135–1144).
+  <a href="https://doi.org/10.1145/2939672.2939778">doi:10.1145/2939672.2939778</a></li>
+<li>Silver, D., Huang, A., Maddison, C. J., et al. (2016). Mastering the game of Go with deep neural networks and
+  tree search. <em>Nature</em>, <em>529</em>, 484–489. <a href="https://doi.org/10.1038/nature16961">doi:10.1038/nature16961</a></li>
+<li>McCulloch, W. S., &amp; Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. <em>Bulletin of
+  Mathematical Biophysics</em>, <em>5</em>, 115–133. <a href="https://doi.org/10.1007/BF02478259">doi:10.1007/BF02478259</a></li>
+<li>Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the
+  brain. <em>Psychological Review</em>, <em>65</em>(6), 386–408. <a href="https://doi.org/10.1037/h0042519">doi:10.1037/h0042519</a></li>
+<li>Minsky, M., &amp; Papert, S. (1969). <em>Perceptrons</em>. MIT Press.
+  <a href="https://doi.org/10.7551/mitpress/11301.001.0001">doi:10.7551/mitpress/11301.001.0001</a></li>
+<li>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). Learning representations by back-propagating errors.
+  <em>Nature</em>, <em>323</em>, 533–536. <a href="https://doi.org/10.1038/323533a0">doi:10.1038/323533a0</a></li>
+<li>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <em>Nature</em>, <em>521</em>, 436–444.
+  <a href="https://doi.org/10.1038/nature14539">doi:10.1038/nature14539</a></li>
+<li>Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., &amp; Fei-Fei, L. (2009). ImageNet: A large-scale hierarchical
+  image database. In <em>CVPR 2009</em> (pp. 248–255).
+  <a href="https://doi.org/10.1109/CVPR.2009.5206848">doi:10.1109/CVPR.2009.5206848</a></li>
+<li>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2017). ImageNet classification with deep convolutional neural
+  networks. <em>Communications of the ACM</em>, <em>60</em>(6), 84–90 (ed. orig. 2012).
+  <a href="https://doi.org/10.1145/3065386">doi:10.1145/3065386</a></li>
+<li>Tenney, I., Das, D., &amp; Pavlick, E. (2019). BERT rediscovers the classical NLP pipeline. In <em>Proceedings of ACL
+  2019</em> (pp. 4593–4601). <a href="https://doi.org/10.18653/v1/P19-1452">doi:10.18653/v1/P19-1452</a></li>
+</ul>
+<p>Per cominciare, in italiano: Cristianini (2023), <em>La scorciatoia</em>, e Mitchell, M. (2022), <em>L'intelligenza
+artificiale. Una guida per esseri umani pensanti</em>. Elenco completo in
+<a href="../../letture/#blocco-d-intelligenza-artificiale-e-llm">Letture e materiali</a>.</p>
+<h2 id="parole-chiave">Parole chiave<a class="headerlink" href="#parole-chiave" title="Permanent link">&para;</a></h2>
+<p><a href="../../glossario/#intelligenza-artificiale">Intelligenza artificiale</a> ·
+<a href="../../glossario/#ai-simbolica">AI simbolica</a> ·
+<a href="../../glossario/#test-di-turing">Test di Turing</a> ·
+<a href="../../glossario/#stanza-cinese">Stanza cinese</a> ·
+<a href="../../glossario/#effetto-eliza">Effetto ELIZA</a> ·
+<a href="../../glossario/#sistema-esperto">Sistema esperto</a> ·
+<a href="../../glossario/#inverno-dellai">Inverno dell'AI</a> ·
+<a href="../../glossario/#machine-learning">Machine learning</a> ·
+<a href="../../glossario/#apprendimento-supervisionato">Apprendimento supervisionato</a> ·
+<a href="../../glossario/#apprendimento-non-supervisionato">Apprendimento non supervisionato</a> ·
+<a href="../../glossario/#apprendimento-per-rinforzo">Apprendimento per rinforzo</a> ·
+<a href="../../glossario/#apprendimento-auto-supervisionato">Apprendimento auto-supervisionato</a> ·
+<a href="../../glossario/#sovradattamento">Sovradattamento</a> ·
+<a href="../../glossario/#neurone-artificiale">Neurone artificiale</a> ·
+<a href="../../glossario/#rete-neurale">Rete neurale</a> ·
+<a href="../../glossario/#retropropagazione">Retropropagazione</a> ·
+<a href="../../glossario/#deep-learning">Deep learning</a> ·
+<a href="../../glossario/#parametro">Parametro</a> ·
+<a href="../../glossario/#transformer">Transformer</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Piede" >
+        
+          
+          <a href="../11-nlp-nella-pratica/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: L11 · NLP nella pratica">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Precedente
+              </span>
+              <div class="md-ellipsis">
+                L11 · NLP nella pratica
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../laboratorio-nlp/" class="md-footer__link md-footer__link--next" aria-label="Successivo: Laboratorio NLP">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Successivo
+              </span>
+              <div class="md-ellipsis">
+                Laboratorio NLP
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Materiali rilasciati con licenza CC BY 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

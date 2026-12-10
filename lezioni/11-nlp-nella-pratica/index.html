@@ -1,0 +1,3006 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Corso di idoneità per le lauree magistrali di area linguistica e letteraria — Università di Bologna">
+      
+      
+        <meta name="author" content="Andrea Schimmenti">
+      
+      
+        <link rel="canonical" href="https://aschimmenti.github.io/abilita-informatiche-2027/lezioni/11-nlp-nella-pratica/">
+      
+      
+        <link rel="prev" href="../10-traduzione-automatica/">
+      
+      
+        <link rel="next" href="../12-intelligenza-artificiale/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>L11 · NLP nella pratica - Abilità Informatiche 2026/27</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Atkinson Hyperlegible";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#l11-natural-language-processing-nella-pratica" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-header__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Abilità Informatiche 2026/27
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L11 · NLP nella pratica
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema scuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tema scuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema chiaro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tema chiaro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../info/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Il corso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Lezioni
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../laboratorio-nlp/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Laboratorio NLP
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../letture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Risorse
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-nav__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Abilità Informatiche 2026/27
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il corso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il corso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informazioni ed esame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lezioni
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lezioni
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco A · Fondamenti
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco A · Fondamenti
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-dati-e-macchine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L01 · Dati e macchine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-rappresentazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02 · Come si rappresenta l'informazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-strutturare-i-dati/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03 · Strutturare i dati
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-algoritmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L04 · Algoritmi e pensiero computazionale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bibliografia-e-zotero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L05 · Bibliografia e Zotero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco B · Internet e Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco B · Internet e Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L06 · Internet: la rete delle reti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-web-e-societa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L07 · Il Web e la società
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-laboratorio-pagina-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L08 · Laboratorio: una pagina web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco C · Natural Language Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco C · Natural Language Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-linguaggio-come-dato/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L09 · Il linguaggio come dato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-traduzione-automatica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10 · La traduzione automatica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L11 · NLP nella pratica
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L11 · NLP nella pratica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-che-cosa-vuol-dire-fare-nlp-su-un-testo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Che cosa vuol dire "fare NLP" su un testo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Che cosa vuol dire &#34;fare NLP&#34; su un testo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quattro-operazioni-di-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quattro operazioni di base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-nasce-un-sistema-di-nlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come nasce un sistema di NLP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precisione-e-richiamo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precisione e richiamo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-riconoscere-le-entita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Riconoscere le entità
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Riconoscere le entità">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cose-unentita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cos'è un'entità
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-schema-bio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo schema BIO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-e-difficile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché è difficile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testi-diversi-prestazioni-diverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testi diversi, prestazioni diverse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dal-nome-allidentificativo-il-collegamento-delle-entita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dal nome all'identificativo: il collegamento delle entità
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Dal nome all&#39;identificativo: il collegamento delle entità">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#perche-non-basta-trovare-un-nome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché non basta trovare un nome
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-fasi-candidati-e-disambiguazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due fasi: candidati e disambiguazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-entita-che-non-ci-sono" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le entità che non ci sono
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lanalisi-del-sentiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. L'analisi del sentiment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. L&#39;analisi del sentiment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-misura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si misura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contare-parole-lapproccio-basato-su-un-lessico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contare parole: l'approccio basato su un lessico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imparare-dagli-esempi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imparare dagli esempi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-parti-del-discorso-come-mattone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le parti del discorso come mattone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-il-topic-modelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Il topic modelling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Il topic modelling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-fa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa fa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-scelte-che-cambiano-il-risultato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le scelte che cambiano il risultato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-voyant-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Voyant Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-usare-questi-strumenti-in-una-ricerca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Usare questi strumenti in una ricerca
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Usare questi strumenti in una ricerca">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-percorso-in-sei-passi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un percorso in sei passi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dove-va-il-vostro-testo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dove va il vostro testo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-i-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E i chatbot?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-intelligenza-artificiale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L12 · Che cos'è l'intelligenza artificiale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../laboratorio-nlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratorio NLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risorse
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Risorse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../letture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letture e materiali
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-che-cosa-vuol-dire-fare-nlp-su-un-testo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Che cosa vuol dire "fare NLP" su un testo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Che cosa vuol dire &#34;fare NLP&#34; su un testo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quattro-operazioni-di-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quattro operazioni di base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-nasce-un-sistema-di-nlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come nasce un sistema di NLP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precisione-e-richiamo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precisione e richiamo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-riconoscere-le-entita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Riconoscere le entità
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Riconoscere le entità">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cose-unentita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cos'è un'entità
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lo-schema-bio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lo schema BIO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-e-difficile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché è difficile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testi-diversi-prestazioni-diverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testi diversi, prestazioni diverse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dal-nome-allidentificativo-il-collegamento-delle-entita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dal nome all'identificativo: il collegamento delle entità
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Dal nome all&#39;identificativo: il collegamento delle entità">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#perche-non-basta-trovare-un-nome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché non basta trovare un nome
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#due-fasi-candidati-e-disambiguazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Due fasi: candidati e disambiguazione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-entita-che-non-ci-sono" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le entità che non ci sono
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-lanalisi-del-sentiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. L'analisi del sentiment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. L&#39;analisi del sentiment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-misura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si misura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contare-parole-lapproccio-basato-su-un-lessico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contare parole: l'approccio basato su un lessico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imparare-dagli-esempi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imparare dagli esempi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-parti-del-discorso-come-mattone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le parti del discorso come mattone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-il-topic-modelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Il topic modelling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Il topic modelling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-fa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa fa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-scelte-che-cambiano-il-risultato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le scelte che cambiano il risultato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-voyant-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Voyant Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-usare-questi-strumenti-in-una-ricerca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Usare questi strumenti in una ricerca
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Usare questi strumenti in una ricerca">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-percorso-in-sei-passi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un percorso in sei passi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dove-va-il-vostro-testo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dove va il vostro testo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-i-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E i chatbot?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="l11-natural-language-processing-nella-pratica">L11 · Natural Language Processing nella pratica<a class="headerlink" href="#l11-natural-language-processing-nella-pratica" title="Permanent link">&para;</a></h1>
+<p class="meta">Online · 2 ore · Blocco C — Natural Language Processing</p>
+
+<div class="admonition abstract">
+<p class="admonition-title">In sintesi</p>
+<p>Nelle due lezioni precedenti abbiamo visto come una macchina trasforma un testo in dati e come
+traduce. In questa lezione mettiamo le mani su alcuni dei compiti di NLP più usati nella ricerca
+umanistica e sociale. Il <strong>riconoscimento delle entità</strong> trova nel testo i nomi di persone, luoghi e
+organizzazioni. Il <strong>collegamento a una base di conoscenza</strong> li associa a un identificativo, per
+esempio su Wikidata. L'<strong>analisi del sentiment</strong> stima se una frase esprime un giudizio positivo o
+negativo. Le <strong>parti del discorso</strong>, che conosciamo dalla L09, diventano un mattone per altre analisi,
+e il <strong><em>topic modelling</em></strong> cerca gruppi di parole che ricorrono insieme in una raccolta di documenti.
+Per provare tutto questo usiamo il <strong>Laboratorio NLP</strong> del corso, una pagina che funziona nel browser
+senza iscrizioni, e Voyant Tools. Il filo che tiene insieme la lezione è una domanda: quanto ci si può
+fidare di un'etichetta assegnata da una macchina, e come si controlla?</p>
+</div>
+<div class="slides-embed">
+  <iframe src="../../slides/L11.html" title="Slide della lezione 11" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="slides-links">
+  <a class="md-button" href="../../slides/L11.html" target="_blank" rel="noopener">Slide a schermo intero</a>
+  <a class="md-button" href="../../slides/L11.pdf" target="_blank" rel="noopener">Slide in PDF</a>
+  <a class="md-button md-button--primary" href="../../laboratorio-nlp/" target="_blank" rel="noopener">Apri il Laboratorio NLP</a>
+</p>
+
+<h2 id="obiettivi">Obiettivi<a class="headerlink" href="#obiettivi" title="Permanent link">&para;</a></h2>
+<p>Alla fine della lezione saprete:</p>
+<ul>
+<li>riconoscere in un compito di NLP una <strong>classificazione</strong> (di un testo o di ogni sua parola), un
+  <strong>collegamento</strong> o un <strong>raggruppamento</strong>;</li>
+<li>spiegare come si costruisce e si valuta un sistema: <strong>dati annotati</strong>, <strong><em>gold standard</em></strong>,
+  <strong>precisione</strong> e <strong>richiamo</strong>;</li>
+<li>leggere l'output di un sistema di <strong>riconoscimento delle entità</strong> e lo <strong>schema BIO</strong>, e riconoscere i
+  casi in cui sbaglia;</li>
+<li>descrivere le due fasi del <strong>collegamento delle entità</strong> (<em>entity linking</em>): la ricerca dei candidati e
+  la disambiguazione;</li>
+<li>distinguere l'analisi del <strong>sentiment</strong> basata su un <strong>lessico</strong> da quella basata su un modello
+  addestrato, e indicare perché entrambe faticano con la negazione e l'ironia;</li>
+<li>spiegare a grandi linee che cosa produce un <strong><em>topic model</em></strong> e quali scelte ne influenzano il risultato;</li>
+<li>usare il <strong>Laboratorio NLP</strong> e <strong>Voyant Tools</strong> su un vostro testo e controllare a campione i
+  risultati.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Gli strumenti che usiamo</p>
+<p>Il <a href="../../laboratorio-nlp/"><strong>Laboratorio NLP</strong></a> è una pagina di questo sito. Riconosce le entità e
+analizza il sentiment con due modelli che girano <strong>sul vostro computer</strong>, dentro il browser; per le
+parti del discorso usa il servizio <strong>UDPipe</strong> dell'Università Carlo di Praga, lo stesso della L09; per
+il collegamento interroga <strong>Wikidata</strong>. Non serve registrarsi. La prima volta il browser scarica i
+modelli (circa 180 MB per le entità e 135 MB per il sentiment), poi li tiene in memoria: conviene
+aprirlo con una buona connessione. Per il <em>topic modelling</em> usiamo <a href="https://voyant-tools.org/"><strong>Voyant
+Tools</strong></a>, già visto nella L09.</p>
+<p>Per confronto, alcuni esempi della lezione riportano l'output di un secondo sistema, il modello
+italiano <code>it_core_news_lg</code> (versione 3.8) della libreria <strong>spaCy</strong>, che abbiamo fatto girare noi.</p>
+</div>
+<hr />
+<h2 id="1-che-cosa-vuol-dire-fare-nlp-su-un-testo">1. Che cosa vuol dire "fare NLP" su un testo<a class="headerlink" href="#1-che-cosa-vuol-dire-fare-nlp-su-un-testo" title="Permanent link">&para;</a></h2>
+<h3 id="quattro-operazioni-di-base">Quattro operazioni di base<a class="headerlink" href="#quattro-operazioni-di-base" title="Permanent link">&para;</a></h3>
+<p>Dietro nomi molto diversi si nasconde spesso la stessa operazione. Quasi tutti i compiti di questa
+lezione si possono ricondurre a una di queste quattro:</p>
+<table>
+<thead>
+<tr>
+<th>Operazione</th>
+<th>Che cosa riceve</th>
+<th>Che cosa restituisce</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Classificare un testo</strong></td>
+<td>una frase, una recensione, un documento</td>
+<td>un'etichetta per tutto il testo</td>
+<td>sentiment, riconoscimento della lingua, filtro antispam</td>
+</tr>
+<tr>
+<td><strong>Etichettare ogni parola</strong></td>
+<td>una sequenza di <em>token</em></td>
+<td>un'etichetta per ciascun <em>token</em></td>
+<td>parti del discorso (L09), riconoscimento delle entità</td>
+</tr>
+<tr>
+<td><strong>Collegare</strong></td>
+<td>un nome trovato nel testo</td>
+<td>un identificativo in una base di conoscenza</td>
+<td>collegamento a Wikidata</td>
+</tr>
+<tr>
+<td><strong>Raggruppare</strong></td>
+<td>una raccolta di documenti</td>
+<td>gruppi di parole o di documenti simili</td>
+<td><em>topic modelling</em></td>
+</tr>
+</tbody>
+</table>
+<p>Le prime tre operazioni hanno una <strong>risposta giusta</strong> decisa in anticipo da qualcuno: il sistema impara da
+esempi già etichettati (si parla di apprendimento <strong>supervisionato</strong>, ne riparleremo nella L12). La quarta
+no: il sistema cerca da solo delle regolarità nei dati, e tocca a noi decidere che cosa significano.</p>
+<h3 id="come-nasce-un-sistema-di-nlp">Come nasce un sistema di NLP<a class="headerlink" href="#come-nasce-un-sistema-di-nlp" title="Permanent link">&para;</a></h3>
+<p>Un sistema che etichetta testi si costruisce quasi sempre in tre passaggi.</p>
+<ol>
+<li><strong>Annotare.</strong> Alcune persone etichettano a mano un insieme di testi seguendo delle linee guida: questa
+   parola è un nome di persona, questa frase è negativa. L'insieme annotato con cura si chiama <strong><em>gold
+   standard</em></strong>. Quando le annotazioni sono prodotte in modo automatico o semiautomatico e poi controllate
+   solo in parte si parla invece di <strong><em>silver standard</em></strong>.</li>
+<li><strong>Addestrare.</strong> Un modello impara dagli esempi annotati a riprodurre le etichette. Oggi i modelli più
+   usati sono reti neurali come BERT (Devlin et al., 2019), che partono da una conoscenza generale della
+   lingua e vengono poi specializzate su un compito.</li>
+<li><strong>Valutare.</strong> Si confrontano le etichette del sistema con quelle del <em>gold standard</em>, su testi che il
+   sistema non ha visto durante l'addestramento.</li>
+</ol>
+<p>La conseguenza più importante per chi usa questi strumenti è che <strong>un sistema funziona bene sui testi
+simili a quelli su cui è stato addestrato</strong>. Un riconoscitore di entità addestrato su articoli di
+giornale vede soprattutto politici, città e aziende; su una novella di Verga o su una lettera del
+Seicento incontrerà nomi, grafie e strutture che non conosce.</p>
+<h3 id="precisione-e-richiamo">Precisione e richiamo<a class="headerlink" href="#precisione-e-richiamo" title="Permanent link">&para;</a></h3>
+<p>Per valutare un sistema che trova qualcosa (entità, frasi negative, parole di un certo tipo) si usano due
+misure. Immaginiamo un testo con <strong>10 nomi di persona</strong> e un sistema che ne segnala <strong>8</strong>, di cui <strong>6
+corretti</strong> e 2 sbagliati.</p>
+<ul>
+<li>La <strong>precisione</strong> risponde alla domanda: di quello che il sistema ha trovato, quanto è giusto?
+  Qui 6 su 8, cioè <strong>75%</strong>.</li>
+<li>Il <strong>richiamo</strong> (<em>recall</em>) risponde a un'altra domanda: di quello che c'era da trovare, quanto ha
+  trovato? Qui 6 su 10, cioè <strong>60%</strong>.</li>
+</ul>
+<p>Le due misure tirano in direzioni opposte. Un sistema prudente, che segnala solo i casi sicuri, ha alta
+precisione e basso richiamo; un sistema generoso fa il contrario. La <strong>F1</strong> è un'unica cifra che le
+combina (è la loro media armonica: qui circa 67%). Quando leggete che un modello ha "F1 = 90%", ricordate
+sempre di chiedervi <strong>su quali testi</strong> è stata misurata.</p>
+<div class="admonition tip">
+<p class="admonition-title">La valutazione che potete fare voi</p>
+<p>Non serve un <em>gold standard</em> di migliaia di frasi per sapere se uno strumento funziona sui vostri
+testi. Prendete un campione (per esempio 50 frasi scelte a caso), controllate a mano l'output e
+contate: quante entità trovate sono giuste, quante ne mancano. Avrete una stima grossolana ma onesta
+di precisione e richiamo <strong>sul vostro materiale</strong>, che è l'unica che conta per la vostra ricerca.</p>
+</div>
+<hr />
+<h2 id="2-riconoscere-le-entita">2. Riconoscere le entità<a class="headerlink" href="#2-riconoscere-le-entita" title="Permanent link">&para;</a></h2>
+<h3 id="che-cose-unentita">Che cos'è un'entità<a class="headerlink" href="#che-cose-unentita" title="Permanent link">&para;</a></h3>
+<p>Il <strong>riconoscimento delle entità</strong> (<em>Named Entity Recognition</em>, NER) individua nel testo le espressioni che
+nominano qualcosa di specifico e le classifica in tipi. Le categorie più comuni sono tre:</p>
+<ul>
+<li><strong>PER</strong>, persone: <em>Umberto Eco</em>, <em>Geppetto</em>;</li>
+<li><strong>LOC</strong>, luoghi: <em>Alessandria</em>, <em>New York</em>;</li>
+<li><strong>ORG</strong>, organizzazioni: <em>Università di Bologna</em>, <em>Columbia University</em>.</li>
+</ul>
+<p>Molti sistemi aggiungono <strong>MISC</strong> (altro: opere, eventi, prodotti) e alcuni riconoscono anche date, cifre
+e quantità. Le categorie non sono un dato di natura: le decide chi scrive le linee guida di annotazione, e
+una ricerca storica potrebbe aver bisogno di tipi che nessun sistema generico conosce, come <em>nave</em>,
+<em>monastero</em> o <em>carica pubblica</em>.</p>
+<h3 id="lo-schema-bio">Lo schema BIO<a class="headerlink" href="#lo-schema-bio" title="Permanent link">&para;</a></h3>
+<p>Il NER è un compito di <strong>etichettatura di ogni parola</strong>, come il <em>PoS tagging</em> della L09. Per indicare dove
+inizia e dove finisce un'entità di più parole si usa lo <strong>schema BIO</strong>: <strong>B</strong> (<em>begin</em>) marca la prima
+parola di un'entità, <strong>I</strong> (<em>inside</em>) le parole successive della stessa entità, <strong>O</strong> (<em>outside</em>) tutto il
+resto.</p>
+<p><img alt="Lo schema BIO applicato a una frase" src="https://raw.githubusercontent.com/aschimmenti/abilita-informatiche-2027/main/docs/assets/img/L11/ner-bio.png" /></p>
+<p>Grazie alla distinzione tra B e I, due entità vicine dello stesso tipo restano separate: in <em>ho visto
+Mario Luigi</em> un sistema può segnare <em>Mario</em> B-PER e <em>Luigi</em> B-PER (due persone) oppure <em>Mario</em> B-PER e
+<em>Luigi</em> I-PER (una persona sola). Nel Laboratorio NLP le etichette BIO restano nascoste: la pagina le usa
+per ricomporre le entità e vi mostra direttamente i nomi evidenziati.</p>
+<h3 id="perche-e-difficile">Perché è difficile<a class="headerlink" href="#perche-e-difficile" title="Permanent link">&para;</a></h3>
+<p>Abbiamo fatto girare il modello italiano di spaCy su alcune frasi scelte apposta. Ecco l'output, così come
+esce dal sistema:</p>
+<table>
+<thead>
+<tr>
+<th>Frase</th>
+<th>Entità trovate da spaCy (<code>it_core_news_lg</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La Fiorentina ha battuto la Roma per due a uno. Firenze festeggia fino a tarda notte.</td>
+<td><em>Fiorentina</em> ORG · <em>Roma</em> ORG · <em>Firenze</em> LOC</td>
+</tr>
+<tr>
+<td>Paris Hilton è arrivata ieri sera a Parigi.</td>
+<td><em>Paris Hilton</em> PER · <em>Parigi</em> LOC</td>
+</tr>
+<tr>
+<td>Washington firmò il trattato a Washington.</td>
+<td><em>Washington</em> LOC · <em>Washington</em> LOC</td>
+</tr>
+<tr>
+<td>Giorgio ha comprato una Ferrari rossa a Maranello.</td>
+<td><em>Giorgio</em> PER · <em>Ferrari</em> ORG · <em>Maranello</em> LOC</td>
+</tr>
+<tr>
+<td>Il Mulino ha pubblicato un nuovo libro sul mulino di Pinocchio.</td>
+<td><em>Mulino</em> LOC · <em>Pinocchio</em> MISC</td>
+</tr>
+<tr>
+<td>Pinocchio entrò nel paese delle api industriose e vide la Fata dai capelli turchini.</td>
+<td><em>Pinocchio</em> MISC · <em>Fata dai capelli turchini</em> MISC</td>
+</tr>
+</tbody>
+</table>
+<p>Alcune risposte sono notevoli: <em>Roma</em> riconosciuta come squadra e non come città, <em>Paris Hilton</em> separata
+da <em>Parigi</em>. Altre mostrano i problemi tipici del NER.</p>
+<ul>
+<li><strong>Lo stesso nome, tipi diversi.</strong> Il primo <em>Washington</em> è una persona, il secondo un luogo. Il sistema
+  li classifica allo stesso modo, perché il nome da solo pesa più del contesto.</li>
+<li><strong>La metonimia.</strong> <em>Firenze festeggia</em> parla degli abitanti, <em>la Ferrari</em> può essere un'automobile o
+  un'azienda. Spesso anche le linee guida di annotazione devono scegliere una convenzione.</li>
+<li><strong>I confini.</strong> <em>Il Mulino</em> è una casa editrice: il sistema la riconosce come entità, ma la classifica
+  come luogo e lascia fuori l'articolo, che fa parte del nome. Nel testo di prova del Laboratorio, spaCy
+  riconosce anche <em>Il nome della rosa</em> (MISC), un titolo che molti sistemi spezzano o ignorano.</li>
+<li><strong>I personaggi.</strong> Per spaCy <em>Pinocchio</em> non è una persona ma "altro". Il modello è stato addestrato su
+  WikiNER, un corpus costruito automaticamente da Wikipedia (Nothman et al., 2013), dove <em>Pinocchio</em> è
+  soprattutto il titolo di un libro e di molti film. Quello che il sistema sa del mondo viene dai suoi
+  dati di addestramento.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Per provare</p>
+<p>Aprite il <a href="../../laboratorio-nlp/">Laboratorio NLP</a>, cliccate sull'esempio <strong>Ambiguità</strong> e poi su
+<strong>Trova le entità</strong>. Il modello del Laboratorio è diverso da spaCy: è una rete BERT multilingue
+addestrata, per l'italiano, su I-CAB (Magnini et al., 2006), un corpus di notizie, e conosce solo PER,
+LOC e ORG. Confrontate le sue risposte con la tabella qui sopra: dove sono d'accordo i due sistemi? Dove
+sbagliano tutti e due? Passate il mouse sulle entità per vedere quanto è "sicuro" il modello.</p>
+</div>
+<h3 id="testi-diversi-prestazioni-diverse">Testi diversi, prestazioni diverse<a class="headerlink" href="#testi-diversi-prestazioni-diverse" title="Permanent link">&para;</a></h3>
+<p>I sistemi di NER danno il meglio sulle notizie contemporanee e peggiorano molto sui testi storici: grafie
+antiche, errori di OCR, nomi di persone e luoghi che non esistono più, modi diversi di riferirsi alle
+persone (<em>il Signor Conte</em>, <em>S. E. il Ministro</em>). Una rassegna di Ehrmann e colleghi (2023) documenta
+questo calo in molte lingue e indica come affrontarlo.</p>
+<div class="admonition note">
+<p class="admonition-title">Un caso italiano: ENEIDE</p>
+<p><strong>ENEIDE</strong> (<em>Extracting Named Entities from Italian Digital Editions</em>) è un dataset pubblicato nel 2026
+da un gruppo di ricercatori italiani (Santini et al., 2026). I testi vengono da due <strong>edizioni digitali
+scientifiche</strong>: il <em>Digital Zibaldone</em> di Giacomo Leopardi, che abbiamo incontrato nella L01, e <em>Aldo
+Moro Digitale</em>, l'opera completa dello statista. Insieme coprono circa due secoli di italiano. I curatori
+delle edizioni avevano già marcato a mano persone, luoghi, organizzazioni e opere letterarie: il gruppo
+ha estratto queste annotazioni in modo semiautomatico, le ha controllate e collegate a Wikidata, e ha
+segnato come <strong>NIL</strong> le entità che su Wikidata non esistono (sezione 3). Il risultato sono oltre 2.000
+documenti con più di 8.000 entità annotate. È un <em>silver standard</em> costruito riusando un lavoro
+filologico già fatto, e i primi esperimenti mostrano che è difficile anche per i sistemi migliori: un
+buon esempio di come le edizioni digitali possano diventare dati per strumenti adatti ai testi del
+passato.</p>
+</div>
+<hr />
+<h2 id="3-dal-nome-allidentificativo-il-collegamento-delle-entita">3. Dal nome all'identificativo: il collegamento delle entità<a class="headerlink" href="#3-dal-nome-allidentificativo-il-collegamento-delle-entita" title="Permanent link">&para;</a></h2>
+<h3 id="perche-non-basta-trovare-un-nome">Perché non basta trovare un nome<a class="headerlink" href="#perche-non-basta-trovare-un-nome" title="Permanent link">&para;</a></h3>
+<p>Il NER ci dice che <em>Washington</em> è un nome, al più di che tipo. Ma quale Washington? Per contare quante
+volte un autore cita una certa città, per metterla su una mappa o per sapere quando è nata una persona,
+il nome deve diventare un <strong>identificativo</strong>: lo stesso per tutte le forme con cui compare (<em>Eco</em>, <em>Umberto
+Eco</em>, <em>U. Eco</em>) e diverso per persone o luoghi omonimi. È lo stesso principio degli identificativi
+persistenti della L05 e dei grafi di conoscenza della L03.</p>
+<p>Il <strong>collegamento delle entità</strong> (<em>entity linking</em>) associa ogni nome trovato nel testo a una voce di una
+base di conoscenza, di solito <strong>Wikidata</strong> o Wikipedia. Su Wikidata ogni voce ha un identificativo che
+comincia con Q: <em>George Washington</em> è <strong>Q23</strong>, la città di <em>Washington, D.C.</em> è <strong>Q61</strong>, lo <em>Stato di
+Washington</em> è <strong>Q1223</strong>.</p>
+<h3 id="due-fasi-candidati-e-disambiguazione">Due fasi: candidati e disambiguazione<a class="headerlink" href="#due-fasi-candidati-e-disambiguazione" title="Permanent link">&para;</a></h3>
+<p><img alt="Le fasi del collegamento delle entità" src="https://raw.githubusercontent.com/aschimmenti/abilita-informatiche-2027/main/docs/assets/img/L11/el-pipeline.png" /></p>
+<ol>
+<li><strong>Generare i candidati.</strong> Per ogni nome si cercano nella base di conoscenza le voci che potrebbero
+   corrispondere: tutte quelle con quel nome o con un nome simile. Per <em>Washington</em> sono decine.</li>
+<li><strong>Disambiguare.</strong> Tra i candidati si sceglie quello giusto. I sistemi combinano di solito tre
+   indizi: la <strong>popolarità</strong> (quanto spesso quel nome indica quella voce, per esempio nei link di
+   Wikipedia), il <strong>tipo</strong> trovato dal NER (una persona non può essere una città) e il <strong>contesto</strong> (le
+   altre parole e le altre entità della frase). Shen, Wang e Han (2015) descrivono in dettaglio queste
+   tecniche.</li>
+</ol>
+<p>Il Laboratorio NLP fa solo la prima fase e poi sceglie <strong>il primo candidato</strong> restituito da Wikidata, cioè
+il più "rilevante" secondo il motore di ricerca di Wikidata. È la strategia più semplice possibile, e ve
+la mostriamo apposta così: vedrete subito quando la popolarità basta (<em>Torino</em>, <em>Umberto Eco</em>) e quando no.</p>
+<h3 id="le-entita-che-non-ci-sono">Le entità che non ci sono<a class="headerlink" href="#le-entita-che-non-ci-sono" title="Permanent link">&para;</a></h3>
+<p>Nella ricerca umanistica capita spesso di incontrare persone e luoghi che <strong>non hanno una voce</strong> su
+Wikidata: il notaio citato in un atto, un podere, un personaggio minore. Un buon sistema deve saper dire
+"nessun candidato è giusto" (in inglese si parla di entità <strong>NIL</strong>) invece di scegliere la voce famosa più
+simile. Un sistema che sceglie sempre qualcosa fa sembrare le persone note ancora più presenti nei testi di
+quanto siano, e fa sparire quelle che nessuno ha ancora registrato.</p>
+<div class="admonition example">
+<p class="admonition-title">Per provare</p>
+<p>Nel Laboratorio caricate l'esempio <strong>Ambiguità</strong> e cliccate su <strong>Collega le entità a Wikidata</strong>. Per
+ogni nome guardate la <em>prima proposta</em>: è quella giusta nel contesto della frase? Se no, cliccate sul
+candidato corretto (il file CSV registrerà la vostra correzione). Poi scrivete una frase con un nome di
+persona della vostra famiglia o del vostro paese e vedete che cosa propone il sistema.</p>
+</div>
+<hr />
+<h2 id="4-lanalisi-del-sentiment">4. L'analisi del sentiment<a class="headerlink" href="#4-lanalisi-del-sentiment" title="Permanent link">&para;</a></h2>
+<h3 id="che-cosa-si-misura">Che cosa si misura<a class="headerlink" href="#che-cosa-si-misura" title="Permanent link">&para;</a></h3>
+<p>L'<strong>analisi del sentiment</strong> (<em>sentiment analysis</em>) stima l'atteggiamento espresso in un testo. Nella forma
+più comune assegna una <strong>polarità</strong>: positiva, negativa o neutra. Alcuni sistemi danno anche un'<strong>intensità</strong>
+(da molto negativo a molto positivo) o riconoscono <strong>emozioni</strong> specifiche. Il dataset italiano FEEL-IT,
+per esempio, annota quattro emozioni di base: rabbia, paura, gioia e tristezza (Bianchi et al., 2021).</p>
+<p>È uno dei compiti di NLP più usati fuori dall'università: le aziende lo applicano alle recensioni e ai
+social network. Nella ricerca serve, per esempio, a seguire il tono del dibattito pubblico su un tema, a
+confrontare la ricezione di un'opera in paesi diversi o a esplorare l'andamento emotivo di un romanzo.</p>
+<h3 id="contare-parole-lapproccio-basato-su-un-lessico">Contare parole: l'approccio basato su un lessico<a class="headerlink" href="#contare-parole-lapproccio-basato-su-un-lessico" title="Permanent link">&para;</a></h3>
+<p>L'idea più semplice è usare un <strong>lessico di sentiment</strong>: un elenco di parole con un punteggio positivo o
+negativo. Si sommano i punteggi delle parole della frase e si guarda il segno del risultato.</p>
+<p><img alt="Un piccolo lessico di sentiment e i suoi limiti" src="https://raw.githubusercontent.com/aschimmenti/abilita-informatiche-2027/main/docs/assets/img/L11/sentiment-lessico.png" /></p>
+<p>Il metodo è trasparente: si può sempre sapere perché una frase ha ricevuto un certo punteggio. Ma
+l'esempio mostra subito i suoi limiti.</p>
+<ul>
+<li><strong>La negazione.</strong> <em>Non è affatto male</em> contiene una parola negativa e nessuna positiva, eppure è un
+  giudizio positivo. Si possono aggiungere regole (<em>non</em> inverte il segno della parola successiva), ma
+  ogni regola ha eccezioni.</li>
+<li><strong>L'ironia.</strong> <em>Bellissimo, il treno è in ritardo</em> usa una parola positiva per dire il contrario. Per
+  capirlo serve sapere che un ritardo di due ore non è una buona notizia.</li>
+<li><strong>Le parole che dipendono dal dominio.</strong> <em>Imprevedibile</em> è positivo per un romanzo giallo e negativo per
+  un'automobile; <em>lungo</em> è neutro per un fiume e spesso negativo per una riunione.</li>
+<li><strong>I fatti.</strong> <em>Il film dura tre ore</em> non contiene parole valutative, ma chi la scrive in una recensione
+  sta probabilmente esprimendo un giudizio.</li>
+</ul>
+<h3 id="imparare-dagli-esempi">Imparare dagli esempi<a class="headerlink" href="#imparare-dagli-esempi" title="Permanent link">&para;</a></h3>
+<p>I sistemi più usati oggi imparano da migliaia di frasi annotate, come nel NER. Per l'italiano esistono
+diversi dataset di riferimento, molti dei quali costruiti nelle campagne di valutazione <strong>EVALITA</strong>: tra i
+più citati c'è SENTIPOLC 2016, una raccolta di tweet annotati per polarità e ironia (Barbieri et al.,
+2016). Un modello addestrato tiene conto del contesto molto meglio di un lessico, ma perde la
+trasparenza: non è più possibile dire con certezza perché abbia scelto un'etichetta.</p>
+<p>Il modello del Laboratorio ha una storia particolare. È un modello multilingue piccolo, che copre dodici
+lingue tra cui l'italiano, e le etichette su cui ha imparato <strong>non le ha scritte nessuna persona</strong>: le ha
+prodotte un modello più grande, che il modello piccolo ha imparato a imitare. Questa tecnica si chiama
+<strong>distillazione</strong> e rende il modello abbastanza leggero da girare in un browser. La sua pagina riporta
+solo quanto spesso il modello piccolo è d'accordo con quello grande, non quanto spesso hanno ragione
+tutti e due: è un'informazione da tenere presente prima di usarlo per una ricerca.</p>
+<div class="admonition example">
+<p class="admonition-title">Per provare</p>
+<p>Nel Laboratorio caricate l'esempio <strong>Recensioni</strong> e cliccate su <strong>Analizza il sentiment</strong>. Quali frasi
+sono classificate come vi aspettavate? Che cosa succede con la negazione, con la doppia negazione
+(<em>Non posso dire che non mi sia piaciuto</em>) e con l'ironia? E con la frase che contiene un giudizio
+negativo e uno positivo (<em>La camera era piccola, ma la vista…</em>)? Provate infine a riscrivere una frase
+sbagliata finché il modello non cambia idea.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Il sentiment nei testi letterari</p>
+<p>In un romanzo chi "prova" il sentiment? Il narratore, un personaggio, il lettore? Quando il Gatto e la Volpe promettono a
+Pinocchio che i suoi zecchini si moltiplicheranno, la scena è piena di parole positive per il
+personaggio, ma chi conosce la storia sa che è una truffa. Gli strumenti addestrati su recensioni e tweet non
+fanno queste distinzioni: sui testi narrativi i loro risultati vanno letti come un indizio da
+verificare, non come una misura.</p>
+</div>
+<hr />
+<h2 id="5-le-parti-del-discorso-come-mattone">5. Le parti del discorso come mattone<a class="headerlink" href="#5-le-parti-del-discorso-come-mattone" title="Permanent link">&para;</a></h2>
+<p>Nella L09 abbiamo visto il <em>PoS tagging</em> e l'analisi a dipendenze come livelli di analisi linguistica. In
+una ricerca sono spesso un <strong>passaggio intermedio</strong>: servono a preparare i dati per altre domande. Qualche
+esempio:</p>
+<ul>
+<li>cercare <strong>tutti gli aggettivi</strong> riferiti a un personaggio, per studiare come viene descritto;</li>
+<li>contare i verbi al <strong>passato remoto</strong> e all'<strong>imperfetto</strong> (i tratti morfologici lo indicano) per
+  distinguere le parti narrative da quelle descrittive;</li>
+<li>cercare per <strong>lemma</strong> invece che per forma, così che <em>andò</em>, <em>andavano</em> e <em>andare</em> contino come la
+  stessa parola: è proprio quello che Voyant non sa fare;</li>
+<li>togliere da un'analisi tutte le parole grammaticali (articoli, preposizioni) e tenere solo nomi, verbi
+  e aggettivi, prima di un <em>topic model</em>.</li>
+</ul>
+<p>Anche qui gli errori sono possibili. Sulla frase <em>Il personale è gentilissimo</em> il modello di spaCy assegna
+le parti del discorso corrette, ma propone come lemma di <em>gentilissimo</em> la parola inesistente <em>gentilo</em>:
+il lemmatizzatore non ha riconosciuto il superlativo e ha trattato la parola come un aggettivo maschile
+in <em>-o</em>.</p>
+<div class="admonition example">
+<p class="admonition-title">Per provare</p>
+<p>Nel Laboratorio scegliete l'esempio <strong>Pinocchio</strong> e cliccate su <strong>Analizza parti del discorso e
+sintassi</strong>. Le preposizioni articolate (<em>nelle</em>, <em>dei</em>) compaiono in un riquadro tratteggiato, divise
+in due parole. Aprite la tabella di una frase e guardate i tratti morfologici di un verbo. Poi provate
+l'esempio <strong>Ambiguità sintattica</strong>: l'analisi di <em>La vecchia porta la sbarra</em> è quella che vi
+aspettavate? Il pulsante <strong>Scarica CoNLL-U</strong> salva il risultato nel formato visto nella L09.</p>
+</div>
+<hr />
+<h2 id="6-il-topic-modelling">6. Il <em>topic modelling</em><a class="headerlink" href="#6-il-topic-modelling" title="Permanent link">&para;</a></h2>
+<h3 id="che-cosa-fa">Che cosa fa<a class="headerlink" href="#che-cosa-fa" title="Permanent link">&para;</a></h3>
+<p>Un <strong><em>topic model</em></strong> cerca in una raccolta di documenti dei gruppi di parole che tendono a comparire
+insieme, e li chiama <strong>topic</strong> (argomenti). Il metodo più diffuso, la <strong>LDA</strong> (<em>Latent Dirichlet
+Allocation</em>; Blei et al., 2003), parte da due ipotesi:</p>
+<ul>
+<li>ogni <strong>topic</strong> è una distribuzione di probabilità sulle parole: alcune parole sono molto probabili in quel
+  topic, altre quasi assenti;</li>
+<li>ogni <strong>documento</strong> è una miscela di topic in proporzioni diverse.</li>
+</ul>
+<p><img alt="Topic come gruppi di parole e documenti come miscele di topic" src="https://raw.githubusercontent.com/aschimmenti/abilita-informatiche-2027/main/docs/assets/img/L11/topic-model.png" /></p>
+<p class="meta">Schema illustrativo: i topic e le percentuali sono inventati per spiegare l'idea.</p>
+
+<p>Il modello non riceve nessuna etichetta e non sa che cosa sia un "argomento": parte da un'assegnazione
+casuale delle parole ai topic e la corregge molte volte, finché parole che compaiono spesso negli stessi
+documenti finiscono nello stesso gruppo. Il risultato è una lista di parole per ogni topic e, per ogni
+documento, le proporzioni dei topic. <strong>Il nome dei topic lo diamo noi</strong> guardando le parole: il modello
+scrive "topic 1", siamo noi a leggerci "il mare".</p>
+<p>Per una presentazione accessibile del metodo e dei suoi usi nelle scienze umane si può leggere Blei
+(2012).</p>
+<h3 id="le-scelte-che-cambiano-il-risultato">Le scelte che cambiano il risultato<a class="headerlink" href="#le-scelte-che-cambiano-il-risultato" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Il numero di topic</strong> si decide in anticipo. Con pochi topic si ottengono gruppi molto generici, con
+  molti si ottengono gruppi piccoli e difficili da interpretare. Non esiste un numero giusto: conviene
+  provarne diversi.</li>
+<li><strong>Le stopword</strong> vanno tolte, altrimenti <em>il</em>, <em>di</em> e <em>che</em> finiscono in tutti i topic. Nei testi
+  narrativi conviene spesso togliere anche i nomi dei personaggi, che dominano i topic senza dire molto.</li>
+<li><strong>I documenti</strong> devono essere abbastanza numerosi e non troppo lunghi. Un romanzo intero è un solo
+  documento: per studiarne i temi bisogna dividerlo, per esempio in capitoli.</li>
+<li><strong>Il caso.</strong> Poiché si parte da un'assegnazione casuale, due esecuzioni sullo stesso corpus danno
+  risultati un po' diversi. Un topic che ricompare in tutte le esecuzioni è più affidabile di uno che
+  compare una volta sola.</li>
+</ul>
+<h3 id="in-voyant-tools">In Voyant Tools<a class="headerlink" href="#in-voyant-tools" title="Permanent link">&para;</a></h3>
+<p>Voyant ha uno strumento <strong>Topics</strong> che applica la LDA ai documenti caricati. Per aprirlo, dal cruscotto
+che conoscete dalla L09 passate il mouse sulla barra di un pannello, cliccate sull'icona a forma di
+finestra e scegliete <strong>Topics</strong> dall'elenco degli strumenti. Il pannello elenca i topic con le loro parole principali e
+mostra come si distribuiscono nei documenti. Nelle opzioni (l'icona
+a forma di interruttore) potete scegliere il <strong>numero di topic</strong>, la <strong>lista di stopword</strong> e il numero di
+parole per documento da usare: per impostazione predefinita Voyant considera solo le prime 1.000 parole di
+ogni documento.</p>
+<div class="admonition example">
+<p class="admonition-title">Per provare</p>
+<p>Caricate in Voyant almeno una decina di documenti dello stesso tipo: una serie di articoli, le
+lettere di un epistolario, le poesie di una raccolta, i capitoli di un romanzo salvati in file
+separati. Aprite <strong>Topics</strong>, scegliete la lista di stopword italiana e impostate 8 topic. Date un nome
+a ciascun topic, poi ricaricate lo strumento per rieseguire il modello: quanti dei vostri topic sono
+rimasti?</p>
+</div>
+<hr />
+<h2 id="7-usare-questi-strumenti-in-una-ricerca">7. Usare questi strumenti in una ricerca<a class="headerlink" href="#7-usare-questi-strumenti-in-una-ricerca" title="Permanent link">&para;</a></h2>
+<h3 id="un-percorso-in-sei-passi">Un percorso in sei passi<a class="headerlink" href="#un-percorso-in-sei-passi" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Partite dalla domanda</strong>, non dallo strumento. "Quali città compaiono nei romanzi di Calvino, e come
+   cambiano nel tempo?" porta al NER e al collegamento; "Come cambia il tono delle recensioni di un
+   romanzo tradotto?" porta al sentiment.</li>
+<li><strong>Costruite il corpus</strong> e documentate le scelte: quali testi, da quale edizione, con quali esclusioni
+   (L09, <em>Chi entra in un corpus</em>).</li>
+<li><strong>Scegliete lo strumento</strong> e chiedetevi su quali testi è stato addestrato.</li>
+<li><strong>Controllate un campione</strong> a mano, come nel riquadro della sezione 1, e annotate gli errori ricorrenti.</li>
+<li><strong>Correggete o filtrate</strong>: a volte basta togliere un tipo di errore frequente, a volte bisogna
+   cambiare strumento.</li>
+<li><strong>Dichiarate</strong> nel vostro lavoro lo strumento, il modello e la versione usati, e i limiti che avete
+   osservato. Chi legge deve poter ripetere l'analisi.</li>
+</ol>
+<h3 id="dove-va-il-vostro-testo">Dove va il vostro testo<a class="headerlink" href="#dove-va-il-vostro-testo" title="Permanent link">&para;</a></h3>
+<p>Prima di incollare un testo in uno strumento online chiedetevi dove finisce. Nel Laboratorio NLP le
+entità e il sentiment vengono calcolati sul vostro computer, mentre l'analisi delle parti del discorso
+invia il testo a un server della Repubblica Ceca, che può conservarlo per migliorare il servizio. Per
+interviste, dati personali o testi inediti di cui non avete i diritti questa differenza conta: ne abbiamo
+parlato nella L07 (dati personali e GDPR) e ne riparleremo nella L15.</p>
+<h3 id="e-i-chatbot">E i chatbot?<a class="headerlink" href="#e-i-chatbot" title="Permanent link">&para;</a></h3>
+<p>Un modello linguistico come quelli che vedremo nel blocco D può svolgere molti di questi compiti su
+richiesta: basta chiedere "elenca le persone e i luoghi di questo testo" o "questa recensione è positiva o
+negativa?". Spesso il risultato è buono, a volte migliore di quello di un modello piccolo. Ma valgono le
+stesse cautele, con qualche problema in più: il risultato può cambiare a ogni richiesta, è difficile
+sapere su che cosa si basa e i testi vengono inviati a un servizio esterno. Il controllo a campione resta
+indispensabile. Ne parleremo nella L14.</p>
+<hr />
+<h2 id="riepilogo">Riepilogo<a class="headerlink" href="#riepilogo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concetto</th>
+<th>In una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classificare / etichettare / collegare / raggruppare</td>
+<td>Le quattro operazioni a cui si riducono quasi tutti i compiti di NLP della lezione</td>
+</tr>
+<tr>
+<td><em>Gold standard</em></td>
+<td>Un insieme di testi annotati a mano con cura, usato per addestrare e valutare i sistemi</td>
+</tr>
+<tr>
+<td>Precisione</td>
+<td>Di quello che il sistema ha trovato, quanto è giusto</td>
+</tr>
+<tr>
+<td>Richiamo</td>
+<td>Di quello che c'era da trovare, quanto il sistema ha trovato</td>
+</tr>
+<tr>
+<td>Riconoscimento delle entità (NER)</td>
+<td>Trovare nel testo nomi di persone, luoghi, organizzazioni e classificarli</td>
+</tr>
+<tr>
+<td>Schema BIO</td>
+<td>Etichette per ogni <em>token</em>: inizio di un'entità, continuazione, fuori</td>
+</tr>
+<tr>
+<td>Collegamento delle entità</td>
+<td>Associare ogni nome a un identificativo (Q… su Wikidata): candidati, poi disambiguazione</td>
+</tr>
+<tr>
+<td>Entità NIL</td>
+<td>Un'entità che non ha una voce nella base di conoscenza</td>
+</tr>
+<tr>
+<td>Analisi del sentiment</td>
+<td>Stimare la polarità (positiva, negativa, neutra) o le emozioni di un testo</td>
+</tr>
+<tr>
+<td>Lessico di sentiment</td>
+<td>Elenco di parole con un punteggio; trasparente, ma cieco a negazione e ironia</td>
+</tr>
+<tr>
+<td>Distillazione</td>
+<td>Un modello piccolo impara a imitare un modello più grande</td>
+</tr>
+<tr>
+<td><em>Topic model</em> (LDA)</td>
+<td>Topic come gruppi di parole, documenti come miscele di topic; i nomi dei topic li diamo noi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="attivita">Attività<a class="headerlink" href="#attivita" title="Permanent link">&para;</a></h2>
+<p><strong>A casa (facoltativo)</strong></p>
+<ol>
+<li><strong>Due sistemi a confronto.</strong> Copiate nel <a href="../../laboratorio-nlp/">Laboratorio NLP</a> le sei frasi della
+   tabella della sezione 2 e trovate le entità. Completate una tabella con tre colonne: la frase, l'output
+   di spaCy (dalla lezione) e l'output del Laboratorio. In quali frasi sbagliano entrambi?</li>
+<li><strong>Precisione e richiamo fatti a mano.</strong> Prendete una pagina di un quotidiano online, incollatela nel
+   Laboratorio e trovate le entità. Contate le entità trovate correttamente, quelle sbagliate e quelle
+   mancanti, e calcolate precisione e richiamo. Ripetete con una pagina di un romanzo dell'Ottocento:
+   cambia qualcosa?</li>
+<li><strong>Un collegamento da correggere.</strong> Usate la scheda <strong>Collegamento a Wikidata</strong> su un testo che parla di
+   un luogo o di una persona che conoscete bene (il vostro paese, un autore che studiate). Quante prime
+   proposte sono giuste? Scaricate il CSV dopo aver corretto le scelte sbagliate.</li>
+<li><strong>Ingannare il sentiment.</strong> Scrivete cinque frasi che secondo voi il modello classificherà male
+   (negazioni, ironia, confronti, fatti) e verificate.</li>
+<li><strong>Una vostra domanda di ricerca.</strong> Pensate a una domanda legata ai vostri studi a cui uno degli
+   strumenti di questa lezione potrebbe contribuire. Scrivete in poche righe: la domanda, il corpus che vi
+   servirebbe, lo strumento che usereste, come controllereste i risultati e un limite che vi aspettate.</li>
+</ol>
+<hr />
+<h2 id="mettetevi-alla-prova">Mettetevi alla prova<a class="headerlink" href="#mettetevi-alla-prova" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Un sistema di NER trova 20 nomi di luogo in un testo. 15 sono corretti. Nel testo i nomi di luogo
+sono 30. Quali sono la precisione e il richiamo?</p>
+<ul>
+<li>A. Precisione 75%, richiamo 50%</li>
+<li>B. Precisione 50%, richiamo 75%</li>
+<li>C. Precisione 67%, richiamo 75%</li>
+<li>D. Precisione 75%, richiamo 67%</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>A.</strong> Precisione = corretti / trovati = 15 / 20 = 75%. Richiamo = corretti / da trovare = 15 / 30 =
+50%. Il sistema è abbastanza affidabile su quello che trova, ma ne perde metà.</p>
+</details>
+<p><strong>2.</strong> Nella frase <em>Ho incontrato Anna Maria Ortese a Napoli</em>, quali sono le etichette BIO corrette per
+<em>Anna Maria Ortese</em>?</p>
+<ul>
+<li>A. B-PER, B-PER, B-PER</li>
+<li>B. B-PER, I-PER, I-PER</li>
+<li>C. I-PER, I-PER, I-PER</li>
+<li>D. B-PER, I-PER, O</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> La prima parola dell'entità riceve B, le successive della stessa entità I. La risposta A
+indicherebbe tre persone diverse.</p>
+</details>
+<p><strong>3.</strong> Perché un sistema di NER addestrato su articoli di giornale funziona peggio su lettere del
+Seicento?</p>
+<ul>
+<li>A. Perché le lettere non contengono nomi propri</li>
+<li>B. Perché i testi storici hanno grafie, nomi e convenzioni diverse da quelle che il sistema ha visto in
+  addestramento</li>
+<li>C. Perché i sistemi di NER funzionano solo sull'inglese</li>
+<li>D. Perché le lettere sono troppo brevi</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Un sistema funziona bene sui testi simili a quelli su cui è stato addestrato. È il problema
+affrontato da dataset come ENEIDE.</p>
+</details>
+<p><strong>4.</strong> Nel collegamento delle entità, che cosa succede nella fase di disambiguazione?</p>
+<ul>
+<li>A. Si trovano nel testo i nomi propri</li>
+<li>B. Si scelgono tra i candidati della base di conoscenza quello che corrisponde al nome nel suo contesto</li>
+<li>C. Si traducono i nomi in inglese</li>
+<li>D. Si crea una nuova voce su Wikidata per ogni nome</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Prima si generano i candidati (tutte le voci con un nome simile), poi si sceglie quello giusto
+usando popolarità, tipo dell'entità e contesto.</p>
+</details>
+<p><strong>5.</strong> Che cos'è un'entità NIL?</p>
+<ul>
+<li>A. Un'entità che il NER non ha riconosciuto</li>
+<li>B. Un'entità che compare una sola volta nel testo</li>
+<li>C. Un'entità del testo che non ha una voce corrispondente nella base di conoscenza</li>
+<li>D. Un'entità di tipo MISC</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Nei testi storici e locali le entità NIL sono frequenti. Un buon sistema deve riconoscerle
+invece di collegarle alla voce famosa più simile.</p>
+</details>
+<p><strong>6.</strong> Un sistema di sentiment basato su un lessico classifica <em>Non è affatto male</em> come negativa. Perché?</p>
+<ul>
+<li>A. Perché la frase è troppo corta</li>
+<li>B. Perché somma i punteggi delle parole e <em>male</em> ha un punteggio negativo, senza tenere conto della
+  negazione</li>
+<li>C. Perché il lessico non contiene la parola <em>affatto</em></li>
+<li>D. Perché la frase è ironica</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Il metodo conta le parole una per una. La negazione cambia il senso di <em>male</em>, ma il metodo non
+la vede se non si aggiungono regole apposite.</p>
+</details>
+<p><strong>7.</strong> Che cosa produce un <em>topic model</em> come la LDA?</p>
+<ul>
+<li>A. Un riassunto di ogni documento</li>
+<li>B. Una lista di argomenti con un nome assegnato dal modello</li>
+<li>C. Gruppi di parole che compaiono spesso insieme e, per ogni documento, la proporzione di ciascun gruppo</li>
+<li>D. Una classificazione dei documenti in positivi e negativi</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> I nomi dei topic li assegna chi interpreta i risultati, guardando le parole di ciascun gruppo.</p>
+</details>
+<p><strong>8.</strong> Eseguite due volte lo strumento Topics di Voyant sullo stesso corpus con le stesse impostazioni e
+ottenete topic un po' diversi. Che cosa è successo?</p>
+<ul>
+<li>A. Voyant ha un errore di programmazione</li>
+<li>B. Il corpus è cambiato tra un'esecuzione e l'altra</li>
+<li>C. Il metodo parte da un'assegnazione casuale delle parole ai topic, quindi i risultati variano</li>
+<li>D. Voyant ha usato una lista di stopword diversa</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> È un comportamento normale della LDA. I topic che ricompaiono in più esecuzioni sono quelli più
+affidabili.</p>
+</details>
+<hr />
+<h2 id="per-approfondire">Per approfondire<a class="headerlink" href="#per-approfondire" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional
+  transformers for language understanding. In <em>Proceedings of NAACL-HLT 2019</em> (pp. 4171–4186).
+  <a href="https://doi.org/10.18653/v1/N19-1423">doi:10.18653/v1/N19-1423</a></li>
+<li>Magnini, B., Pianta, E., Girardi, C., Negri, M., Romano, L., Speranza, M., Bartalesi Lenzi, V., &amp;
+  Sprugnoli, R. (2006). I-CAB: The Italian Content Annotation Bank. In <em>Proceedings of LREC 2006</em>.
+  <a href="https://aclanthology.org/L06-1313/">ACL Anthology L06-1313</a></li>
+<li>Nothman, J., Ringland, N., Radford, W., Murphy, T., &amp; Curran, J. R. (2013). Learning multilingual
+  named entity recognition from Wikipedia. <em>Artificial Intelligence</em>, <em>194</em>, 151–175.
+  <a href="https://doi.org/10.1016/j.artint.2012.03.006">doi:10.1016/j.artint.2012.03.006</a></li>
+<li>Ehrmann, M., Hamdi, A., Linhares Pontes, E., Romanello, M., &amp; Doucet, A. (2023). Named entity
+  recognition and classification in historical documents: A survey. <em>ACM Computing Surveys</em>, <em>56</em>(2).
+  <a href="https://doi.org/10.1145/3604931">doi:10.1145/3604931</a></li>
+<li>Santini, C., Barzaghi, S., Sernani, P., Frontoni, E., Melosi, L., &amp; Alam, M. (2026). ENEIDE: A high
+  quality silver standard dataset for named entity recognition and linking in historical Italian.
+  <em>arXiv</em>. <a href="https://doi.org/10.48550/arXiv.2603.29801">doi:10.48550/arXiv.2603.29801</a></li>
+<li>Shen, W., Wang, J., &amp; Han, J. (2015). Entity linking with a knowledge base: Issues, techniques, and
+  solutions. <em>IEEE Transactions on Knowledge and Data Engineering</em>, <em>27</em>(2), 443–460.
+  <a href="https://doi.org/10.1109/TKDE.2014.2327028">doi:10.1109/TKDE.2014.2327028</a></li>
+<li>Liu, B. (2012). <em>Sentiment Analysis and Opinion Mining</em>. Morgan &amp; Claypool.
+  <a href="https://doi.org/10.2200/S00416ED1V01Y201204HLT016">doi:10.2200/S00416ED1V01Y201204HLT016</a></li>
+<li>Barbieri, F., Basile, V., Croce, D., Nissim, M., Novielli, N., &amp; Patti, V. (2016). Overview of the
+  EVALITA 2016 SENTIment POLarity Classification task. In <em>Proceedings of EVALITA 2016</em>, CEUR Workshop
+  Proceedings 1749. <a href="https://ceur-ws.org/Vol-1749/">CEUR-WS Vol-1749</a></li>
+<li>Bianchi, F., Nozza, D., &amp; Hovy, D. (2021). FEEL-IT: Emotion and sentiment classification for the
+  Italian language. In <em>Proceedings of the 11th Workshop on Computational Approaches to Subjectivity,
+  Sentiment and Social Media Analysis</em> (pp. 76–83). <a href="https://aclanthology.org/2021.wassa-1.8/">ACL Anthology
+  2021.wassa-1.8</a></li>
+<li>Blei, D. M., Ng, A. Y., &amp; Jordan, M. I. (2003). Latent Dirichlet allocation. <em>Journal of Machine
+  Learning Research</em>, <em>3</em>, 993–1022. <a href="https://www.jmlr.org/papers/v3/blei03a.html">JMLR</a></li>
+<li>Blei, D. M. (2012). Probabilistic topic models. <em>Communications of the ACM</em>, <em>55</em>(4), 77–84.
+  <a href="https://doi.org/10.1145/2133806.2133826">doi:10.1145/2133806.2133826</a></li>
+<li>Straka, M. (2018). UDPipe 2.0 prototype at CoNLL 2018 UD shared task. In <em>Proceedings of the CoNLL 2018
+  Shared Task</em> (pp. 197–207). <a href="https://doi.org/10.18653/v1/K18-2020">doi:10.18653/v1/K18-2020</a></li>
+<li>Jurafsky, D., &amp; Martin, J. H. <a href="https://web.stanford.edu/~jurafsky/slp3/"><em>Speech and Language Processing</em></a>
+  (3ª ed., bozza online), capitoli sul riconoscimento delle entità, sulla classificazione dei testi e
+  sul sentiment.</li>
+</ul>
+<p>Elenco completo in <a href="../../letture/#blocco-c-natural-language-processing">Letture e materiali</a>.</p>
+<h2 id="parole-chiave">Parole chiave<a class="headerlink" href="#parole-chiave" title="Permanent link">&para;</a></h2>
+<p><a href="../../glossario/#gold-standard">Gold standard</a> ·
+<a href="../../glossario/#precisione-e-richiamo">Precisione e richiamo</a> ·
+<a href="../../glossario/#ner-named-entity-recognition">NER (Named Entity Recognition)</a> ·
+<a href="../../glossario/#schema-bio">Schema BIO</a> ·
+<a href="../../glossario/#entity-linking">Entity linking</a> ·
+<a href="../../glossario/#wikidata">Wikidata</a> ·
+<a href="../../glossario/#analisi-del-sentiment">Analisi del sentiment</a> ·
+<a href="../../glossario/#lessico-di-sentiment">Lessico di sentiment</a> ·
+<a href="../../glossario/#distillazione">Distillazione</a> ·
+<a href="../../glossario/#topic-modelling">Topic modelling</a> ·
+<a href="../../glossario/#pos-tagging">PoS tagging</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Piede" >
+        
+          
+          <a href="../10-traduzione-automatica/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: L10 · La traduzione automatica">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Precedente
+              </span>
+              <div class="md-ellipsis">
+                L10 · La traduzione automatica
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../12-intelligenza-artificiale/" class="md-footer__link md-footer__link--next" aria-label="Successivo: L12 · Che cos&#39;è l&#39;intelligenza artificiale">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Successivo
+              </span>
+              <div class="md-ellipsis">
+                L12 · Che cos'è l'intelligenza artificiale
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Materiali rilasciati con licenza CC BY 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
