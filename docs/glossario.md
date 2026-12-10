@@ -10,6 +10,9 @@ In inglese *open access*. Modalità di pubblicazione che rende un testo scientif
 leggibile da chiunque, senza abbonamenti né pagamenti. Molti articoli a pagamento esistono anche in una
 versione ad accesso aperto depositata in un archivio istituzionale. → L05
 
+### AI simbolica
+Approccio all'intelligenza artificiale, prevalente fino agli anni Ottanta, che rappresenta la conoscenza con simboli e il ragionamento con regole scritte da persone. → L12
+
 ### Albero
 Struttura dati gerarchica, in cui ogni elemento (nodo) può avere dei figli e ha un solo genitore, tranne
 il primo, detto radice. Esempi: la struttura di un libro, le cartelle di un computer, l'albero
@@ -40,6 +43,18 @@ di un vinile). Una rappresentazione **digitale** è fatta di valori discreti, ci
 Arricchimento di un testo o di un corpus con informazioni esplicite aggiunte a parole, frasi o
 porzioni di testo: il lemma, la categoria grammaticale, la funzione sintattica, il significato, gli
 errori. Ogni annotazione è anche un'interpretazione. → L01
+
+### Apprendimento auto-supervisionato
+Forma di *machine learning* in cui le risposte giuste si ricavano dai dati stessi, per esempio coprendo una parola di un testo e chiedendo al modello di indovinarla. È il metodo con cui si addestrano i modelli linguistici. → L12
+
+### Apprendimento non supervisionato
+Forma di *machine learning* in cui il modello riceve esempi senza risposta e cerca regolarità o gruppi. L'interpretazione dei risultati spetta a chi li legge. → L12
+
+### Apprendimento per rinforzo
+Forma di *machine learning* in cui un agente impara per tentativi ed errori, ricevendo premi o penalità per le sue azioni. → L12
+
+### Apprendimento supervisionato
+Forma di *machine learning* in cui il modello impara da esempi accompagnati dalla risposta giusta. → L12
 
 ### ASCII
 *American Standard Code for Information Interchange* (1963). Codifica dei caratteri a 7 bit con 128
@@ -158,6 +173,9 @@ Secondo il GDPR, qualsiasi informazione riguardante una persona fisica identific
 anche indirettamente: un nome, un numero di identificazione, dati sull'ubicazione, un identificativo
 online come un indirizzo IP. → L07
 
+### Deep learning
+In italiano *apprendimento profondo*. *Machine learning* basato su reti neurali con molti strati, ciascuno dei quali costruisce tratti più complessi a partire da quelli del precedente. → L12
+
 ### Diagramma di flusso
 Rappresentazione grafica di un algoritmo: ovali per inizio e fine, rettangoli per le azioni, rombi
 per le decisioni, frecce per l'ordine dei passi. → L04
@@ -202,6 +220,9 @@ libro, dataset), composto da un prefisso che inizia con `10.` e da un suffisso. 
 Insieme di quindici elementi di base per descrivere una risorsa (titolo, creatore, soggetto,
 descrizione, editore, contributore, data, tipo, formato, identificativo, fonte, lingua, relazione,
 copertura, diritti). È uno degli standard di metadati più diffusi. → L05
+
+### Effetto ELIZA
+La tendenza ad attribuire comprensione, intenzioni ed emozioni a una macchina che usa il linguaggio. Prende il nome dal programma di conversazione scritto da Joseph Weizenbaum nel 1966. → L12
 
 ### Entity linking
 In italiano *collegamento delle entità*. Associazione di un nome trovato in un testo a una voce di una base di conoscenza, per esempio un identificativo Q di Wikidata. Avviene in due fasi: la ricerca dei candidati e la disambiguazione. Le entità senza una voce corrispondente si dicono NIL. → L11
@@ -291,6 +312,9 @@ del trattamento automatico dell'informazione. In inglese *computer science*. →
 ### Informazione
 Dato interpretato in un contesto, che acquista così un significato. → L01
 
+### Intelligenza artificiale
+Campo dell'informatica che costruisce sistemi capaci di svolgere compiti per i quali alle persone serve intelligenza: ragionare, apprendere, agire in modo autonomo. L'espressione risale alla proposta per il seminario di Dartmouth (1955–56). → L12
+
 ### Interfaccia
 Il punto di contatto tra una persona e una macchina, che traduce le azioni dell'utente in istruzioni:
 riga di comando, interfaccia grafica, touch, vocale, conversazionale. → L01
@@ -302,6 +326,9 @@ Nella traduzione basata su regole, rappresentazione del significato di un testo 
 La rete mondiale formata dall'interconnessione di decine di migliaia di reti indipendenti che usano i
 protocolli TCP/IP. Nasce da ARPANET (1969). Il nome viene da *internetworking*, il collegamento tra
 reti. → L06
+
+### Inverno dell'AI
+Periodo in cui, dopo promesse non mantenute, calano l'interesse e i finanziamenti per l'intelligenza artificiale. I due principali cadono negli anni Settanta e tra la fine degli anni Ottanta e i primi Novanta. → L12
 
 ### Ipertesto
 Insieme di testi (nodi) collegati da link che partono da e arrivano a punti precisi (ancore),
@@ -361,6 +388,9 @@ Struttura dati che contiene una sequenza ordinata di elementi, ciascuno identifi
 posizione (indice), che in molti linguaggi di programmazione parte da 0. Detta anche *array* o
 *vettore*. → L03
 
+### Machine learning
+In italiano *apprendimento automatico*. La parte dell'intelligenza artificiale in cui un programma ricava dagli esempi un modello, invece di seguire regole scritte da una persona. → L12
+
 ### Metadati
 Dati che descrivono altri dati: l'autore e il titolo di un libro, la data e le coordinate GPS di una
 fotografia, la lingua e la fonte di un testo in un corpus. → L02, L05
@@ -377,12 +407,15 @@ viene letto con una codifica dei caratteri diversa da quella con cui è stato sc
 Sistema che scansiona il Web con un *crawler*, ne registra il contenuto in un indice e restituisce, per
 ogni ricerca, un elenco di pagine ordinate per rilevanza. → L07
 
-### n-gramma
-Sequenza di *n* elementi consecutivi di un testo, di solito parole: bigrammi (due), trigrammi (tre). → L09
-
 ### NER (Named Entity Recognition)
 Riconoscimento delle entità nominate. Tecnica di elaborazione del linguaggio naturale che individua in
 un testo i nomi di persone, luoghi, organizzazioni, date e altre entità. → L03
+
+### Neurone artificiale
+L'unità di base di una rete neurale: moltiplica ogni valore in ingresso per un peso, somma i risultati e produce una risposta in base alla somma. → L12
+
+### n-gramma
+Sequenza di *n* elementi consecutivi di un testo, di solito parole: bigrammi (due), trigrammi (tre). → L09
 
 ### Nome di dominio
 Nome leggibile che identifica un insieme di risorse in rete (`unibo.it`, `it.wikipedia.org`). Si legge
@@ -417,6 +450,9 @@ dipende dalla lingua: le regole di ordinamento specifiche si chiamano *collation
 Algoritmo pubblicato da Sergey Brin e Larry Page nel 1998, alla base di Google. Misura l'importanza di
 una pagina in base ai link che riceve, pesando di più quelli che provengono da pagine a loro volta
 importanti. → L07
+
+### Parametro
+Ciascuno dei numeri (soprattutto i *pesi*) che un modello corregge durante l'addestramento. I grandi modelli linguistici ne hanno miliardi. → L12
 
 ### Peer-to-peer
 Modello di rete in cui ogni nodo è insieme client e server, e i dati passano direttamente da un utente
@@ -464,6 +500,12 @@ Il numero che Unicode assegna a un carattere, scritto nella forma `U+` seguita d
 Linguaggio di programmazione molto diffuso, noto per la sintassi leggibile e molto usato nella
 linguistica computazionale, nell'analisi dei dati e nelle Digital Humanities. → L04
 
+### Rete neurale
+Modello formato da neuroni artificiali disposti a strati, in cui ogni strato lavora sui risultati del precedente. Impara correggendo i propri pesi. → L12
+
+### Retropropagazione
+In inglese *backpropagation*. Metodo per addestrare una rete neurale: si risale dall'errore finale, strato per strato, per calcolare come correggere ogni peso. → L12
+
 ### Ricerca binaria
 Algoritmo di ricerca in una lista **ordinata**: si guarda l'elemento centrale, si scarta la metà in
 cui l'elemento cercato non può trovarsi e si ripete. Su mille elementi bastano circa dieci passi. → L04
@@ -488,12 +530,21 @@ Algoritmo che propone a un utente contenuti o prodotti che probabilmente gli int
 dei suoi comportamenti passati e di quelli di utenti simili. Usato da social network, piattaforme video
 e musicali, negozi online. → L07
 
+### Sistema esperto
+Programma che riproduce le decisioni di uno specialista combinando, con un motore di inferenza, le regole raccolte in una base di conoscenza. Esempio: MYCIN. → L12
+
 ### Sistema operativo
 Il software che gestisce l'hardware e permette di eseguire le applicazioni (Windows, macOS, Linux,
 Android, iOS). → L01
 
 ### Software
 L'insieme dei programmi che un computer esegue. → L01
+
+### Sovradattamento
+In inglese *overfitting*. Difetto di un modello che ha imparato troppo fedelmente gli esempi di addestramento e risponde male su dati nuovi. → L12
+
+### Stanza cinese
+Esperimento mentale di John Searle (1980): una persona che segue un manuale può rispondere in cinese senza capirlo. Serve a sostenere che manipolare simboli non basta per comprendere. → L12
 
 ### Stemming
 Riduzione di una parola a una radice (*stem*) tagliando i suffissi secondo regole fisse; più rozzo della lemmatizzazione. → L09
@@ -531,6 +582,9 @@ applicazione (HTTP, DNS, posta). → L06
 Standard nato nel 1987 per codificare in formato digitale la struttura dei testi (versi, capitoli,
 varianti, note, personaggi), usato per le edizioni digitali. Si basa sul linguaggio XML. → L01
 
+### Test di Turing
+Prova proposta da Alan Turing nel 1950: una macchina la supera se, in una conversazione scritta, non si riesce a distinguerla da una persona. → L12
+
 ### Tofu
 Rettangolo vuoto (□) che compare al posto di un carattere quando il computer non dispone di un font in
 grado di disegnarlo. A differenza del mojibake, la codifica è corretta: manca soltanto il glifo. → L02
@@ -555,6 +609,9 @@ Approccio alla traduzione automatica, prevalente dal 2016, in cui un'unica rete 
 
 ### Traduzione statistica
 Approccio alla traduzione automatica, prevalente tra gli anni Novanta e il 2016, che ricava da corpora paralleli un modello di traduzione e lo combina con un modello della lingua di arrivo. → L10
+
+### Transformer
+Architettura di rete neurale presentata nel 2017, che elabora insieme tutte le parole di un testo e calcola quanto ciascuna è rilevante per le altre (attenzione). È alla base di BERT e dei grandi modelli linguistici. → L10
 
 ### Treebank
 Corpus in cui ogni frase è annotata con la sua struttura sintattica. → L09

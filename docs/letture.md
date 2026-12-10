@@ -200,6 +200,10 @@ Se doveste leggere una cosa sola per ciascun blocco:
 - **Mitchell, M.** (2022). *L'intelligenza artificiale. Una guida per esseri umani pensanti*. Einaudi
   (ed. orig. 2019).
   🟢 IT — Che cosa sa fare davvero l'AI e che cosa no, spiegato da una ricercatrice.
+- [**Teachable Machine**](https://teachablemachine.withgoogle.com/) 🟢 · OA — Addestrare nel browser una rete che
+  riconosce immagini o suoni, senza registrarsi.
+- [**TensorFlow Playground**](https://playground.tensorflow.org/) 🟡 EN · OA — Guardare una rete neurale mentre impara.
+- [**ELIZA**](https://anthay.github.io/eliza.html) 🟢 EN · OA — Una ricostruzione fedele del programma del 1966.
 - [**Elements of AI**](https://www.elementsofai.com/) (Università di Helsinki).
   🟢 · OA — Corso online gratuito, disponibile anche in italiano.
 - **Wolfram, S.** (2023). [*What Is ChatGPT Doing … and Why Does It Work?*](https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/)
@@ -209,6 +213,12 @@ Se doveste leggere una cosa sola per ciascun blocco:
 - **Turing, A. M.** (1950). Computing machinery and intelligence. *Mind*, 59(236), 433–460.
   [doi:10.1093/mind/LIX.236.433](https://doi.org/10.1093/mind/LIX.236.433)
   🟡 EN — L'articolo del "gioco dell'imitazione", più leggibile di quanto si pensi.
+- **Jones, C. R., & Bergen, B. K.** (2026). Large language models pass a standard three-party Turing test.
+  *Proceedings of the National Academy of Sciences*. [doi:10.1073/pnas.2524472123](https://doi.org/10.1073/pnas.2524472123)
+  🟡 EN — Che cosa succede quando il test di Turing si fa davvero.
+- **LeCun, Y., Bengio, Y., & Hinton, G.** (2015). Deep learning. *Nature*, 521, 436–444.
+  [doi:10.1038/nature14539](https://doi.org/10.1038/nature14539)
+  🔴 EN — Una panoramica scritta da tre dei protagonisti.
 - **Weizenbaum, J.** (1976). *Computer Power and Human Reason*. W. H. Freeman.
   🟡 EN — L'autore di ELIZA spiega perché si spaventò del proprio programma.
 - **Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S.** (2021). On the dangers of
