@@ -194,6 +194,19 @@ Se doveste leggere una cosa sola per ciascun blocco:
 
 ## Blocco D · Intelligenza artificiale e LLM
 
+- [**Transformer Explainer**](https://poloclub.github.io/transformer-explainer/) 🟢 EN · OA — GPT-2 che gira nel
+  browser: token, attenzione, probabilità e temperatura.
+- [**Tokenizzatore di OpenAI**](https://platform.openai.com/tokenizer) 🟢 · OA — Per vedere come un testo viene diviso
+  in token.
+- **Lee, T. B., & Trott, S.** (2023). [Large language models, explained with a minimum of math and
+  jargon](https://www.understandingai.org/p/large-language-models-explained-with). 🟢 EN · OA — La spiegazione
+  divulgativa più chiara.
+- **Petrov, A., La Malfa, E., Torr, P. H. S., & Bibi, A.** (2023). Language model tokenizers introduce unfairness
+  between languages. NeurIPS. [doi:10.48550/arXiv.2305.15425](https://doi.org/10.48550/arXiv.2305.15425)
+  🟡 EN — Quanto costa la stessa frase in lingue diverse.
+- **Kalai, A. T., Nachum, O., Vempala, S. S., & Zhang, E.** (2025). Why language models hallucinate.
+  [doi:10.48550/arXiv.2509.04664](https://doi.org/10.48550/arXiv.2509.04664) 🟡 EN — Perché i modelli tirano a
+  indovinare.
 - **Cristianini, N.** (2023). *La scorciatoia. Come le macchine sono diventate intelligenti senza
   pensare in modo umano*. Il Mulino.
   🟢 IT — La migliore introduzione italiana: chiara, breve, critica.

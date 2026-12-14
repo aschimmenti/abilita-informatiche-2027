@@ -98,6 +98,7 @@ nav:
           - "L11 · NLP nella pratica": lezioni/11-nlp-nella-pratica.md
       - "Blocco D · Intelligenza artificiale e LLM":
           - "L12 · Che cos'è l'intelligenza artificiale": lezioni/12-intelligenza-artificiale.md
+          - "L13 · Come funziona un LLM": lezioni/13-large-language-model.md
   - "Laboratorio NLP": laboratorio-nlp/index.html
   - Risorse:
       - Letture e materiali: letture.md

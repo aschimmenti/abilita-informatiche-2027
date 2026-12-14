@@ -10,6 +10,9 @@ In inglese *open access*. Modalità di pubblicazione che rende un testo scientif
 leggibile da chiunque, senza abbonamenti né pagamenti. Molti articoli a pagamento esistono anche in una
 versione ad accesso aperto depositata in un archivio istituzionale. → L05
 
+### AI generativa
+Intelligenza artificiale che produce contenuti nuovi (testi, immagini, voci, musica, video, codice) a partire da una richiesta, il *prompt*. Si contrappone ai sistemi che classificano o etichettano. → L13
+
 ### AI simbolica
 Approccio all'intelligenza artificiale, prevalente fino agli anni Ottanta, che rappresenta la conoscenza con simboli e il ragionamento con regole scritte da persone. → L12
 
@@ -24,6 +27,9 @@ produce un risultato (*output*) e termina. Il nome deriva dal matematico persian
 
 ### Allineamento
 Nella traduzione statistica, l'individuazione automatica delle corrispondenze tra le parole (o i gruppi di parole) di una frase e quelle della sua traduzione, ricavata contando le co-occorrenze in un corpus parallelo. → L10
+
+### Allucinazione
+Risposta di un modello linguistico sicura e plausibile, ma falsa: fatti, citazioni o riferimenti inventati. Il termine è discusso, ma è ormai d'uso comune. → L13
 
 ### Ambiguità
 Proprietà di un'espressione che ammette più interpretazioni (lessicale, sintattica…). È il problema centrale del NLP. → L09
@@ -61,6 +67,9 @@ Forma di *machine learning* in cui il modello impara da esempi accompagnati dall
 simboli: lettere inglesi, cifre, punteggiatura e caratteri di controllo. Non contiene lettere accentate
 né alfabeti non latini. → L02
 
+### Attenzione
+In inglese *attention*. Meccanismo con cui una rete neurale, per ogni parola o token, decide quanto peso dare alle altre parole del testo. È il cuore del Transformer. → L10, L13
+
 ### Bias di genere
 Nella traduzione automatica, la tendenza a scegliere il genere grammaticale più frequente nei dati di addestramento quando il testo di partenza non lo indica (o anche quando lo indica), spesso secondo gli stereotipi: *the surgeon* → *il chirurgo*, *the nurse* → *l'infermiera*. → L10
 
@@ -87,6 +96,9 @@ Firefox, Chrome, Edge, Safari. Il primo, scritto da Tim Berners-Lee nel 1990, si
 ### Byte
 Gruppo di 8 bit, che può assumere 256 valori. Unità di base per misurare file e memorie
 (kilobyte, megabyte, gigabyte…). → L02
+
+### Byte-pair encoding
+Abbreviato BPE. Algoritmo che costruisce un vocabolario di token partendo dalle lettere e fondendo via via le coppie di simboli più frequenti in un corpus. → L13
 
 ### Catena di Markov
 Modello matematico di una sequenza di eventi in cui la probabilità di ciascun evento dipende solo da quello immediatamente precedente (o da un numero fisso di eventi precedenti). Introdotto da Andrej Markov nel 1913 analizzando le lettere dell'*Evgenij Onegin*. → L10
@@ -231,6 +243,12 @@ In italiano *collegamento delle entità*. Associazione di un nome trovato in un 
 Sistema di numerazione in base 16, che usa le cifre da 0 a 9 e le lettere da A a F. Ogni cifra
 esadecimale corrisponde a quattro bit, e un byte si scrive con due cifre (es. `FF` = 255). → L02
 
+### Finestra di contesto
+La quantità di testo, misurata in token, che un modello linguistico può considerare in una volta: istruzioni, documenti e conversazione. Ciò che resta fuori non viene visto. → L13
+
+### Fine-tuning
+Addestramento aggiuntivo di un modello già addestrato, su un insieme di esempi mirati (per esempio dialoghi o testi annotati), per adattarlo a un compito. → L11, L13
+
 ### Formato aperto
 Formato di file le cui specifiche sono pubbliche, così che chiunque possa scrivere programmi in grado
 di leggerlo e scriverlo (es. `.txt`, `.html`, `.odt`). Si contrappone al formato **proprietario**,
@@ -351,6 +369,9 @@ periodica (rivista, collana, quotidiano). L'ultimo carattere è una cifra di con
 *JavaScript Object Notation*. Formato di testo per lo scambio di dati strutturati, basato su liste
 (tra parentesi quadre) e dizionari, detti oggetti (tra parentesi graffe). → L03
 
+### Large Language Model
+Abbreviato LLM. Modello linguistico basato su una rete Transformer di grandi dimensioni, addestrato a prevedere il token successivo su enormi quantità di testo. È alla base dei chatbot. → L13
+
 ### Legge di Zipf
 Regolarità per cui la frequenza di una parola è circa inversamente proporzionale al suo rango nella lista di frequenza. → L09
 
@@ -395,8 +416,20 @@ In italiano *apprendimento automatico*. La parte dell'intelligenza artificiale i
 Dati che descrivono altri dati: l'autore e il titolo di un libro, la data e le coordinate GPS di una
 fotografia, la lingua e la fonte di un testo in un corpus. → L02, L05
 
+### Modello autoregressivo
+Modello che genera una sequenza un elemento alla volta, usando ogni elemento prodotto come contesto per il successivo. I modelli linguistici generativi funzionano così. → L13
+
+### Modello di base
+Modello linguistico al termine del pre-addestramento, prima del *fine-tuning*: sa continuare un testo in modo plausibile ma non è ancora addestrato a conversare. → L13
+
+### Modello di diffusione
+Tipo di modello generativo usato soprattutto per le immagini: parte da un'immagine di solo rumore e la ripulisce a piccoli passi, guidato da una descrizione testuale. → L13
+
 ### Modello linguistico
 Sistema che assegna una probabilità alle sequenze di parole e permette di stimare la parola successiva a partire dalle precedenti. I modelli a *n*-grammi ne sono la forma più semplice; i grandi modelli linguistici (LLM) la più complessa. → L10
+
+### Modello multimodale
+Modello che tratta più tipi di dati insieme, per esempio testo e immagini, trasformandoli tutti in vettori. → L13
 
 ### Mojibake
 Dal giapponese 文字化け, "caratteri trasformati". Testo illeggibile che si ottiene quando un file
@@ -463,6 +496,9 @@ Modo di affrontare i problemi basato su quattro principi: scomposizione, riconos
 astrazione, algoritmi. Espressione resa popolare da Jeannette Wing (2006), già presente in Seymour
 Papert. → L04
 
+### Piaggeria
+In inglese *sycophancy*. Tendenza di un modello linguistico a dare ragione all'utente, anche a scapito della correttezza, appresa dal feedback di persone che preferiscono risposte accomodanti. → L13
+
 ### Pixel
 *Picture element*. Il singolo punto di un'immagine digitale, di solito descritto da tre valori di
 rosso, verde e blu (RGB). → L02
@@ -473,11 +509,20 @@ rosso, verde e blu (RGB). → L02
 ### Post-editing
 Revisione e correzione, da parte di un traduttore, di un testo prodotto dalla traduzione automatica. Può essere leggero (testo comprensibile e corretto nel contenuto) o completo (qualità di una traduzione umana). → L10
 
+### Pre-addestramento
+In inglese *pre-training*. La prima fase dell'addestramento di un modello linguistico, in cui impara a prevedere il token successivo su enormi quantità di testo. → L13
+
 ### Precisione e richiamo
 Le due misure principali per valutare un sistema che trova qualcosa in un testo. La precisione è la quota di risultati corretti tra quelli trovati; il richiamo (*recall*) è la quota di casi trovati tra quelli che c'erano da trovare. La F1 le combina in un solo numero. → L11
 
 ### Programma
 Algoritmo scritto in un linguaggio di programmazione, in modo che un computer possa eseguirlo. → L04
+
+### Prompt
+Il testo con cui si chiede qualcosa a un modello generativo. Per un LLM è contesto: tutto ciò che contiene cambia le probabilità della risposta. → L13, L14
+
+### Prompt di sistema
+Istruzioni scritte da chi offre un servizio basato su un LLM, messe all'inizio di ogni conversazione: l'utente non le vede, ma condizionano tutte le risposte. → L13
 
 ### Protocollo
 Insieme di regole condivise che stabilisce quali messaggi possono scambiarsi due dispositivi, in che
@@ -513,6 +558,9 @@ cui l'elemento cercato non può trovarsi e si ripete. Su mille elementi bastano 
 ### Riferimento bibliografico
 Insieme strutturato di elementi (autore, anno, titolo, editore, rivista, pagine, identificativo) che
 permette di identificare e ritrovare un documento citato. → L05
+
+### RLHF
+*Reinforcement learning from human feedback*: apprendimento per rinforzo in cui la ricompensa deriva dalle preferenze espresse da persone tra risposte diverse. → L13
 
 ### Router
 Dispositivo che collega reti diverse e smista i pacchetti, scegliendo per ciascuno il collegamento
@@ -582,6 +630,9 @@ applicazione (HTTP, DNS, posta). → L06
 Standard nato nel 1987 per codificare in formato digitale la struttura dei testi (versi, capitoli,
 varianti, note, personaggi), usato per le edizioni digitali. Si basa sul linguaggio XML. → L01
 
+### Temperatura
+Parametro che regola quanto un modello linguistico rischia nella scelta del token successivo: bassa favorisce i token più probabili, alta rende il testo più vario. → L13
+
 ### Test di Turing
 Prova proposta da Alan Turing nel 1950: una macchina la supera se, in una conversazione scritta, non si riesce a distinguerla da una persona. → L12
 
@@ -590,7 +641,7 @@ Rettangolo vuoto (□) che compare al posto di un carattere quando il computer n
 grado di disegnarlo. A differenza del mojibake, la codifica è corretta: manca soltanto il glifo. → L02
 
 ### Token
-Unità minima in cui viene diviso un testo: parole, numeri, segni di punteggiatura. → L09
+Unità minima in cui viene diviso un testo: parole, numeri, segni di punteggiatura. Nei modelli linguistici i token sono spesso pezzi di parola, presi da un vocabolario fisso costruito con il *byte-pair encoding*. → L09, L13
 
 ### Tokenizzazione
 Divisione di un testo in token. → L09
@@ -611,7 +662,7 @@ Approccio alla traduzione automatica, prevalente dal 2016, in cui un'unica rete 
 Approccio alla traduzione automatica, prevalente tra gli anni Novanta e il 2016, che ricava da corpora paralleli un modello di traduzione e lo combina con un modello della lingua di arrivo. → L10
 
 ### Transformer
-Architettura di rete neurale presentata nel 2017, che elabora insieme tutte le parole di un testo e calcola quanto ciascuna è rilevante per le altre (attenzione). È alla base di BERT e dei grandi modelli linguistici. → L10
+Architettura di rete neurale presentata nel 2017, che elabora insieme tutte le parole di un testo e calcola quanto ciascuna è rilevante per le altre (attenzione). È alla base di BERT e dei grandi modelli linguistici. → L10, L13
 
 ### Treebank
 Corpus in cui ogni frase è annotata con la sua struttura sintattica. → L09

@@ -14,7 +14,7 @@
 | L10 | [Dalle regole alla statistica: la traduzione automatica](10-traduzione-automatica.md) | C NLP | online | ✅ con slide |
 | L11 | [Natural Language Processing nella pratica](11-nlp-nella-pratica.md) | C NLP | online | ✅ con slide |
 | L12 | [Che cos'è l'intelligenza artificiale](12-intelligenza-artificiale.md) | D AI e LLM | online | ✅ con slide |
-| L13 | Come funziona un Large Language Model | D AI e LLM | online | in preparazione |
+| L13 | [Come funziona un Large Language Model](13-large-language-model.md) | D AI e LLM | online | ✅ con slide |
 | L14 | Usare l'AI senza esserne sopraffatti | D AI e LLM | online | in preparazione |
 | L15 | Etica, diritto e società | D AI e LLM | online | in preparazione |
 | L16 | Com'è andata? Ripasso e simulazione | Chiusura | online | in preparazione |

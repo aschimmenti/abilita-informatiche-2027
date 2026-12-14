@@ -115,9 +115,11 @@ e l'effetto ELIZA, i sistemi esperti, il *machine learning*. Apprendimento super
 supervisionato, per rinforzo. Reti neurali e *deep learning*, spiegati in modo intuitivo.
 
 ### L13 · Come funziona un Large Language Model :material-laptop:
-La previsione del token successivo. L'architettura Transformer e il meccanismo di attenzione, senza
-matematica. Pre-addestramento, *fine-tuning*, feedback umano. Perché i modelli producono "allucinazioni".
-Tokenizzazione e lingue: perché non tutte le lingue costano allo stesso modo. Modelli multimodali.
+L'AI generativa: che cosa si genera, come nasce un'immagine, perché oggi "AI" vuol dire quasi sempre LLM; i modelli
+multimodali. La previsione del token successivo e la temperatura. Tokenizzazione e lingue: perché l'italiano costa più
+dell'inglese. Come il modello legge il contesto, e perché il *prompt* conta. Pre-addestramento, *fine-tuning*, feedback
+umano. Perché i modelli producono "allucinazioni".
+→ [Vai alla lezione](lezioni/13-large-language-model.md)
 
 ### L14 · Usare l'AI senza esserne sopraffatti :material-laptop:
 Che cosa delegare e che cosa no. Il *prompting*: contesto, obiettivo, vincoli, esempi, iterazione.
