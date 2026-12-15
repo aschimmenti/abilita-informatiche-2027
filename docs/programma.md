@@ -121,15 +121,16 @@ dell'inglese. Come il modello legge il contesto, e perché il *prompt* conta. Pr
 umano. Perché i modelli producono "allucinazioni".
 → [Vai alla lezione](lezioni/13-large-language-model.md)
 
-### L14 · Usare l'AI senza esserne sopraffatti :material-laptop:
-Che cosa delegare e che cosa no. Il *prompting*: contesto, obiettivo, vincoli, esempi, iterazione.
-Verificare fonti e citazioni. Usi concreti per lo studio, la traduzione, la scrittura e la ricerca.
-Integrità accademica e linee guida d'Ateneo. Esercitazione su un vostro compito reale.
+### L14 · Usare l'AI: prompt, fonti ed etica :material-laptop:
+Che cosa delegare e che cosa no. Sei tecniche di *prompting*. Verificare fonti e citazioni. Integrità accademica e
+linee guida d'Ateneo. Etica dell'AI attraverso casi reali: bias nei dati e nei modelli, privacy, diritto d'autore,
+lavoro di traduttori e redattori, deepfake, costo ambientale. L'AI Act europeo e la legge italiana sull'AI.
+→ [Vai alla lezione](lezioni/14-usare-l-ai.md)
 
-### L15 · Etica, diritto e società :material-laptop:
-Bias nei dati e nei modelli. L'AI Act europeo e i livelli di rischio. Dati di addestramento e diritto
-d'autore. L'impatto sul lavoro di traduttori, interpreti, redattori. Costo ambientale. Deepfake e
-disinformazione. Discussione strutturata.
+### L15 · Costruiamo un sito con l'AI :material-laptop:
+Laboratorio guidato che riprende il corso: progettiamo e realizziamo una piccola pagina web con l'aiuto di un
+chatbot (*vibe coding*). HTML e CSS (L08), prompt e iterazione (L14), verifica del codice e delle fonti, licenze e
+dichiarazione d'uso dell'AI. Pubblicazione gratuita del risultato.
 
 ---
 

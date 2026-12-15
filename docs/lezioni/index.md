@@ -15,8 +15,8 @@
 | L11 | [Natural Language Processing nella pratica](11-nlp-nella-pratica.md) | C NLP | online | ✅ con slide |
 | L12 | [Che cos'è l'intelligenza artificiale](12-intelligenza-artificiale.md) | D AI e LLM | online | ✅ con slide |
 | L13 | [Come funziona un Large Language Model](13-large-language-model.md) | D AI e LLM | online | ✅ con slide |
-| L14 | Usare l'AI senza esserne sopraffatti | D AI e LLM | online | in preparazione |
-| L15 | Etica, diritto e società | D AI e LLM | online | in preparazione |
+| L14 | [Usare l'AI: prompt, fonti ed etica](14-usare-l-ai.md) | D AI e LLM | online | ✅ con slide |
+| L15 | Costruiamo un sito con l'AI | D AI e LLM | online | in preparazione |
 | L16 | Com'è andata? Ripasso e simulazione | Chiusura | online | in preparazione |
 
 La descrizione di ogni lezione si trova nel [Programma](../programma.md).

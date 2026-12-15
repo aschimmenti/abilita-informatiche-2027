@@ -10,6 +10,9 @@ In inglese *open access*. Modalità di pubblicazione che rende un testo scientif
 leggibile da chiunque, senza abbonamenti né pagamenti. Molti articoli a pagamento esistono anche in una
 versione ad accesso aperto depositata in un archivio istituzionale. → L05
 
+### AI Act
+Regolamento (UE) 2024/1689, la prima legge generale sull'intelligenza artificiale dell'Unione europea. Classifica gli usi dell'AI in quattro livelli di rischio (inaccettabile, alto, limitato, minimo), con divieti e obblighi crescenti. In Italia è completato dalla legge 132/2025. → L14
+
 ### AI generativa
 Intelligenza artificiale che produce contenuti nuovi (testi, immagini, voci, musica, video, codice) a partire da una richiesta, il *prompt*. Si contrappone ai sistemi che classificano o etichettano. → L13
 
@@ -29,7 +32,7 @@ produce un risultato (*output*) e termina. Il nome deriva dal matematico persian
 Nella traduzione statistica, l'individuazione automatica delle corrispondenze tra le parole (o i gruppi di parole) di una frase e quelle della sua traduzione, ricavata contando le co-occorrenze in un corpus parallelo. → L10
 
 ### Allucinazione
-Risposta di un modello linguistico sicura e plausibile, ma falsa: fatti, citazioni o riferimenti inventati. Il termine è discusso, ma è ormai d'uso comune. → L13
+Risposta di un modello linguistico sicura e plausibile, ma falsa: fatti, citazioni o riferimenti inventati. Il termine è discusso, ma è ormai d'uso comune. → L13, L14
 
 ### Ambiguità
 Proprietà di un'espressione che ammette più interpretazioni (lessicale, sintattica…). È il problema centrale del NLP. → L09
@@ -69,6 +72,9 @@ né alfabeti non latini. → L02
 
 ### Attenzione
 In inglese *attention*. Meccanismo con cui una rete neurale, per ogni parola o token, decide quanto peso dare alle altre parole del testo. È il cuore del Transformer. → L10, L13
+
+### Bias algoritmico
+Tendenza di un sistema automatico a produrre risultati sistematicamente sfavorevoli per alcuni gruppi di persone. Nasce di solito dai dati di addestramento (bias storico, di campionamento, di misurazione), ma anche dalle scelte di chi progetta e usa il sistema. Esempi: il riconoscimento facciale che sbaglia di più con le donne dalla pelle scura, il software COMPAS. → L14
 
 ### Bias di genere
 Nella traduzione automatica, la tendenza a scegliere il genere grammaticale più frequente nei dati di addestramento quando il testo di partenza non lo indica (o anche quando lo indica), spesso secondo gli stereotipi: *the surgeon* → *il chirurgo*, *the nurse* → *l'infermiera*. → L10
@@ -170,7 +176,7 @@ e virgola). → L03
 ### Data center
 Edificio che ospita migliaia di server collegati alla rete, alimentati e raffreddati senza
 interruzioni. È il luogo fisico in cui stanno i servizi "cloud". Nel 2024 i data center hanno consumato
-circa l'1,5% dell'elettricità mondiale. → L06
+circa l'1,5% dell'elettricità mondiale. → L06, L14
 
 ### Dataset
 Raccolta di dati organizzata secondo criteri precisi per sostenere un'analisi o un'interpretazione.
@@ -188,9 +194,15 @@ online come un indirizzo IP. → L07
 ### Deep learning
 In italiano *apprendimento profondo*. *Machine learning* basato su reti neurali con molti strati, ciascuno dei quali costruisce tratti più complessi a partire da quelli del precedente. → L12
 
+### Deepfake
+Immagine, video o audio generato o modificato con l'AI per far sembrare che una persona reale abbia detto o fatto qualcosa che non ha mai detto o fatto. In Italia diffonderne uno senza consenso, causando un danno ingiusto, è reato (art. 612-quater c.p.). → L14
+
 ### Diagramma di flusso
 Rappresentazione grafica di un algoritmo: ovali per inizio e fine, rettangoli per le azioni, rombi
 per le decisioni, frecce per l'ordine dei passi. → L04
+
+### Dichiarazione d'uso dell'AI
+Nota con cui chi consegna un lavoro indica quale strumento di AI generativa ha usato (con versione o data), quando, per fare che cosa e in quali parti. All'Università di Bologna va inserita per ogni uso sostanziale in un lavoro valutato. → L14
 
 ### Digital Humanities
 In italiano anche *informatica umanistica* o *umanistica digitale*. Campo che usa metodi e strumenti
@@ -200,7 +212,7 @@ strumenti delle scienze umane. → L01
 ### Disinformazione
 Informazione falsa creata e diffusa intenzionalmente per ingannare. Si distingue dalla
 *misinformazione* (falsa ma diffusa in buona fede) e dalla *malinformazione* (vera ma usata per
-nuocere). → L07
+nuocere). → L07, L14
 
 ### Distant reading
 "Lettura a distanza". Approccio proposto da Franco Moretti: studiare la letteratura analizzando con
@@ -257,7 +269,7 @@ controllato da un'azienda. → L02
 ### GDPR
 *General Data Protection Regulation*, Regolamento UE 2016/679, applicato dal 25 maggio 2018. Stabilisce
 le regole per il trattamento dei dati personali nell'Unione Europea e i diritti delle persone
-interessate: accesso, rettifica, cancellazione, limitazione, portabilità, opposizione. → L07
+interessate: accesso, rettifica, cancellazione, limitazione, portabilità, opposizione. → L07, L14
 
 ### Gestore bibliografico
 Programma che conserva i riferimenti bibliografici come una base di dati e permette di inserire
@@ -330,6 +342,9 @@ del trattamento automatico dell'informazione. In inglese *computer science*. →
 ### Informazione
 Dato interpretato in un contesto, che acquista così un significato. → L01
 
+### Integrità accademica
+Insieme dei principi che rendono affidabile il lavoro di studio e di ricerca: presentare come proprio solo ciò che si è fatto, citare le fonti, dichiarare gli aiuti ricevuti, compreso l'uso dell'AI. → L14
+
 ### Intelligenza artificiale
 Campo dell'informatica che costruisce sistemi capaci di svolgere compiti per i quali alle persone serve intelligenza: ragionare, apprendere, agire in modo autonomo. L'espressione risale alla proposta per il seminario di Dartmouth (1955–56). → L12
 
@@ -384,7 +399,7 @@ Elenco di parole a cui è associato un punteggio positivo o negativo. Un sistema
 
 ### Lettura laterale
 Strategia di verifica delle fonti usata dai *fact-checker* professionisti: invece di analizzare a fondo
-un sito, lo si lascia presto per cercare in altre schede che cosa dicono altri di quella fonte. → L07
+un sito, lo si lascia presto per cercare in altre schede che cosa dicono altri di quella fonte. → L07, L14
 
 ### Linguaggio di marcatura
 Sistema di convenzioni per annotare un documento inserendo nel testo dei marcatori (tag) che ne
@@ -497,7 +512,7 @@ astrazione, algoritmi. Espressione resa popolare da Jeannette Wing (2006), già 
 Papert. → L04
 
 ### Piaggeria
-In inglese *sycophancy*. Tendenza di un modello linguistico a dare ragione all'utente, anche a scapito della correttezza, appresa dal feedback di persone che preferiscono risposte accomodanti. → L13
+In inglese *sycophancy*. Tendenza di un modello linguistico a dare ragione all'utente, anche a scapito della correttezza, appresa dal feedback di persone che preferiscono risposte accomodanti. → L13, L14
 
 ### Pixel
 *Picture element*. Il singolo punto di un'immagine digitale, di solito descritto da tre valori di
@@ -507,7 +522,7 @@ rosso, verde e blu (RGB). → L02
 *Part-of-speech tagging*: assegnazione automatica a ogni token della sua parte del discorso. → L09
 
 ### Post-editing
-Revisione e correzione, da parte di un traduttore, di un testo prodotto dalla traduzione automatica. Può essere leggero (testo comprensibile e corretto nel contenuto) o completo (qualità di una traduzione umana). → L10
+Revisione e correzione, da parte di un traduttore, di un testo prodotto dalla traduzione automatica. Può essere leggero (testo comprensibile e corretto nel contenuto) o completo (qualità di una traduzione umana). → L10, L14
 
 ### Pre-addestramento
 In inglese *pre-training*. La prima fase dell'addestramento di un modello linguistico, in cui impara a prevedere il token successivo su enormi quantità di testo. → L13
@@ -558,6 +573,9 @@ cui l'elemento cercato non può trovarsi e si ripete. Su mille elementi bastano 
 ### Riferimento bibliografico
 Insieme strutturato di elementi (autore, anno, titolo, editore, rivista, pagine, identificativo) che
 permette di identificare e ritrovare un documento citato. → L05
+
+### Rilevatore di testo generato
+Programma che stima se un testo è stato scritto da un modello linguistico. Non è affidabile: sbaglia spesso con chi scrive in una seconda lingua e si inganna facilmente. → L14
 
 ### RLHF
 *Reinforcement learning from human feedback*: apprendimento per rinforzo in cui la ricompensa deriva dalle preferenze espresse da persone tra risposte diverse. → L13
