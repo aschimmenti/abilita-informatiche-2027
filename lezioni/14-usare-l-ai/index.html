@@ -1,0 +1,3585 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Corso di idoneità per le lauree magistrali di area linguistica e letteraria — Università di Bologna">
+      
+      
+        <meta name="author" content="Andrea Schimmenti">
+      
+      
+        <link rel="canonical" href="https://aschimmenti.github.io/abilita-informatiche-2027/lezioni/14-usare-l-ai/">
+      
+      
+        <link rel="prev" href="../13-large-language-model/">
+      
+      
+        <link rel="next" href="../15-sito-e-ripasso/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>L14 · Prompt, fonti ed etica - Abilità Informatiche 2026/27</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Atkinson Hyperlegible";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#l14-usare-lai-prompt-fonti-ed-etica" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-header__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Abilità Informatiche 2026/27
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L14 · Prompt, fonti ed etica
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema scuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tema scuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema chiaro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tema chiaro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../info/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Il corso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Lezioni
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../laboratorio-nlp/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Laboratorio NLP
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../letture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Risorse
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-nav__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Abilità Informatiche 2026/27
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il corso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il corso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informazioni ed esame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lezioni
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lezioni
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco A · Fondamenti
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco A · Fondamenti
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-dati-e-macchine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L01 · Dati e macchine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-rappresentazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02 · Come si rappresenta l'informazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-strutturare-i-dati/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03 · Strutturare i dati
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-algoritmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L04 · Algoritmi e pensiero computazionale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bibliografia-e-zotero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L05 · Bibliografia e Zotero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco B · Internet e Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco B · Internet e Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L06 · Internet: la rete delle reti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-web-e-societa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L07 · Il Web e la società
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-laboratorio-pagina-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L08 · Laboratorio: una pagina web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco C · Natural Language Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco C · Natural Language Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-linguaggio-come-dato/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L09 · Il linguaggio come dato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-traduzione-automatica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10 · La traduzione automatica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-nlp-nella-pratica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L11 · NLP nella pratica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-intelligenza-artificiale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L12 · Che cos'è l'intelligenza artificiale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-large-language-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L13 · Come funziona un LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L14 · Prompt, fonti ed etica
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L14 · Prompt, fonti ed etica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#un-inserto-con-dieci-libri-inesistenti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un inserto con dieci libri inesistenti
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-che-cosa-delegare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Che cosa delegare
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Che cosa delegare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-stampella-e-lallenatore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La stampella e l'allenatore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-matrice-per-decidere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una matrice per decidere
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-il-prompting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Il prompting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Il prompting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#garbage-in-garbage-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Garbage in, garbage out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sei-tecniche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sei tecniche
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specificita-prima-e-dopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specificità: prima e dopo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esempi-mostrare-invece-di-spiegare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esempi: mostrare invece di spiegare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-per-passo-iterazione-verifica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo per passo, iterazione, verifica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farsi-criticare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farsi criticare
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-le-fonti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Le fonti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Le fonti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sentenze-inventate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentenze inventate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quanto-si-inventa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quanto si inventa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tre-domande-per-ogni-fonte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tre domande per ogni fonte
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-integrita-accademica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Integrità accademica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Integrità accademica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lhai-scritto-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «L'hai scritto tu?»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-policy-delluniversita-di-bologna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La policy dell'Università di Bologna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-dichiarare-luso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come dichiarare l'uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-rilevatori-di-testo-generato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I rilevatori di testo generato
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-domande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le domande
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Bias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Bias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#da-dove-vengono-i-pregiudizi-di-una-macchina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Da dove vengono i pregiudizi di una macchina
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-selezionatore-di-amazon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il selezionatore di Amazon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-riconoscimento-facciale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il riconoscimento facciale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compas-quando-lerrore-decide-la-liberta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COMPAS: quando l'errore decide la libertà
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cambridge-analytica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambridge Analytica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#litalia-e-i-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'Italia e i chatbot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-vuol-dire-per-voi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa vuol dire per voi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-diritto-dautore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Diritto d'autore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-lavoro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Lavoro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-deepfake-e-disinformazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Deepfake e disinformazione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-ambiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Ambiente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-le-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Le regole
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Le regole">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lai-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'AI Act
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-legge-italiana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La legge italiana
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ai-e-beni-culturali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. AI e beni culturali
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiusura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chiusura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-sito-e-ripasso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L15 · Un sito con l'AI, e il ripasso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../laboratorio-nlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratorio NLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risorse
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Risorse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../letture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letture e materiali
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#un-inserto-con-dieci-libri-inesistenti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un inserto con dieci libri inesistenti
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-che-cosa-delegare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Che cosa delegare
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Che cosa delegare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-stampella-e-lallenatore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La stampella e l'allenatore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-matrice-per-decidere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una matrice per decidere
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-il-prompting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Il prompting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Il prompting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#garbage-in-garbage-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Garbage in, garbage out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sei-tecniche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sei tecniche
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specificita-prima-e-dopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specificità: prima e dopo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esempi-mostrare-invece-di-spiegare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esempi: mostrare invece di spiegare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passo-per-passo-iterazione-verifica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passo per passo, iterazione, verifica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farsi-criticare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farsi criticare
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-le-fonti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Le fonti
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Le fonti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sentenze-inventate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentenze inventate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quanto-si-inventa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quanto si inventa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tre-domande-per-ogni-fonte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tre domande per ogni fonte
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-integrita-accademica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Integrità accademica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Integrità accademica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lhai-scritto-tu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        «L'hai scritto tu?»
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-policy-delluniversita-di-bologna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La policy dell'Università di Bologna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-dichiarare-luso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come dichiarare l'uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-rilevatori-di-testo-generato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I rilevatori di testo generato
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-domande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le domande
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Bias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Bias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#da-dove-vengono-i-pregiudizi-di-una-macchina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Da dove vengono i pregiudizi di una macchina
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-selezionatore-di-amazon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il selezionatore di Amazon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-riconoscimento-facciale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il riconoscimento facciale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compas-quando-lerrore-decide-la-liberta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COMPAS: quando l'errore decide la libertà
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cambridge-analytica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cambridge Analytica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#litalia-e-i-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'Italia e i chatbot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-vuol-dire-per-voi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa vuol dire per voi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-diritto-dautore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Diritto d'autore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-lavoro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Lavoro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-deepfake-e-disinformazione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Deepfake e disinformazione
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-ambiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Ambiente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-le-regole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Le regole
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Le regole">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lai-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'AI Act
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-legge-italiana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La legge italiana
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ai-e-beni-culturali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. AI e beni culturali
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="l14-usare-lai-prompt-fonti-ed-etica">L14 · Usare l'AI: prompt, fonti ed etica<a class="headerlink" href="#l14-usare-lai-prompt-fonti-ed-etica" title="Permanent link">&para;</a></h1>
+<p class="meta">Online · 2 ore · Blocco D — Intelligenza artificiale e LLM</p>
+
+<div class="admonition abstract">
+<p class="admonition-title">In sintesi</p>
+<p>Nella L13 abbiamo visto come funziona un LLM. Questa lezione ha due metà. Nella prima vediamo come <strong>usarlo</strong>:
+che cosa delegare, come scrivere un <em>prompt</em>, come controllare fonti e citazioni, che cosa dicono le regole
+dell'Università di Bologna. Nella seconda allarghiamo lo sguardo all'<strong>etica dell'AI</strong>, attraverso casi reali:
+pregiudizi nei dati, privacy, diritto d'autore, lavoro, deepfake, ambiente, e le regole europee e italiane che
+provano a governare tutto questo.</p>
+</div>
+<div class="slides-embed">
+  <iframe src="../../slides/L14.html" title="Slide della lezione 14" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="slides-links">
+  <a class="md-button" href="../../slides/L14.html" target="_blank" rel="noopener">Slide a schermo intero</a>
+  <a class="md-button" href="../../slides/L14.pdf" target="_blank" rel="noopener">Slide in PDF</a>
+</p>
+
+<h2 id="obiettivi">Obiettivi<a class="headerlink" href="#obiettivi" title="Permanent link">&para;</a></h2>
+<p>Alla fine della lezione saprete:</p>
+<ul>
+<li>decidere, per un compito concreto, se <strong>delegarlo</strong> a un chatbot, usarlo come <strong>allenatore</strong> o farne a meno;</li>
+<li>scrivere un <em>prompt</em> con le <strong>sei tecniche</strong> viste a lezione e chiedere una <strong>critica</strong> invece di una conferma;</li>
+<li><strong>verificare</strong> un riferimento bibliografico con strumenti gratuiti;</li>
+<li>applicare la <strong>policy dell'Università di Bologna</strong> sull'AI generativa e <strong>dichiarare</strong> l'uso che ne avete fatto;</li>
+<li>spiegare da dove nascono i <strong>bias</strong> di un sistema di AI, con esempi concreti;</li>
+<li>riconoscere le questioni di <strong>privacy</strong>, <strong>diritto d'autore</strong>, <strong>lavoro</strong> e <strong>ambiente</strong> legate all'AI generativa;</li>
+<li>descrivere a grandi linee l'<strong>AI Act</strong> europeo e la legge italiana sull'AI.</li>
+</ul>
+<hr />
+<h2 id="un-inserto-con-dieci-libri-inesistenti">Un inserto con dieci libri inesistenti<a class="headerlink" href="#un-inserto-con-dieci-libri-inesistenti" title="Permanent link">&para;</a></h2>
+<p>Il 18 maggio 2025 il <em>Chicago Sun-Times</em> pubblica un inserto estivo con una lista di quindici libri da leggere. Autori
+veri, trame accattivanti: <em>Tidewater Dreams</em> di Isabel Allende, <em>The Rainmakers</em> di Percival Everett, <em>Boiling Point</em>
+di Rebecca Makkai. Dei quindici libri, <strong>dieci non esistono</strong>. L'inserto era stato acquistato da un'agenzia (King
+Features), e il collaboratore che l'aveva scritto ha ammesso di aver usato un chatbot senza controllare il risultato
+(<a href="https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai">NPR, 20 maggio 2025</a>).</p>
+<p>Il chatbot ha fatto quello che fa sempre: ha scritto il seguito più plausibile (L13). L'errore è stato di chi non ha
+controllato. Da qui le due domande della lezione: <strong>come si usa</strong> un chatbot senza finire così, e <strong>che cosa succede</strong>
+quando l'AI entra nella vita di tutti.</p>
+<hr />
+<p class="meta">Parte 1 · Usare l'AI</p>
+
+<h2 id="1-che-cosa-delegare">1. Che cosa delegare<a class="headerlink" href="#1-che-cosa-delegare" title="Permanent link">&para;</a></h2>
+<h3 id="la-stampella-e-lallenatore">La stampella e l'allenatore<a class="headerlink" href="#la-stampella-e-lallenatore" title="Permanent link">&para;</a></h3>
+<p>Un chatbot può fare due lavori molto diversi. Può fare il compito <strong>al posto vostro</strong>, come una stampella, oppure
+aiutarvi a farlo <strong>meglio</strong>, come un allenatore. Nel breve la stampella dà risultati migliori; nel lungo periodo vi
+lascia senza la capacità che il compito doveva allenare. Chi usa sempre il navigatore arriva a destinazione, ma non
+impara le strade.</p>
+<p>Uno studio su quasi mille studenti di liceo in Turchia lo ha misurato
+(<a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., 2025</a>). Durante alcune esercitazioni di matematica, un
+gruppo lavorava senza AI, un secondo con un chatbot normale (<strong>GPT Base</strong>), un terzo con un chatbot istruito a dare
+<strong>indizi</strong> e non soluzioni (<strong>GPT Tutor</strong>). Poi tutti hanno fatto un esame <strong>senza AI</strong>.</p>
+<figure>
+<p><img alt="Grafico a barre: nelle esercitazioni GPT Base +48% e GPT Tutor +127%; all'esame senza AI GPT Base −17% e GPT Tutor circa zero, rispetto al gruppo senza AI" loading="lazy" src="../../assets/img/L14/bastani.png" width="760" /></p>
+<figcaption>Risultati rispetto al gruppo che ha studiato senza AI. Dati da Bastani et al. (2025).</figcaption>
+</figure>
+<p>Con il chatbot libero gli studenti andavano molto meglio durante le esercitazioni, ma all'esame andavano <strong>peggio</strong> di
+chi non l'aveva mai usato. Con il chatbot tutor il vantaggio all'esame spariva, ma spariva anche il danno. In entrambi
+i gruppi, inoltre, gli studenti pensavano di aver imparato <strong>più</strong> di quanto avessero imparato davvero.</p>
+<p>La differenza non stava nello strumento ma nel <strong>modo di usarlo</strong>, e questo potete deciderlo voi anche con un
+chatbot qualsiasi: basta chiedergli di non darvi la soluzione, di farvi una domanda alla volta e di dirvi dove
+sbagliate.</p>
+<h3 id="una-matrice-per-decidere">Una matrice per decidere<a class="headerlink" href="#una-matrice-per-decidere" title="Permanent link">&para;</a></h3>
+<p>Due domande bastano per orientarsi: <strong>posso verificare il risultato?</strong> e <strong>devo imparare a farlo?</strong></p>
+<figure>
+<p><img alt="Matrice due per due. Posso verificare e non devo imparare: delegate pure. Posso verificare e devo imparare: usatela come allenatore. Non posso verificare e non devo imparare: con molta cautela. Non posso verificare e devo imparare: non delegate" loading="lazy" src="../../assets/img/L14/delega.png" width="760" /></p>
+</figure>
+<ul>
+<li><strong>Delegate pure</strong> i compiti ripetitivi di cui riconoscete subito un errore: formattare una bibliografia, riordinare
+  gli appunti, segnalare i refusi.</li>
+<li><strong>Usatela come allenatore</strong> per ciò che dovete imparare: domande di autoverifica, un riscontro su un vostro testo,
+  spiegazioni con esempi.</li>
+<li><strong>Con molta cautela</strong> quando non potete controllare il risultato: un riassunto di un libro che non leggerete, una
+  traduzione che verrà pubblicata.</li>
+<li><strong>Non delegate</strong> ciò che è il cuore del vostro lavoro e della vostra valutazione: la tesi, l'analisi di un testo, il
+  vostro giudizio critico.</li>
+</ul>
+<p>C'è poi una terza domanda: <strong>posso caricare questi dati?</strong> Ne parliamo nella sezione 7.</p>
+<hr />
+<hr />
+<h2 id="2-il-prompting">2. Il <em>prompting</em><a class="headerlink" href="#2-il-prompting" title="Permanent link">&para;</a></h2>
+<h3 id="garbage-in-garbage-out">Garbage in, garbage out<a class="headerlink" href="#garbage-in-garbage-out" title="Permanent link">&para;</a></h3>
+<p>Un LLM <strong>continua il testo</strong> che riceve (L13). Un prompt vago lascia aperte molte continuazioni, e il modello sceglie
+la più ovvia, cioè la più generica. Il modello non sa chi siete, a che cosa vi serve la risposta e quanto ne sapete
+già: se non glielo dite, tira a indovinare. Per questo si dice che scrivere un prompt è una forma di <strong>programmazione
+in linguaggio naturale</strong>: invece di un codice, date istruzioni in italiano, e come in ogni programma conta la
+precisione. Se in ingresso c'è spazzatura, in uscita c'è spazzatura (<em>garbage in, garbage out</em>).</p>
+<figure>
+<p><img alt="Un prompt diviso in cinque parti colorate: contesto, obiettivo, vincoli, formato, esempio" loading="lazy" src="../../assets/img/L14/prompt-annotato.png" width="860" /></p>
+</figure>
+<h3 id="sei-tecniche">Sei tecniche<a class="headerlink" href="#sei-tecniche" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tecnica</th>
+<th>In pratica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Specificità</strong></td>
+<td>dite per chi è, quanto deve essere lungo, che tono e che livello volete</td>
+</tr>
+<tr>
+<td><strong>Esempi</strong> (<em>few-shot</em>)</td>
+<td>mostrate il formato con un esempio invece di descriverlo</td>
+</tr>
+<tr>
+<td><strong>Formato esplicito</strong></td>
+<td>tabella, elenco, scheda, cinque righe</td>
+</tr>
+<tr>
+<td><strong>Passo per passo</strong></td>
+<td>chiedete di spezzare il compito e di mostrare i passaggi</td>
+</tr>
+<tr>
+<td><strong>Iterazione</strong></td>
+<td>trattate il primo risultato come una bozza da correggere</td>
+</tr>
+<tr>
+<td><strong>Verifica interna</strong></td>
+<td>chiedete al modello di elencare i punti deboli della sua risposta</td>
+</tr>
+</tbody>
+</table>
+<p>Non servono tutte ogni volta: servono quelle che cambiano la risposta.</p>
+<h3 id="specificita-prima-e-dopo">Specificità: prima e dopo<a class="headerlink" href="#specificita-prima-e-dopo" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Prima</th>
+<th>Dopo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Traduci questo testo in italiano.</em></td>
+<td><em>Traduci in italiano questo articolo divulgativo per lettori adolescenti. Registro informale, dai del tu. Mantieni i termini tecnici in inglese tra parentesi la prima volta che compaiono.</em></td>
+</tr>
+<tr>
+<td><em>Che cos'è la deissi?</em></td>
+<td><em>Sono una studentessa di lingue. Spiegami la deissi in 200 parole, con tre esempi in italiano. Poi fammi due domande per vedere se ho capito.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Nella seconda colonna le <strong>scelte</strong> le avete fatte voi. Le domande finali dell'ultimo esempio trasformano la stampella in
+un allenatore. Dopo una traduzione viene sempre il <a href="../../glossario/#post-editing">post-editing</a> (L10): omissioni, falsi
+amici, genere grammaticale, coerenza dei termini.</p>
+<h3 id="esempi-mostrare-invece-di-spiegare">Esempi: mostrare invece di spiegare<a class="headerlink" href="#esempi-mostrare-invece-di-spiegare" title="Permanent link">&para;</a></h3>
+<p>Per ottenere un formato preciso conviene <strong>dare un esempio</strong>:</p>
+<div class="highlight"><pre><span></span><code>Trasforma i miei appunti in schede così:
+Termine: deissi
+Definizione: …
+Esempio: «qui», «ora», «io»
+Lezione: 3
+
+Appunti: [incollate qui i vostri appunti]
+</code></pre></div>
+<p>Funziona per glossari, flashcard, schede di lettura, bibliografie da formattare. Il modello copia la <strong>forma</strong>
+dell'esempio.</p>
+<h3 id="passo-per-passo-iterazione-verifica">Passo per passo, iterazione, verifica<a class="headerlink" href="#passo-per-passo-iterazione-verifica" title="Permanent link">&para;</a></h3>
+<p>Per un compito con più passaggi, chiedete di farli in ordine: <em>prima elenca i personaggi del capitolo, poi per
+ciascuno indica dove compare, poi scrivi il riassunto. Alla fine elenca i punti in cui non sei sicuro.</em> Spezzare il
+compito rende i passaggi visibili, e quindi controllabili; chiedere i punti deboli dà al modello il permesso di dire
+«non lo so».</p>
+<p>Il primo risultato è una bozza. Si corregge con richieste brevi (<em>più breve</em>, <em>il secondo punto è sbagliato: nel testo
+dice il contrario</em>). Se la conversazione è partita male, spesso conviene <strong>ricominciare</strong> con un prompt migliore: tutto
+ciò che resta nella chat è contesto, errori compresi.</p>
+<h3 id="farsi-criticare">Farsi criticare<a class="headerlink" href="#farsi-criticare" title="Permanent link">&para;</a></h3>
+<p>I chatbot tendono a <strong>darvi ragione</strong> (la <a href="../../glossario/#piaggeria">piaggeria</a> della L13). Una domanda che contiene
+già la risposta riceve quella risposta. Meglio chiedere obiezioni:</p>
+<table>
+<thead>
+<tr>
+<th>Invece di…</th>
+<th>Chiedete…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Va bene la mia tesi?</em></td>
+<td><em>Quali sono le tre obiezioni più forti alla mia tesi?</em></td>
+</tr>
+<tr>
+<td><em>Ti piace questa introduzione?</em></td>
+<td><em>Dove un lettore si perderebbe? Cita le frasi.</em></td>
+</tr>
+<tr>
+<td><em>Ho ragione che Verga è verista?</em></td>
+<td><em>Quali studiosi discutono l'etichetta di verismo per Verga, e con quali argomenti?</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-le-fonti">3. Le fonti<a class="headerlink" href="#3-le-fonti" title="Permanent link">&para;</a></h2>
+<h3 id="sentenze-inventate">Sentenze inventate<a class="headerlink" href="#sentenze-inventate" title="Permanent link">&para;</a></h3>
+<p>Nel 2023, a New York, due avvocati presentano una memoria in una causa contro la compagnia aerea Avianca. Le ricerche
+le avevano fatte con ChatGPT, e la memoria cita <strong>sentenze che non esistono</strong>, complete di citazioni e riferimenti.
+Quando il giudice chiede le copie, gli avvocati insistono prima di ammettere. Uno dei due dichiara di aver creduto che
+ChatGPT non potesse inventare sentenze. Il giudice li multa di 5.000 dollari e ordina loro di scrivere a ciascun
+giudice indicato come autore delle sentenze false (<em>Mata v. Avianca, Inc.</em>, S.D.N.Y., 22 giugno 2023). Nella L13 abbiamo
+visto un caso simile in un tribunale italiano.</p>
+<h3 id="quanto-si-inventa">Quanto si inventa<a class="headerlink" href="#quanto-si-inventa" title="Permanent link">&para;</a></h3>
+<p><a href="https://doi.org/10.1038/s41598-023-41032-5">Walters e Wilder (2023)</a> hanno chiesto a ChatGPT 84 brevi rassegne
+bibliografiche su 42 temi e hanno controllato i 636 riferimenti prodotti.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Riferimenti inventati</th>
+<th>Riferimenti veri ma con errori</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-3.5</td>
+<td>55%</td>
+<td>43%</td>
+</tr>
+<tr>
+<td>GPT-4</td>
+<td>18%</td>
+<td>24%</td>
+</tr>
+</tbody>
+</table>
+<p>I modelli sono migliorati, ma il problema non è scomparso, e i riferimenti inventati sembrano veri: autori plausibili,
+titoli plausibili, riviste che esistono.</p>
+<h3 id="tre-domande-per-ogni-fonte">Tre domande per ogni fonte<a class="headerlink" href="#tre-domande-per-ogni-fonte" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Tre passi in sequenza: esiste?, dice davvero questo?, è affidabile?; solo dopo tre sì la fonte si può usare" loading="lazy" src="../../assets/img/L14/verifica.png" width="860" /></p>
+</figure>
+<ol>
+<li><strong>Esiste?</strong> Cercate il DOI su <a href="https://doi.org">doi.org</a>, l'articolo su <a href="https://scholar.google.com">Google Scholar</a>
+   o <a href="https://search.crossref.org">Crossref</a>, il libro nel catalogo delle biblioteche di Ateneo o
+   nell'<a href="https://opac.sbn.it">OPAC SBN</a>. Importare il DOI in Zotero (L05) è un controllo rapido: se non trova nulla,
+   c'è un problema.</li>
+<li><strong>Dice davvero questo?</strong> Aprite il testo e cercate il passo. È la domanda che si salta più spesso: anche un articolo
+   vero può non dire quello che il chatbot gli attribuisce.</li>
+<li><strong>È affidabile?</strong> Chi l'ha scritto, dove, quando? Per i siti vale la <strong>lettura laterale</strong> (L07): uscite dalla pagina e
+   cercate che cosa dicono altre fonti su chi l'ha scritta. In uno studio, i <em>fact-checker</em> che usavano questa strategia
+   hanno valutato i siti più in fretta e meglio di storici di professione e di studenti di Stanford
+   (<a href="https://doi.org/10.1177/016146811912101102">Wineburg &amp; McGrew, 2019</a>).</li>
+</ol>
+<p>I chatbot che cercano sul Web e mostrano i link sono un passo avanti, perché le fonti si possono aprire. Ma il link può
+non dire ciò che il riassunto afferma, la fonte può essere debole, e la risposta può mescolare le pagine trovate con ciò
+che il modello "ricorda". La regola resta la stessa: aprite il link e cercate il passo.</p>
+<div class="admonition example">
+<p class="admonition-title">Trovate l'intruso</p>
+<p>Uno di questi riferimenti è vero, uno è inventato (da noi, apposta), uno è vero ma contiene un errore.</p>
+<ol>
+<li>Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by
+   ChatGPT. <em>Scientific Reports</em>, 13, 14045. doi:10.1038/s41598-023-41032-5</li>
+<li>Rossi, M., &amp; Ferretti, L. (2021). Tokenizzazione e lingue romanze nei modelli neurali. <em>Lingue e Linguaggi
+   Computazionali</em>, 12(2), 45–67. doi:10.1016/j.llc.2021.04.012</li>
+<li>Ouyang, L., et al. (2020). Training language models to follow instructions with human feedback. <em>NeurIPS</em>.</li>
+</ol>
+<details class="success">
+<summary>Soluzione</summary>
+<p>Il <strong>primo</strong> è vero: il DOI porta all'articolo. Il <strong>secondo</strong> è inventato: rivista, autori e DOI non esistono,
+ma hanno tutto ciò che serve per sembrare veri (cognomi comuni, titolo sensato, volume e pagine, un DOI con il
+prefisso di un editore reale). Il <strong>terzo</strong> esiste, ma è del 2022, non del 2020.</p>
+</details>
+</div>
+<hr />
+<h2 id="4-integrita-accademica">4. Integrità accademica<a class="headerlink" href="#4-integrita-accademica" title="Permanent link">&para;</a></h2>
+<h3 id="lhai-scritto-tu">«L'hai scritto tu?»<a class="headerlink" href="#lhai-scritto-tu" title="Permanent link">&para;</a></h3>
+<p>Nel maggio 2023 un docente della Texas A&amp;M University–Commerce incolla i temi dei suoi studenti in ChatGPT e gli
+chiede se li ha scritti lui. ChatGPT risponde di sì per molti di loro, il docente annuncia che non valuterà quei temi e
+alcuni diplomi restano temporaneamente sospesi. L'università chiarisce poi che nessuno studente è stato bocciato né
+escluso dalla laurea. Il punto è che un chatbot <strong>non sa</strong> che cosa ha scritto: anche a questa domanda risponde con il
+seguito più plausibile.</p>
+<h3 id="la-policy-delluniversita-di-bologna">La policy dell'Università di Bologna<a class="headerlink" href="#la-policy-delluniversita-di-bologna" title="Permanent link">&para;</a></h3>
+<p>L'Ateneo ha adottato una
+<a href="https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/intelligenza-artificiale">policy per un uso etico e responsabile dell'AI generativa</a>
+nella didattica e nella ricerca. Il principio è che la GenAI deve integrare, e non sostituire, il pensiero critico e la
+creatività personale: è uno strumento di supporto, e la responsabilità di ciò che consegnate resta vostra.</p>
+<p>Le pagine sui casi d'uso danno indicazioni concrete:</p>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Va dichiarato?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>farsi spiegare un concetto, chiedere esempi</td>
+<td>no</td>
+</tr>
+<tr>
+<td>riassumere un testo per studiarlo</td>
+<td>no</td>
+</tr>
+<tr>
+<td>progettare l'indice di una tesi o di un elaborato</td>
+<td>sì</td>
+</tr>
+<tr>
+<td>generare frasi o paragrafi di un elaborato</td>
+<td>sì, con supervisione attiva e critica</td>
+</tr>
+<tr>
+<td>scrivere codice per un compito valutato</td>
+<td>sì, salvo codice solo di servizio</td>
+</tr>
+</tbody>
+</table>
+<p>Il "copia e incolla" è esplicitamente indicato come non coerente con la policy. Soprattutto, <strong>ogni docente può dare
+indicazioni diverse</strong> per il proprio esame: nel dubbio, chiedete prima.</p>
+<h3 id="come-dichiarare-luso">Come dichiarare l'uso<a class="headerlink" href="#come-dichiarare-luso" title="Permanent link">&para;</a></h3>
+<p>Secondo le indicazioni di Ateneo, la dichiarazione dice <strong>quale strumento</strong> (con la versione o la data d'uso),
+<strong>quando</strong> l'avete usato, <strong>per fare che cosa</strong> e <strong>in quali parti</strong> del lavoro. Si mette una nota breve all'inizio
+(nella premessa di una tesi, nella prima slide di una presentazione) e una più dettagliata alla fine (in appendice,
+nelle note finali). Conservate i prompt e le risposte: potreste doverli mostrare, e dovete saper spiegare l'uso che ne
+avete fatto.</p>
+<div class="admonition example">
+<p class="admonition-title">Un esempio di dichiarazione</p>
+<p>Nella redazione di questo elaborato ho utilizzato ChatGPT (versione consultata a novembre 2026) per ottenere un
+riscontro sulla chiarezza dei capitoli 2 e 3 e per correggere l'ortografia dell'abstract in inglese. Tutte le
+modifiche proposte sono state valutate e rielaborate da me. Non ho usato lo strumento per generare contenuti,
+analisi o riferimenti bibliografici.</p>
+</div>
+<p>Nella bibliografia il modello si cita come un software, nello stile richiesto. In APA, per esempio:
+<em>OpenAI. (2025). ChatGPT (versione del …) [Modello linguistico di grandi dimensioni].</em></p>
+<h3 id="i-rilevatori-di-testo-generato">I rilevatori di testo generato<a class="headerlink" href="#i-rilevatori-di-testo-generato" title="Permanent link">&para;</a></h3>
+<p>Esistono programmi che promettono di riconoscere i testi scritti dall'AI. <a href="https://doi.org/10.1016/j.patter.2023.100779">Liang et al. (2023)</a>
+ne hanno provati sette su temi scritti da persone. Con i temi di studenti madrelingua statunitensi sbagliavano
+pochissimo; con i temi scritti da non madrelingua per l'esame TOEFL, in media ne classificavano il <strong>61%</strong> come
+generati dall'AI.</p>
+<figure>
+<p><img alt="Barre orizzontali: temi di studenti madrelingua quasi mai scambiati per testo generato; temi TOEFL di non madrelingua scambiati nel 61% dei casi" loading="lazy" src="../../assets/img/L14/rilevatori.png" width="760" /></p>
+</figure>
+<p>Il motivo è legato a quanto visto nella L13: molti rilevatori misurano quanto un testo è <strong>prevedibile</strong>, e chi scrive in
+una seconda lingua usa parole più comuni e costruzioni più semplici. Gli stessi autori mostrano che basta chiedere a un
+chatbot di variare il lessico per ingannare i rilevatori.</p>
+<p>Ne segue che un rilevatore non è una prova, né contro di voi né a vostro favore. La vera garanzia è il <strong>processo</strong>
+(appunti, bozze, versioni, prompt conservati) e la capacità di spiegare ogni scelta del vostro testo. Per chi studia
+lingue la questione è doppia: siete proprio le persone che i rilevatori penalizzano di più.</p>
+<hr />
+<p class="meta">Parte 2 · Etica dell'AI</p>
+
+<h2 id="5-le-domande">5. Le domande<a class="headerlink" href="#5-le-domande" title="Permanent link">&para;</a></h2>
+<p>L'etica dell'AI si occupa delle conseguenze che questi sistemi hanno sulle persone e sulla società. Le domande
+principali si possono riassumere così:</p>
+<ul>
+<li>come garantiamo che un sistema di AI <strong>non discrimini</strong>?</li>
+<li>come proteggiamo la <strong>privacy</strong> quando tutto diventa dato?</li>
+<li><strong>chi è responsabile</strong> quando una decisione automatica sbaglia?</li>
+<li>come impediamo usi <strong>malevoli</strong>, come i deepfake?</li>
+<li>come facciamo in modo che i benefici arrivino a <strong>tutti</strong>?</li>
+</ul>
+<p>Nessuna ha una risposta semplice. Le guardiamo attraverso casi reali, con un principio in mente: equità,
+responsabilità, trasparenza e privacy non sono proprietà tecniche che un sistema ha o non ha, ma scelte di chi lo
+progetta, lo vende e lo usa.</p>
+<hr />
+<h2 id="6-bias">6. Bias<a class="headerlink" href="#6-bias" title="Permanent link">&para;</a></h2>
+<h3 id="da-dove-vengono-i-pregiudizi-di-una-macchina">Da dove vengono i pregiudizi di una macchina<a class="headerlink" href="#da-dove-vengono-i-pregiudizi-di-una-macchina" title="Permanent link">&para;</a></h3>
+<p>Un modello impara dai <strong>dati</strong> (L12). Se i dati sono sbilanciati, lo è anche il modello. Il bias può essere:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Che cosa succede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Storico</strong></td>
+<td>i dati riflettono le discriminazioni del passato</td>
+</tr>
+<tr>
+<td><strong>Di campionamento</strong></td>
+<td>alcuni gruppi sono poco rappresentati</td>
+</tr>
+<tr>
+<td><strong>Di misurazione</strong></td>
+<td>i dati sono raccolti o etichettati male</td>
+</tr>
+</tbody>
+</table>
+<p>A questi si aggiungono le scelte di chi progetta l'algoritmo e di chi lo usa. Il modello non è "cattivo": è fedele ai
+dati, ed è proprio questo il problema.</p>
+<h3 id="il-selezionatore-di-amazon">Il selezionatore di Amazon<a class="headerlink" href="#il-selezionatore-di-amazon" title="Permanent link">&para;</a></h3>
+<p>Nel 2018 Reuters rivela che Amazon aveva addestrato un sistema per valutare i curriculum usando dieci anni di
+candidature ricevute, in grande maggioranza di uomini. Il sistema aveva imparato a preferire i candidati maschi:
+penalizzava i curriculum che contenevano la parola <em>women's</em> (come in <em>women's chess club captain</em>) e declassava le
+laureate di due college femminili. Amazon ha abbandonato il progetto, precisando che i selezionatori non si erano mai
+basati solo su quel sistema. Nessuno aveva scritto «scarta le donne»: il modello l'aveva <strong>imparato</strong>.</p>
+<h3 id="il-riconoscimento-facciale">Il riconoscimento facciale<a class="headerlink" href="#il-riconoscimento-facciale" title="Permanent link">&para;</a></h3>
+<p><a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Buolamwini e Gebru (2018)</a> hanno testato tre sistemi commerciali
+che riconoscono il genere di una persona da una foto. Con gli uomini dalla pelle chiara l'errore non superava mai lo
+0,8%; con le donne dalla pelle scura arrivava fino al 34,7%. Il dataset usato per valutare uno di questi sistemi era per
+oltre il 77% maschile e per oltre l'83% bianco: chi lo aveva costruito non aveva quasi mai provato il sistema sulle
+persone su cui sbagliava di più.</p>
+<figure>
+<p><img alt="Due barre: errore massimo dello 0,8% per gli uomini con la pelle chiara e del 34,7% per le donne con la pelle scura" loading="lazy" src="../../assets/img/L14/gender-shades.png" width="760" /></p>
+<figcaption>Errore massimo tra i tre sistemi commerciali. Dati da Buolamwini e Gebru (2018).</figcaption>
+</figure>
+<h3 id="compas-quando-lerrore-decide-la-liberta">COMPAS: quando l'errore decide la libertà<a class="headerlink" href="#compas-quando-lerrore-decide-la-liberta" title="Permanent link">&para;</a></h3>
+<p>Negli Stati Uniti alcuni tribunali usano un software, COMPAS, che stima la probabilità che un imputato commetta altri
+reati. La redazione di <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing">ProPublica</a>
+ha confrontato le previsioni con quello che è successo davvero a oltre 10.000 imputati in Florida. La precisione
+complessiva era simile per bianchi e neri, ma gli <strong>errori</strong> erano distribuiti in modo diverso:</p>
+<figure>
+<p><img alt="Barre a confronto: giudicati ad alto rischio ma senza recidiva, bianchi 23,5% e neri 44,9%; giudicati a basso rischio ma recidivi, bianchi 47,7% e neri 28,0%" loading="lazy" src="../../assets/img/L14/compas.png" width="760" /></p>
+<figcaption>Dati da Angwin et al. (2016), ProPublica.</figcaption>
+</figure>
+<p>L'azienda che produce COMPAS ha contestato l'analisi, e il dibattito che ne è nato ha mostrato una cosa importante: le
+diverse definizioni matematiche di "equità" spesso non si possono soddisfare tutte insieme. Scegliere quale rispettare
+è una decisione politica, non tecnica.</p>
+<hr />
+<h2 id="7-privacy">7. Privacy<a class="headerlink" href="#7-privacy" title="Permanent link">&para;</a></h2>
+<h3 id="cambridge-analytica">Cambridge Analytica<a class="headerlink" href="#cambridge-analytica" title="Permanent link">&para;</a></h3>
+<p>Nel 2014 un'app su Facebook propone un test di personalità. Lo compilano circa 270.000 persone, ma l'app raccoglie
+anche i dati dei loro amici, fino a 87 milioni di profili secondo la stessa Facebook. I dati finiscono alla società
+Cambridge Analytica, che li usa per la pubblicità politica mirata. Nessuno degli "amici" aveva dato il consenso. Un
+singolo <em>like</em> dice poco; milioni di <em>like</em> messi insieme permettono di costruire profili molto precisi.</p>
+<h3 id="litalia-e-i-chatbot">L'Italia e i chatbot<a class="headerlink" href="#litalia-e-i-chatbot" title="Permanent link">&para;</a></h3>
+<p>Il Garante per la protezione dei dati personali è intervenuto più volte sui chatbot:</p>
+<table>
+<thead>
+<tr>
+<th>Quando</th>
+<th>Che cosa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>marzo 2023</td>
+<td>blocca temporaneamente ChatGPT in Italia; il servizio torna dopo circa un mese</td>
+</tr>
+<tr>
+<td>dicembre 2024</td>
+<td>multa OpenAI per 15 milioni di euro, tra l'altro per aver usato dati personali per l'addestramento senza base giuridica</td>
+</tr>
+<tr>
+<td>gennaio 2025</td>
+<td>blocca DeepSeek: l'informativa era solo in inglese e le società dichiaravano di non operare in Italia</td>
+</tr>
+<tr>
+<td>marzo 2026</td>
+<td>il Tribunale di Roma annulla la multa a OpenAI, perché la competenza spettava all'autorità irlandese, dove OpenAI ha la sede europea</td>
+</tr>
+</tbody>
+</table>
+<p>L'ultima riga ricorda che proteggere i dati è anche una questione di <strong>chi</strong> ha il potere di far rispettare le regole.</p>
+<h3 id="che-cosa-vuol-dire-per-voi">Che cosa vuol dire per voi<a class="headerlink" href="#che-cosa-vuol-dire-per-voi" title="Permanent link">&para;</a></h3>
+<p>Ciò che incollate in un chatbot esce dal vostro computer e, secondo il servizio e le impostazioni, può essere
+conservato e usato per addestrare modelli futuri. Non incollate <strong>dati personali</strong> vostri o di altri
+(<a href="../../glossario/#gdpr">GDPR</a>, L07), <strong>interviste</strong> e questionari raccolti per la tesi, testi <strong>inediti</strong> o
+<strong>riservati</strong>. Nel dubbio togliete i nomi, oppure non incollate.</p>
+<hr />
+<h2 id="8-diritto-dautore">8. Diritto d'autore<a class="headerlink" href="#8-diritto-dautore" title="Permanent link">&para;</a></h2>
+<p>I modelli imparano da enormi quantità di testi e immagini, molti dei quali protetti dal diritto d'autore. È lecito?</p>
+<ul>
+<li><strong>Bartz v. Anthropic.</strong> Nel 2024 tre autori fanno causa ad Anthropic, che per addestrare i suoi modelli aveva
+  scaricato milioni di libri da biblioteche pirata. Nel giugno 2025 il giudice stabilisce che addestrare un modello su
+  libri <strong>acquistati legalmente</strong> rientra nel <em>fair use</em> statunitense, ma che scaricarli da fonti pirata no. Segue un
+  accordo da 1,5 miliardi di dollari, circa 3.000 dollari per ciascuno dei circa 482.000 libri coinvolti, approvato
+  definitivamente nel luglio 2026. È un accordo, non una sentenza: non fissa una regola valida per gli altri casi.</li>
+<li><strong>New York Times v. OpenAI e Microsoft.</strong> Nel 2023 il <em>Times</em> fa causa sostenendo che milioni di suoi articoli sono
+  stati usati senza permesso e che i chatbot ne riproducono e sostituiscono il lavoro. OpenAI sostiene che
+  l'addestramento è <em>fair use</em>. Alla fine del 2026 la causa è ancora in corso.</li>
+</ul>
+<p>Restano aperte due domande che riguardano chi, come voi, scrive e traduce: chi è l'<strong>autore</strong> di un testo generato, e
+chi deve essere <strong>pagato</strong> per i testi da cui i modelli hanno imparato.</p>
+<hr />
+<h2 id="9-lavoro">9. Lavoro<a class="headerlink" href="#9-lavoro" title="Permanent link">&para;</a></h2>
+<p>Nel gennaio 2024 la Society of Authors, l'associazione britannica di scrittori, illustratori e traduttori, ha
+pubblicato un'indagine con 787 risposte. Il 36% dei traduttori dichiarava di aver già perso lavoro a causa dell'AI
+generativa, e il 43% di aver visto diminuire il proprio reddito; il 37% l'aveva usata nel proprio lavoro. Il colpo
+arriva soprattutto sui testi più semplici e ripetitivi (manuali, schede, materiali commerciali), mentre la traduzione
+letteraria è per ora meno toccata. Il lavoro cambia: diventa sempre più spesso <em>post-editing</em> (L10), in genere pagato
+meno.</p>
+<p>La legge italiana sull'AI (n. 132/2025, in vigore dal 10 ottobre 2025) stabilisce all'art. 13 che nelle <strong>professioni
+intellettuali</strong> l'AI può servire solo ad «attività strumentali e di supporto», con prevalenza del lavoro intellettuale
+del professionista, e che il cliente va informato dei sistemi usati. La responsabilità del testo resta vostra, come
+all'università.</p>
+<hr />
+<h2 id="10-deepfake-e-disinformazione">10. Deepfake e disinformazione<a class="headerlink" href="#10-deepfake-e-disinformazione" title="Permanent link">&para;</a></h2>
+<p>Un <strong>deepfake</strong> è un'immagine, un video o un audio generato o modificato con l'AI per far sembrare che una persona
+reale abbia detto o fatto qualcosa che non ha mai detto o fatto.</p>
+<ul>
+<li><strong>Slovacchia, 2023.</strong> Due giorni prima delle elezioni circola un audio falso in cui il leader del partito Slovacchia
+  Progressista, Michal Šimečka, parla con una giornalista di come truccare il voto. Esce durante il silenzio elettorale,
+  quando è più difficile smentirlo. Vince il partito di Robert Fico. Gli studiosi invitano però alla cautela: non c'è
+  prova che l'audio abbia deciso il risultato.</li>
+<li><strong>Grok, gennaio 2026.</strong> Su X, gli utenti chiedono in massa al chatbot Grok di "spogliare" le foto di donne reali, e
+  anche di minori. Secondo il Center for Countering Digital Hate, in undici giorni vengono prodotte circa tre milioni di
+  immagini sessualizzate. La Commissione europea apre un'indagine; Indonesia e Malesia bloccano Grok.</li>
+</ul>
+<p>In Italia la legge 132/2025 ha introdotto un nuovo reato (art. 612-quater del codice penale): chi diffonde senza
+consenso immagini, video o voci falsificati con l'AI, capaci di ingannare, e causa così un danno ingiusto, rischia da
+uno a cinque anni di reclusione.</p>
+<hr />
+<h2 id="11-ambiente">11. Ambiente<a class="headerlink" href="#11-ambiente" title="Permanent link">&para;</a></h2>
+<p>I data center consumano energia e acqua, soprattutto per il raffreddamento. Quanto costa una singola risposta? Le
+stime differiscono di molto.</p>
+<figure>
+<p><img alt="Grafico in scala logaritmica: Google Gemini 0,26 ml d'acqua per risposta secondo Google; GPT-3 tra 10 e 50 ml secondo Li et al." loading="lazy" src="../../assets/img/L14/ambiente.png" width="760" /></p>
+<figcaption>Due stime dell'acqua consumata per una risposta. Fonti: Google (2025); Li et al.</figcaption>
+</figure>
+<p>Google ha misurato i propri sistemi nel 2025: una richiesta di testo tipica a Gemini consuma circa 0,24 Wh e 0,26 ml
+d'acqua (<a href="https://doi.org/10.48550/arXiv.2508.15734">Elsworth et al., 2025</a>). Uno studio indipendente aveva stimato per
+GPT-3 da 10 a 50 ml per risposta (<a href="https://doi.org/10.48550/arXiv.2304.03271">Li et al.</a>). Uno degli autori di
+quest'ultimo ha contestato il dato di Google, che non conta l'acqua usata per produrre l'elettricità. Quando due cifre
+differiscono di cento volte, chiedetevi <strong>chi misura</strong> e <strong>che cosa conta</strong>.</p>
+<p>In ogni caso, il problema è la <strong>scala</strong>: le risposte sono miliardi al giorno, e i modelli più grandi e quelli che
+"ragionano" (L13) consumano di più. Vale la pena chiedere a un chatbot quello che trovate in due secondi su un
+dizionario?</p>
+<hr />
+<h2 id="12-le-regole">12. Le regole<a class="headerlink" href="#12-le-regole" title="Permanent link">&para;</a></h2>
+<h3 id="lai-act">L'AI Act<a class="headerlink" href="#lai-act" title="Permanent link">&para;</a></h3>
+<p>L'Unione europea ha adottato nel 2024 il primo regolamento generale sull'AI,
+l'<a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">AI Act</a> (Regolamento UE 2024/1689). Non regola le tecnologie in sé,
+ma i loro <strong>usi</strong>, divisi per livello di rischio.</p>
+<figure>
+<p><img alt="Piramide a quattro livelli: rischio inaccettabile vietato, alto rischio con obblighi severi, rischio limitato con obblighi di trasparenza, rischio minimo senza obblighi" loading="lazy" src="../../assets/img/L14/ai-act.png" width="760" /></p>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Quando</th>
+<th>Che cosa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agosto 2024</td>
+<td>il regolamento entra in vigore</td>
+</tr>
+<tr>
+<td>febbraio 2025</td>
+<td>si applicano i divieti</td>
+</tr>
+<tr>
+<td>agosto 2026</td>
+<td>si applicano gli obblighi di trasparenza: chi parla con un chatbot deve saperlo, i contenuti generati vanno etichettati</td>
+</tr>
+<tr>
+<td>dicembre 2026</td>
+<td>sono vietate anche le app che "spogliano" le persone</td>
+</tr>
+<tr>
+<td>dicembre 2027</td>
+<td>si applicano gli obblighi per gran parte dei sistemi ad alto rischio, rinviati dal pacchetto <em>Digital Omnibus</em> del 2026</td>
+</tr>
+</tbody>
+</table>
+<h3 id="la-legge-italiana">La legge italiana<a class="headerlink" href="#la-legge-italiana" title="Permanent link">&para;</a></h3>
+<p>La legge 23 settembre 2025, n. 132 è la prima legge nazionale organica sull'AI in un paese dell'Unione, e completa
+l'AI Act. Oltre alle norme sulle professioni intellettuali e al reato di diffusione di deepfake visti sopra, introduce
+un'aggravante per i reati commessi con l'AI e affida la vigilanza all'Agenzia per l'Italia digitale (AgID) e
+all'Agenzia per la cybersicurezza nazionale (ACN).</p>
+<p>Le regole arrivano sempre dopo le tecnologie. Nel frattempo, il giudizio è vostro.</p>
+<hr />
+<h2 id="13-ai-e-beni-culturali">13. AI e beni culturali<a class="headerlink" href="#13-ai-e-beni-culturali" title="Permanent link">&para;</a></h2>
+<p>Musei, archivi, biblioteche e teatri stanno iniziando a usare l'AI. Secondo un'indagine dell'Osservatorio Innovazione
+Digitale nei Beni e Attività Culturali del Politecnico di Milano su 436 istituzioni italiane (2025), circa il 30% la
+usa, ma per lo più senza una strategia; il 53% dei musei e il 41% dei teatri investe nella digitalizzazione. Testi per il
+pubblico, traduzioni, schede di catalogo: sono tutti compiti in cui le allucinazioni e i bias visti in questa lezione
+hanno conseguenze concrete. Servono persone con competenze sia culturali sia tecniche, un profilo che chi studia lingue
+e letterature e conosce questi strumenti può occupare.</p>
+<hr />
+<h2 id="riepilogo">Riepilogo<a class="headerlink" href="#riepilogo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concetto</th>
+<th>In una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stampella o allenatore</td>
+<td>Lo stesso strumento può sostituirvi o allenarvi: dipende da come lo usate</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Specificità, esempi, formato, passo per passo, iterazione, verifica</td>
+</tr>
+<tr>
+<td>Critica</td>
+<td>Chiedete obiezioni, non conferme</td>
+</tr>
+<tr>
+<td>Fonti</td>
+<td>Esiste? Dice davvero questo? È affidabile?</td>
+</tr>
+<tr>
+<td>Integrità accademica</td>
+<td>Integrare, non sostituire; dichiarare l'uso sostanziale; i rilevatori non sono una prova</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>Il modello è fedele ai dati, anche ai loro pregiudizi</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Ciò che incollate esce dal vostro computer</td>
+</tr>
+<tr>
+<td>Diritto d'autore</td>
+<td>Chi è l'autore, e chi va pagato per i testi usati nell'addestramento: questioni ancora aperte</td>
+</tr>
+<tr>
+<td>Lavoro</td>
+<td>La traduzione di testi semplici è la più colpita; cresce il <em>post-editing</em></td>
+</tr>
+<tr>
+<td>Deepfake</td>
+<td>In Italia diffonderli può essere un reato</td>
+</tr>
+<tr>
+<td>Ambiente</td>
+<td>Le stime divergono: chiedetevi chi misura e che cosa conta</td>
+</tr>
+<tr>
+<td>Regole</td>
+<td>L'AI Act classifica gli usi per rischio; la legge 132/2025 lo completa in Italia</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="attivita">Attività<a class="headerlink" href="#attivita" title="Permanent link">&para;</a></h2>
+<p><strong>A casa (facoltativo)</strong></p>
+<ol>
+<li><strong>Caccia al riferimento.</strong> Chiedete a un chatbot cinque articoli su un tema della vostra tesi, con autori, anno e DOI.
+   Controllateli con le tre domande. Quanti esistono? Quanti dicono davvero ciò che il chatbot attribuisce loro?</li>
+<li><strong>Prima e dopo.</strong> Prendete un prompt che avete usato davvero e riscrivetelo con le sei tecniche. Confrontate le due
+   risposte: che cosa è cambiato?</li>
+<li><strong>Un compito vero.</strong> Scegliete un compito delle prossime settimane. Con la matrice della delega decidete che cosa
+   affidare al chatbot e in che modo, poi scrivete la dichiarazione d'uso che mettereste nel lavoro finito.</li>
+<li><strong>Leggete la policy.</strong> Sulla <a href="https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/intelligenza-artificiale">pagina dell'Ateneo</a>
+   leggete i casi d'uso per la comunità studentesca. C'è un uso che fate abitualmente e che andrebbe dichiarato?</li>
+</ol>
+<hr />
+<h2 id="mettetevi-alla-prova">Mettetevi alla prova<a class="headerlink" href="#mettetevi-alla-prova" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Nello studio di Bastani et al. (2025), che cosa è successo all'esame senza AI agli studenti che si erano
+esercitati con un chatbot normale?</p>
+<ul>
+<li>A. Sono andati meglio del gruppo senza AI</li>
+<li>B. Sono andati peggio del gruppo senza AI</li>
+<li>C. Sono andati come il gruppo senza AI</li>
+<li>D. Non hanno sostenuto l'esame</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Circa il 17% in meno. Durante le esercitazioni andavano meglio, ma il chatbot faceva il lavoro al posto loro.</p>
+</details>
+<p><strong>2.</strong> Quale tecnica di prompting usa questa richiesta: <em>«Trasforma i miei appunti in schede così: Termine: deissi /
+Definizione: … / Esempio: «qui», «ora»»</em>?</p>
+<ul>
+<li>A. Passo per passo</li>
+<li>B. Verifica interna</li>
+<li>C. Esempi (<em>few-shot</em>)</li>
+<li>D. Iterazione</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Si mostra un esempio del risultato voluto invece di descriverlo.</p>
+</details>
+<p><strong>3.</strong> Quale domanda aiuta di più a evitare la piaggeria del modello?</p>
+<ul>
+<li>A. <em>La mia tesi è convincente, vero?</em></li>
+<li>B. <em>Quali sono le tre obiezioni più forti alla mia tesi?</em></li>
+<li>C. <em>Riscrivi la mia tesi in modo più accademico</em></li>
+<li>D. <em>Riassumi la mia tesi</em></li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Chiede obiezioni invece di una conferma. La A contiene già la risposta attesa.</p>
+</details>
+<p><strong>4.</strong> Nel caso <em>Mata v. Avianca</em> (2023), che cosa è successo agli avvocati?</p>
+<ul>
+<li>A. Hanno vinto la causa grazie a ChatGPT</li>
+<li>B. Sono stati multati per aver citato sentenze inventate da ChatGPT</li>
+<li>C. Hanno denunciato OpenAI</li>
+<li>D. Sono stati assolti perché non sapevano che ChatGPT può sbagliare</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Multa di 5.000 dollari e obbligo di scrivere ai giudici indicati come autori delle sentenze false.</p>
+</details>
+<p><strong>5.</strong> Quale di questi controlli risponde alla domanda «<strong>dice davvero questo?</strong>»?</p>
+<ul>
+<li>A. Cercare il DOI su doi.org</li>
+<li>B. Aprire il testo e cercare il passo citato</li>
+<li>C. Controllare chi è l'autore</li>
+<li>D. Importare il riferimento in Zotero</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Le altre verifiche dicono se la fonte esiste o se è affidabile, non se contiene ciò che le viene attribuito.</p>
+</details>
+<p><strong>6.</strong> Perché i rilevatori di testo generato dall'AI penalizzano chi scrive in una seconda lingua?</p>
+<ul>
+<li>A. Perché conoscono solo l'inglese</li>
+<li>B. Perché misurano quanto un testo è prevedibile, e chi scrive in una seconda lingua usa parole più comuni</li>
+<li>C. Perché i non madrelingua usano più spesso l'AI</li>
+<li>D. Non li penalizzano</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Nello studio di Liang et al. (2023), in media il 61% dei temi TOEFL di non madrelingua veniva classificato come
+generato dall'AI.</p>
+</details>
+<p><strong>7.</strong> Secondo la policy dell'Università di Bologna, quale di questi usi va dichiarato?</p>
+<ul>
+<li>A. Farsi spiegare un concetto per studiarlo</li>
+<li>B. Riassumere un testo per prepararsi all'esame</li>
+<li>C. Generare frasi o paragrafi di un elaborato</li>
+<li>D. Nessuno</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Va dichiarato e richiede una supervisione attiva e critica. Spiegazioni e riassunti per lo studio personale
+non vanno dichiarati.</p>
+</details>
+<p><strong>8.</strong> Il sistema di selezione del personale di Amazon penalizzava le candidate. Perché?</p>
+<ul>
+<li>A. Era stato programmato per scartare le donne</li>
+<li>B. Era stato addestrato su dieci anni di curriculum ricevuti, in grande maggioranza di uomini</li>
+<li>C. Leggeva male i nomi femminili</li>
+<li>D. Usava i dati di Facebook</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> È un bias storico: il modello aveva imparato dai dati le preferenze del passato.</p>
+</details>
+<p><strong>9.</strong> Nello studio Gender Shades, con quali persone i sistemi commerciali di riconoscimento facciale sbagliavano di più?</p>
+<ul>
+<li>A. Uomini con la pelle chiara</li>
+<li>B. Donne con la pelle chiara</li>
+<li>C. Uomini con la pelle scura</li>
+<li>D. Donne con la pelle scura</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>D.</strong> Fino al 34,7% di errori, contro un massimo dello 0,8% per gli uomini con la pelle chiara. I dati usati per
+valutare i sistemi rappresentavano poco proprio queste persone.</p>
+</details>
+<p><strong>10.</strong> Perché nel marzo 2026 il Tribunale di Roma ha annullato la multa del Garante a OpenAI?</p>
+<ul>
+<li>A. Perché ChatGPT rispettava pienamente il GDPR</li>
+<li>B. Perché la competenza spettava all'autorità irlandese, dove OpenAI ha la sede europea</li>
+<li>C. Perché la multa era troppo bassa</li>
+<li>D. Perché l'AI Act non era ancora in vigore</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Il tribunale non si è pronunciato sul merito, ma su quale autorità doveva decidere.</p>
+</details>
+<p><strong>11.</strong> Secondo l'AI Act, a quale livello di rischio appartiene un sistema di AI usato per selezionare il personale?</p>
+<ul>
+<li>A. Rischio minimo</li>
+<li>B. Rischio limitato</li>
+<li>C. Alto rischio</li>
+<li>D. Rischio inaccettabile</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Selezione del personale, istruzione, credito e giustizia sono usi ad alto rischio, con obblighi severi.</p>
+</details>
+<p><strong>12.</strong> Che cosa prevede la legge italiana 132/2025 per chi diffonde un deepfake senza consenso causando un danno
+ingiusto?</p>
+<ul>
+<li>A. Nulla: è lecito se c'è scritto che è un contenuto generato</li>
+<li>B. Solo una multa</li>
+<li>C. La reclusione da uno a cinque anni</li>
+<li>D. La chiusura dell'account</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> È il nuovo reato dell'art. 612-quater del codice penale.</p>
+</details>
+<hr />
+<h2 id="per-approfondire">Per approfondire<a class="headerlink" href="#per-approfondire" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Università di Bologna. <a href="https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/intelligenza-artificiale">Intelligenza artificiale generativa: policy, casi d'uso, come citarne
+  l'uso</a>.</li>
+<li>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can
+  harm learning: Evidence from high school mathematics. <em>PNAS</em>, 122(26), e2422633122.
+  <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></li>
+<li>Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT.
+  <em>Scientific Reports</em>, 13, 14045. <a href="https://doi.org/10.1038/s41598-023-41032-5">doi:10.1038/s41598-023-41032-5</a></li>
+<li>Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., &amp; Zou, J. (2023). GPT detectors are biased against non-native English
+  writers. <em>Patterns</em>, 4(7), 100779. <a href="https://doi.org/10.1016/j.patter.2023.100779">doi:10.1016/j.patter.2023.100779</a></li>
+<li>Wineburg, S., &amp; McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when
+  evaluating digital information. <em>Teachers College Record</em>, 121(11).
+  <a href="https://doi.org/10.1177/016146811912101102">doi:10.1177/016146811912101102</a></li>
+<li>Buolamwini, J., &amp; Gebru, T. (2018). Gender Shades: Intersectional accuracy disparities in commercial gender
+  classification. <em>Proceedings of Machine Learning Research</em>, 81, 77–91.
+  <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">proceedings.mlr.press/v81/buolamwini18a</a></li>
+<li>Angwin, J., Larson, J., Mattu, S., &amp; Kirchner, L. (2016). <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing">Machine Bias</a>.
+  <em>ProPublica</em>.</li>
+<li>Elsworth, C., et al. (2025). Measuring the environmental impact of delivering AI at Google scale. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.2508.15734">doi:10.48550/arXiv.2508.15734</a></li>
+<li>Li, P., Yang, J., Islam, M. A., &amp; Ren, S. Making AI less "thirsty": Uncovering and addressing the secret water
+  footprint of AI models. <em>arXiv</em>. <a href="https://doi.org/10.48550/arXiv.2304.03271">doi:10.48550/arXiv.2304.03271</a></li>
+<li>Regolamento (UE) 2024/1689 sull'intelligenza artificiale (<a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">AI Act</a>).</li>
+<li>Legge 23 settembre 2025, n. 132, <em>Disposizioni e deleghe al Governo in materia di intelligenza artificiale</em>
+  (Gazzetta Ufficiale n. 223 del 25 settembre 2025).</li>
+</ul>
+<p>Elenco completo in <a href="../../letture/#blocco-d-intelligenza-artificiale-e-llm">Letture e materiali</a>.</p>
+<h2 id="parole-chiave">Parole chiave<a class="headerlink" href="#parole-chiave" title="Permanent link">&para;</a></h2>
+<p><a href="../../glossario/#prompt">Prompt</a> ·
+<a href="../../glossario/#piaggeria">Piaggeria</a> ·
+<a href="../../glossario/#allucinazione">Allucinazione</a> ·
+<a href="../../glossario/#lettura-laterale">Lettura laterale</a> ·
+<a href="../../glossario/#post-editing">Post-editing</a> ·
+<a href="../../glossario/#dichiarazione-duso-dellai">Dichiarazione d'uso dell'AI</a> ·
+<a href="../../glossario/#rilevatore-di-testo-generato">Rilevatore di testo generato</a> ·
+<a href="../../glossario/#integrita-accademica">Integrità accademica</a> ·
+<a href="../../glossario/#bias-algoritmico">Bias algoritmico</a> ·
+<a href="../../glossario/#gdpr">GDPR</a> ·
+<a href="../../glossario/#deepfake">Deepfake</a> ·
+<a href="../../glossario/#ai-act">AI Act</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Piede" >
+        
+          
+          <a href="../13-large-language-model/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: L13 · Come funziona un LLM">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Precedente
+              </span>
+              <div class="md-ellipsis">
+                L13 · Come funziona un LLM
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../15-sito-e-ripasso/" class="md-footer__link md-footer__link--next" aria-label="Successivo: L15 · Un sito con l&#39;AI, e il ripasso">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Successivo
+              </span>
+              <div class="md-ellipsis">
+                L15 · Un sito con l'AI, e il ripasso
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Materiali rilasciati con licenza CC BY 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

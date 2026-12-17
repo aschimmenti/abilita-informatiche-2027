@@ -1,0 +1,3413 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Corso di idoneità per le lauree magistrali di area linguistica e letteraria — Università di Bologna">
+      
+      
+        <meta name="author" content="Andrea Schimmenti">
+      
+      
+        <link rel="canonical" href="https://aschimmenti.github.io/abilita-informatiche-2027/lezioni/13-large-language-model/">
+      
+      
+        <link rel="prev" href="../12-intelligenza-artificiale/">
+      
+      
+        <link rel="next" href="../14-usare-l-ai/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>L13 · Come funziona un LLM - Abilità Informatiche 2026/27</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Atkinson Hyperlegible";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#l13-come-funziona-un-large-language-model" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-header__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Abilità Informatiche 2026/27
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L13 · Come funziona un LLM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema scuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Tema scuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Tema chiaro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tema chiaro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../info/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Il corso
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Lezioni
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../laboratorio-nlp/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Laboratorio NLP
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../letture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Risorse
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Abilità Informatiche 2026/27" class="md-nav__button md-logo" aria-label="Abilità Informatiche 2026/27" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Abilità Informatiche 2026/27
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Il corso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Il corso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informazioni ed esame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lezioni
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lezioni
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco A · Fondamenti
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco A · Fondamenti
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-dati-e-macchine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L01 · Dati e macchine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-rappresentazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L02 · Come si rappresenta l'informazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-strutturare-i-dati/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L03 · Strutturare i dati
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-algoritmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L04 · Algoritmi e pensiero computazionale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-bibliografia-e-zotero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L05 · Bibliografia e Zotero
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco B · Internet e Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco B · Internet e Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-internet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L06 · Internet: la rete delle reti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-web-e-societa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L07 · Il Web e la società
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-laboratorio-pagina-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L08 · Laboratorio: una pagina web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco C · Natural Language Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco C · Natural Language Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-linguaggio-come-dato/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L09 · Il linguaggio come dato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-traduzione-automatica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10 · La traduzione automatica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-nlp-nella-pratica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L11 · NLP nella pratica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blocco D · Intelligenza artificiale e LLM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-intelligenza-artificiale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L12 · Che cos'è l'intelligenza artificiale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L13 · Come funziona un LLM
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L13 · Come funziona un LLM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lai-generativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. L'AI generativa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. L&#39;AI generativa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-intendiamo-oggi-con-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa intendiamo oggi con "AI"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#classificare-o-generare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classificare o generare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-puo-generare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si può generare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oggi-lai-e-quasi-sempre-un-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Oggi l'AI è (quasi) sempre un LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-si-genera-unimmagine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come si genera un'immagine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-modelli-multimodali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I modelli multimodali
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generato-non-vuol-dire-vero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generato non vuol dire vero
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-che-cose-un-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Che cos'è un LLM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Che cos&#39;è un LLM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dalla-probabilita-al-testo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dalla probabilità al testo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scegliere-la-temperatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scegliere: la temperatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piu-contesto-testo-piu-plausibile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Più contesto, testo più plausibile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-cambia-in-un-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa cambia in un LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-i-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. I token
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. I token">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-modello-non-vede-parole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il modello non vede parole
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#da-dove-vengono-i-pezzi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Da dove vengono i pezzi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#litaliano-costa-di-piu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'italiano costa di più
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-il-modello-non-vede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa il modello non vede
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-come-il-modello-legge-il-contesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Come il modello legge il contesto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Come il modello legge il contesto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dal-token-al-vettore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dal token al vettore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lattenzione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'attenzione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-finestra-di-contesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La finestra di contesto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-il-prompt-conta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché il prompt conta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dal-modello-al-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Dal modello al chatbot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Dal modello al chatbot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pre-addestramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-addestramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning-sulle-istruzioni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fine-tuning sulle istruzioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-feedback-umano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il feedback umano
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelli-che-ragionano-e-strumenti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelli che "ragionano" e strumenti
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-le-allucinazioni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Le "allucinazioni"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Le &#34;allucinazioni&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plausibile-non-vuol-dire-vero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plausibile non vuol dire vero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-succede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché succede
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dove-si-inventa-di-piu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dove si inventa di più
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-usare-l-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L14 · Prompt, fonti ed etica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chiusura
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chiusura
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-sito-e-ripasso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L15 · Un sito con l'AI, e il ripasso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../laboratorio-nlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratorio NLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Risorse
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Risorse
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../letture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letture e materiali
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#obiettivi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obiettivi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lai-generativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. L'AI generativa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. L&#39;AI generativa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-intendiamo-oggi-con-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa intendiamo oggi con "AI"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#classificare-o-generare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classificare o generare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-si-puo-generare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa si può generare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oggi-lai-e-quasi-sempre-un-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Oggi l'AI è (quasi) sempre un LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#come-si-genera-unimmagine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Come si genera un'immagine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-modelli-multimodali" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I modelli multimodali
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generato-non-vuol-dire-vero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generato non vuol dire vero
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-che-cose-un-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Che cos'è un LLM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Che cos&#39;è un LLM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dalla-probabilita-al-testo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dalla probabilità al testo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scegliere-la-temperatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scegliere: la temperatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piu-contesto-testo-piu-plausibile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Più contesto, testo più plausibile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-cambia-in-un-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa cambia in un LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-i-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. I token
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. I token">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#il-modello-non-vede-parole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il modello non vede parole
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#da-dove-vengono-i-pezzi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Da dove vengono i pezzi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#litaliano-costa-di-piu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'italiano costa di più
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#che-cosa-il-modello-non-vede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Che cosa il modello non vede
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-come-il-modello-legge-il-contesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Come il modello legge il contesto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Come il modello legge il contesto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dal-token-al-vettore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dal token al vettore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lattenzione" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'attenzione
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-finestra-di-contesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La finestra di contesto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-il-prompt-conta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché il prompt conta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-dal-modello-al-chatbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Dal modello al chatbot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Dal modello al chatbot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pre-addestramento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-addestramento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fine-tuning-sulle-istruzioni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fine-tuning sulle istruzioni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-feedback-umano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il feedback umano
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modelli-che-ragionano-e-strumenti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelli che "ragionano" e strumenti
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-le-allucinazioni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Le "allucinazioni"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Le &#34;allucinazioni&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plausibile-non-vuol-dire-vero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plausibile non vuol dire vero
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perche-succede" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perché succede
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dove-si-inventa-di-piu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dove si inventa di più
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#riepilogo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Riepilogo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attivita" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attività
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettetevi-alla-prova" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettetevi alla prova
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-approfondire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per approfondire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parole-chiave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parole chiave
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="l13-come-funziona-un-large-language-model">L13 · Come funziona un Large Language Model<a class="headerlink" href="#l13-come-funziona-un-large-language-model" title="Permanent link">&para;</a></h1>
+<p class="meta">Online · 2 ore · Blocco D — Intelligenza artificiale e LLM</p>
+
+<div class="admonition abstract">
+<p class="admonition-title">In sintesi</p>
+<p>Dal 2022, quando si parla di intelligenza artificiale, si intende quasi sempre l'<strong>AI generativa</strong>: sistemi che
+producono testi, immagini, voci e video a partire da una richiesta scritta. In questa lezione partiamo da qui:
+vediamo che cosa si può generare, come nasce un'immagine e perché oggi "usare l'AI" vuol dire quasi sempre usare un
+<strong><em>Large Language Model</em></strong> (LLM). Poi entriamo nell'LLM: una rete neurale molto grande, addestrata a <strong>prevedere il
+pezzo di testo successivo</strong>. Vediamo come genera un testo un <strong>token</strong> alla volta, perché lo stesso testo costa più
+token in italiano che in inglese, come legge il contesto e perché il <em>prompt</em> conta, attraverso quali fasi un modello
+diventa un chatbot e perché a volte inventa fatti, citazioni e sentenze.</p>
+</div>
+<div class="slides-embed">
+  <iframe src="../../slides/L13.html" title="Slide della lezione 13" loading="lazy" allowfullscreen></iframe>
+</div>
+<p class="slides-links">
+  <a class="md-button" href="../../slides/L13.html" target="_blank" rel="noopener">Slide a schermo intero</a>
+  <a class="md-button" href="../../slides/L13.pdf" target="_blank" rel="noopener">Slide in PDF</a>
+</p>
+
+<h2 id="obiettivi">Obiettivi<a class="headerlink" href="#obiettivi" title="Permanent link">&para;</a></h2>
+<p>Alla fine della lezione saprete:</p>
+<ul>
+<li>spiegare che cosa si intende per <strong>AI generativa</strong> e in che cosa un modello che genera si distingue da uno che
+  classifica;</li>
+<li>descrivere a grandi linee come si genera un'immagine e che cos'è un modello <strong>multimodale</strong>;</li>
+<li>spiegare che cosa vuol dire che un LLM <strong>prevede il token successivo</strong> e come da questa previsione nasce un testo;</li>
+<li>spiegare a che cosa serve la <strong>temperatura</strong> e perché la stessa domanda può avere risposte diverse;</li>
+<li>dire che cos'è un <strong>token</strong>, come si costruisce un vocabolario di token e perché l'italiano richiede più token
+  dell'inglese;</li>
+<li>descrivere a parole il <strong>meccanismo di attenzione</strong> e il ruolo della <strong>finestra di contesto</strong>, e spiegare perché il
+  <em>prompt</em> cambia la risposta;</li>
+<li>distinguere <strong>pre-addestramento</strong>, <strong><em>fine-tuning</em></strong> e <strong>feedback umano</strong>;</li>
+<li>spiegare perché i modelli producono <strong>allucinazioni</strong> e in quali casi il rischio è più alto.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">I dati degli esempi</p>
+<p>Le probabilità e i testi generati vengono da modelli molto semplici che abbiamo costruito noi sul treebank UD
+Italian-ISDT della L09 (circa 300.000 parole di giornali e testi giuridici). I conteggi dei token sono stati fatti
+con i tokenizzatori pubblici di GPT-2, GPT-4 e GPT-4o sulle 1.000 frasi dei treebank <strong>PUD</strong>, che esistono in
+versione italiana e inglese con lo stesso contenuto.</p>
+</div>
+<hr />
+<h2 id="1-lai-generativa">1. L'AI generativa<a class="headerlink" href="#1-lai-generativa" title="Permanent link">&para;</a></h2>
+<h3 id="che-cosa-intendiamo-oggi-con-ai">Che cosa intendiamo oggi con "AI"<a class="headerlink" href="#che-cosa-intendiamo-oggi-con-ai" title="Permanent link">&para;</a></h3>
+<p>Nella L12 l'intelligenza artificiale era un campo molto ampio, che comprendeva ELIZA, Deep Blue, i filtri antispam e
+il riconoscitore di entità della L11. Il 30 novembre 2022 è uscito <strong>ChatGPT</strong>, e da quel momento nel discorso pubblico
+"AI" vuol dire soprattutto <strong>AI generativa</strong>: sistemi che producono contenuti nuovi (testi, immagini, voci, musica,
+video, codice) a partire da una richiesta scritta in linguaggio naturale, il <em>prompt</em>, e che chiunque può usare senza
+saper programmare.</p>
+<h3 id="classificare-o-generare">Classificare o generare<a class="headerlink" href="#classificare-o-generare" title="Permanent link">&para;</a></h3>
+<p>I sistemi che abbiamo visto nella L11 e nella L12 <strong>classificano</strong>: a una recensione assegnano l'etichetta <em>positiva</em> o
+<em>negativa</em>, a una parola l'etichetta <em>italiano</em> o <em>inglese</em>. Le risposte possibili sono poche, e ciascuna è giusta o
+sbagliata. Un modello <strong>generativo</strong> riceve invece una richiesta come <em>scrivi una recensione positiva di questo romanzo</em>
+e produce un testo nuovo, che prima non esisteva. Le risposte possibili sono praticamente infinite, e valutarle è più
+difficile: è buona? è fedele? è vera? Anche un modello generativo impara dagli esempi, ma invece di scegliere
+un'etichetta costruisce qualcosa un pezzo alla volta.</p>
+<h3 id="che-cosa-si-puo-generare">Che cosa si può generare<a class="headerlink" href="#che-cosa-si-puo-generare" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Che cosa</th>
+<th>Esempi noti</th>
+<th>Come funziona, in breve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testo</td>
+<td>ChatGPT, Claude, Gemini, Le Chat</td>
+<td>un LLM: un token alla volta</td>
+</tr>
+<tr>
+<td>Immagini</td>
+<td>Midjourney, DALL·E, Stable Diffusion</td>
+<td>dal rumore all'immagine, guidati dal testo</td>
+</tr>
+<tr>
+<td>Voce e musica</td>
+<td>sintesi vocale, Suno</td>
+<td>suono generato a piccoli frammenti</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Sora, Veo</td>
+<td>come le immagini, ma in sequenza</td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>assistenti alla programmazione</td>
+<td>un LLM addestrato anche su programmi</td>
+</tr>
+</tbody>
+</table>
+<p>I nomi dei prodotti cambiano in fretta; le idee su cui si basano molto meno.</p>
+<h3 id="oggi-lai-e-quasi-sempre-un-llm">Oggi l'AI è (quasi) sempre un LLM<a class="headerlink" href="#oggi-lai-e-quasi-sempre-un-llm" title="Permanent link">&para;</a></h3>
+<p>Quando oggi qualcuno dice "uso l'AI", quasi sempre intende un <em>Large Language Model</em>, o un sistema costruito attorno a
+uno. Compiti che fino a pochi anni fa richiedevano sistemi diversi, ciascuno addestrato apposta, oggi si chiedono a un
+solo modello scrivendo una richiesta.</p>
+<table>
+<thead>
+<tr>
+<th>Prima: un sistema per ogni compito</th>
+<th>Oggi: un LLM a cui lo si chiede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>un traduttore automatico (L10)</td>
+<td><em>Traduci questo paragrafo</em></td>
+</tr>
+<tr>
+<td>un riconoscitore di entità (L11)</td>
+<td><em>Elenca i luoghi citati nel testo</em></td>
+</tr>
+<tr>
+<td>un classificatore di sentiment (L11)</td>
+<td><em>Il tono di questa lettera è ostile?</em></td>
+</tr>
+<tr>
+<td>un correttore ortografico</td>
+<td><em>Correggi gli errori</em></td>
+</tr>
+</tbody>
+</table>
+<p>Anche le immagini si chiedono scrivendo: molti generatori di immagini sono integrati nei chatbot, oppure sono essi
+stessi modelli multimodali. Per questo, da qui alla fine del corso, parleremo soprattutto di LLM.</p>
+<h3 id="come-si-genera-unimmagine">Come si genera un'immagine<a class="headerlink" href="#come-si-genera-unimmagine" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Cinque riquadri: dal rumore puro emerge a poco a poco l'immagine di una casetta rossa su un prato" loading="lazy" src="../../assets/img/L13/diffusione.png" width="900" /></p>
+<figcaption>Schema illustrativo della generazione per diffusione.</figcaption>
+</figure>
+<p>La maggior parte dei generatori di immagini usa <strong>modelli di diffusione</strong> (Ho et al., 2020). Si parte da un'immagine
+fatta solo di rumore, come lo schermo di un vecchio televisore senza segnale, e la si ripulisce a piccoli passi; a ogni
+passo una rete neurale decide che cosa togliere, guidata dal testo della richiesta. Per addestrarla si prendono milioni
+di immagini con la loro didascalia, le si sporcano con quantità crescenti di rumore e si insegna alla rete a
+ripulirle. È un po' come vedere forme nelle nuvole, sapendo però che cosa cercare.</p>
+<h3 id="i-modelli-multimodali">I modelli multimodali<a class="headerlink" href="#i-modelli-multimodali" title="Permanent link">&para;</a></h3>
+<p>Un modello <strong>multimodale</strong> tratta insieme testo e immagini, e talvolta suoni: può descrivere una fotografia, leggere un
+grafico o trascrivere un documento manoscritto, con errori simili a quelli dell'OCR della L11. L'idea è trasformare
+tutto in token. Un'immagine si divide in piccoli quadrati (<em>patch</em>), ciascuno dei quali diventa un vettore, come una
+parola (Dosovitskiy et al., 2021); un suono si divide in frammenti brevi; un video è una sequenza di immagini. Per
+collegare parole e immagini si addestrano modelli su milioni di immagini accompagnate da una didascalia (Radford et
+al., 2021).</p>
+<figure>
+<p><img alt="Un'immagine di una casa divisa in una griglia di 14 per 14 quadratini; ogni quadratino diventa un token" loading="lazy" src="../../assets/img/L13/patch.png" width="800" /></p>
+<figcaption>Un'immagine di 224 × 224 pixel tagliata in quadratini da 16 × 16 diventa una sequenza di 196 "token".
+Schema illustrativo.</figcaption>
+</figure>
+<h3 id="generato-non-vuol-dire-vero">Generato non vuol dire vero<a class="headerlink" href="#generato-non-vuol-dire-vero" title="Permanent link">&para;</a></h3>
+<p>Un'immagine generata può sembrare una fotografia, una voce generata può sembrare quella di una persona reale. Circolano
+foto di eventi mai accaduti presentate come notizie, voci clonate usate per truffe telefoniche, video in cui qualcuno
+dice cose mai dette (<em>deepfake</em>). Per le immagini vale ciò che vedremo per i testi: il modello produce qualcosa di
+plausibile, non qualcosa di documentato. Delle regole e delle responsabilità parleremo nella L15.</p>
+<hr />
+<h2 id="2-che-cose-un-llm">2. Che cos'è un LLM<a class="headerlink" href="#2-che-cose-un-llm" title="Permanent link">&para;</a></h2>
+<p>Un LLM è una rete neurale molto grande, addestrata a prevedere il pezzo di testo successivo su moltissimi testi, e poi
+istruita a conversare. <em>Large</em> si riferisce ai miliardi di pesi da regolare (L12); <em>language</em> al fatto che impara solo
+dal testo scritto, in molte lingue; <em>model</em> al fatto che produce una previsione di come continua un testo. Prevedere la
+parola successiva lo abbiamo già fatto nella L10, contando: un LLM fa la stessa cosa con una rete neurale e un contesto
+molto più lungo.</p>
+<h3 id="dalla-probabilita-al-testo">Dalla probabilità al testo<a class="headerlink" href="#dalla-probabilita-al-testo" title="Permanent link">&para;</a></h3>
+<figure>
+<p><img alt="Il testo entra nel modello, il modello calcola le probabilità della parola successiva, la parola scelta si aggiunge al testo" loading="lazy" src="../../assets/img/L13/ciclo.png" width="850" /></p>
+</figure>
+<p>Il modello non prepara una risposta intera. Calcola le probabilità del token successivo, ne sceglie uno, lo aggiunge al
+testo e ricomincia, finché non produce un segnale di fine. Un modello che funziona così si dice <strong>autoregressivo</strong>.
+Ogni parola di una risposta, anche lunga, è il risultato di un nuovo calcolo su tutto il testo precedente.</p>
+<h3 id="scegliere-la-temperatura">Scegliere: la temperatura<a class="headerlink" href="#scegliere-la-temperatura" title="Permanent link">&para;</a></h3>
+<p>Se il modello prendesse sempre la parola più probabile, i testi sarebbero ripetitivi e prevedibili. Di solito la
+parola viene <strong>estratta a sorte</strong>, dando più possibilità a quelle più probabili. Un parametro, la <strong>temperatura</strong>,
+regola quanto rischiare. Nel nostro corpus di giornali italiani (L09), per esempio, dopo <em>il presidente della</em> la
+parola <em>repubblica</em> ha il 49,5% di probabilità, <em>commissione</em> il 14,4%, <em>camera</em> il 10,3%.</p>
+<figure>
+<p><img alt="Con temperatura bassa «repubblica» sale all'82%; con temperatura alta le probabilità si avvicinano tra loro" loading="lazy" src="../../assets/img/L13/temperatura.png" width="900" /></p>
+<figcaption>Le stesse probabilità con tre temperature diverse. Elaborazione nostra.</figcaption>
+</figure>
+<p>Con una temperatura bassa il modello sceglie quasi sempre la parola più probabile, ed è adatto a compiti precisi; con
+una temperatura alta le scelte meno probabili diventano più frequenti, e il testo diventa più vario e più rischioso.
+Per questo la stessa domanda, ripetuta, dà risposte diverse.</p>
+<p>Un paragone aiuta. Con temperatura bassa il modello si comporta come chi al ristorante ordina sempre il piatto più
+richiesto; con temperatura alta come chi sceglie a caso dal menu, anche i piatti che nessuno ordina. Una temperatura
+bassa va bene per tradurre o per rispondere a domande precise, una più alta per cercare idee o giocare con le parole.
+Nei chatbot di solito la temperatura non si vede: la sceglie il servizio.</p>
+<h3 id="piu-contesto-testo-piu-plausibile">Più contesto, testo più plausibile<a class="headerlink" href="#piu-contesto-testo-piu-plausibile" title="Permanent link">&para;</a></h3>
+<p>Proviamo a generare testo con un modello ancora più semplice, che guarda solo le ultime <em>k</em> lettere. Lo abbiamo
+addestrato sullo stesso corpus e gli abbiamo fatto continuare <em>Il presidente della</em>.</p>
+<table>
+<thead>
+<tr>
+<th><em>k</em></th>
+<th>Testo generato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>deli cha de nantoderi 16 co ce a corchiauco viltend…</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>dello più faccolte, sequesta il mento tria, sistri elisce…</em></td>
+</tr>
+<tr>
+<td>8</td>
+<td><em>volante, vice presidente della sua maniera significative legate alla fine non causate da nemici, Umberto Bossi.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Con una lettera di contesto il risultato è casuale. Con tre compaiono parole inventate che però sembrano italiane
+(<em>faccolte</em>, <em>sequesta</em>). Con otto le parole sono vere e la frase è quasi grammaticale, ma non vuol dire nulla.
+Allungando il contesto il testo diventa più plausibile; il significato e la verità non entrano mai nel calcolo.</p>
+<h3 id="che-cosa-cambia-in-un-llm">Che cosa cambia in un LLM<a class="headerlink" href="#che-cosa-cambia-in-un-llm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><em>n</em>-grammi (L10)</th>
+<th>LLM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contesto</strong></td>
+<td>le ultime due o tre parole</td>
+<td>migliaia o centinaia di migliaia di token</td>
+</tr>
+<tr>
+<td><strong>Somiglianze</strong></td>
+<td><em>gatto</em> e <em>micio</em> sono due parole estranee</td>
+<td>vettori: ciò che vale per una parola vale anche per quelle simili</td>
+</tr>
+<tr>
+<td><strong>Dati</strong></td>
+<td>un corpus</td>
+<td>una parte enorme del testo scritto disponibile</td>
+</tr>
+</tbody>
+</table>
+<p>Il risultato è così buono da sembrare un'altra cosa. Resta però la previsione del seguito di un testo. Per prevedere
+bene, d'altra parte, servono molte conoscenze: completare <em>Il Nome della rosa è stato scritto da…</em> richiede un fatto,
+<em>se un treno parte alle 9 e il viaggio dura 2 ore, arriva alle…</em> richiede un calcolo, <em>«Ho perso il treno», disse, e
+si sentì…</em> richiede di immaginare uno stato d'animo. Un modello che migliora nella previsione impara, in qualche forma,
+un po' di tutto questo. Se si possa dire che "capisce" è una questione aperta, come abbiamo visto con la stanza cinese
+nella L12 (Shanahan, 2024).</p>
+<hr />
+<h2 id="3-i-token">3. I token<a class="headerlink" href="#3-i-token" title="Permanent link">&para;</a></h2>
+<h3 id="il-modello-non-vede-parole">Il modello non vede parole<a class="headerlink" href="#il-modello-non-vede-parole" title="Permanent link">&para;</a></h3>
+<p>Prima di entrare nel modello il testo viene diviso in <strong>token</strong>: parole intere, pezzi di parola, segni di
+punteggiatura. Ogni token ha un numero in un vocabolario fisso, che per GPT-4o conta circa 200.000 voci. Il modello
+lavora solo con questi numeri.</p>
+<figure>
+<p><img alt="La stessa frase in italiano diventa 14 token, in inglese 13" loading="lazy" src="../../assets/img/L13/token-frasi.png" width="900" /></p>
+<figcaption>La stessa frase divisa in token dal tokenizzatore di GPT-4o. Il puntino indica uno spazio, che fa parte
+del token.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Parola</th>
+<th>Token (GPT-4o)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>cat</em></td>
+<td>cat</td>
+</tr>
+<tr>
+<td><em>gatto</em></td>
+<td>g · atto</td>
+</tr>
+<tr>
+<td><em>we were eating</em></td>
+<td>we · were · eating</td>
+</tr>
+<tr>
+<td><em>mangiavamo</em></td>
+<td>m · angi · av · amo</td>
+</tr>
+<tr>
+<td><em>l'università</em></td>
+<td>l · 'univers · ità</td>
+</tr>
+<tr>
+<td><em>precipitevolissimevolmente</em></td>
+<td>prec · ip · ite · vol · issime · vol · mente</td>
+</tr>
+</tbody>
+</table>
+<p>I pezzi non corrispondono ai morfemi che studiereste in una grammatica: <em>mangiavamo</em> non viene diviso in <em>mangi- ·
+-avamo</em>. Sono semplicemente le sequenze di lettere più frequenti nei dati usati per costruire il tokenizzatore.</p>
+<h3 id="da-dove-vengono-i-pezzi">Da dove vengono i pezzi<a class="headerlink" href="#da-dove-vengono-i-pezzi" title="Permanent link">&para;</a></h3>
+<p>L'algoritmo più diffuso si chiama <strong><em>byte-pair encoding</em></strong> (BPE; Sennrich et al., 2016). Si parte dalle singole
+lettere, si cerca la coppia di simboli che compare più spesso nel corpus e la si fonde in un simbolo nuovo; poi si
+ripete, decine di migliaia di volte. Le sequenze frequenti diventano un solo token, quelle rare restano in pezzi. Se il
+corpus usato per costruire il vocabolario è soprattutto inglese, i pezzi lunghi toccano all'inglese.</p>
+<p>Vediamolo su un minicorpus di otto parole: <em>gatto</em> (8 occorrenze), <em>gatti</em> (6), <em>gatta</em> (4), <em>gattino</em> (3), <em>mangio</em>
+(5), <em>mangia</em> (4), <em>mangiamo</em> (3), <em>mangiato</em> (3). La coppia più frequente è <em>a + t</em> (24 volte) e viene fusa per prima;
+poi <em>g + at</em>, poi <em>gat + t</em>, poi <em>m + a</em>, <em>ma + n</em>, <em>man + g</em>, <em>mang + i</em>. Dopo sette passi sono comparsi i pezzi
+<em>gatt-</em> e <em>mangi-</em>: nessuno li ha cercati, sono le sequenze più frequenti. Con un corpus vero a volte i pezzi coincidono
+con la morfologia, molto spesso no.</p>
+<p>È la stessa idea del <strong>codice Morse</strong>, in cui le lettere più frequenti hanno i codici più corti (la <em>E</em> è un solo
+punto, la <em>Q</em> è <em>− − · −</em>): ciò che è frequente costa poco, ciò che è raro costa molto. Il punto è quali dati si usano
+per decidere che cosa è frequente.</p>
+<h3 id="litaliano-costa-di-piu">L'italiano costa di più<a class="headerlink" href="#litaliano-costa-di-piu" title="Permanent link">&para;</a></h3>
+<p>Abbiamo contato i token delle 1.000 frasi dei treebank PUD, che hanno lo stesso contenuto in italiano e in inglese.</p>
+<figure>
+<p><img alt="Le stesse frasi richiedono in italiano 1,86 volte i token dell'inglese con GPT-2, 1,54 con GPT-4, 1,37 con GPT-4o" loading="lazy" src="../../assets/img/L13/costo-lingue.png" width="800" /></p>
+<figcaption>Token necessari per le stesse 1.000 frasi. Elaborazione nostra su UD Italian-PUD e UD English-PUD.</figcaption>
+</figure>
+<p>Il testo italiano ha solo il 12% di caratteri in più, quindi gran parte della differenza dipende dal tokenizzatore. Il
+divario si è ridotto con i modelli più recenti, che hanno vocabolari più grandi e più multilingui, ma non è sparito:
+con GPT-4o l'italiano richiede 1,64 token per parola, l'inglese 1,25.</p>
+<p>La differenza ha conseguenze pratiche. I servizi a pagamento si pagano a token; la memoria di lavoro del modello si
+misura in token, e quindi si riempie prima; e poiché il modello genera un token alla volta, più token vogliono dire più
+tempo. Per altre lingue la situazione è molto peggiore: Petrov e colleghi (2023) hanno trovato differenze fino a 15
+volte tra lingue diverse per lo stesso testo.</p>
+<p>Un tempo il telegramma si pagava a parola, e per questo si scriveva <em>ARRIVO DOMANI STOP</em>. I modelli si pagano a token.
+Con i rapporti misurati sulle frasi PUD, una cartella editoriale (1.800 battute, circa 300 parole) richiede circa 375
+token in inglese e circa 490 in italiano: un terzo in più da pagare, da aspettare e da far stare nella memoria del
+modello.</p>
+<h3 id="che-cosa-il-modello-non-vede">Che cosa il modello non vede<a class="headerlink" href="#che-cosa-il-modello-non-vede" title="Permanent link">&para;</a></h3>
+<p>Una domanda famosa: quante <em>r</em> ci sono in <em>strawberry</em>? Per anni molti chatbot hanno sbagliato. Il motivo è che il
+modello riceve <em>st · raw · berry</em>, cioè tre numeri, e le lettere che li compongono non le vede, a meno di averle
+imparate per ciascun token. Per la stessa ragione i modelli faticano con le rime e le sillabe (<em>cuore</em> e <em>amore</em> sono
+token senza nulla in comune), con gli anagrammi e con alcuni calcoli: <em>2026</em> diventa <em>202 · 6</em>.</p>
+<hr />
+<h2 id="4-come-il-modello-legge-il-contesto">4. Come il modello legge il contesto<a class="headerlink" href="#4-come-il-modello-legge-il-contesto" title="Permanent link">&para;</a></h2>
+<h3 id="dal-token-al-vettore">Dal token al vettore<a class="headerlink" href="#dal-token-al-vettore" title="Permanent link">&para;</a></h3>
+<p>Ogni token diventa un vettore, come le parole di word2vec nella L10. Ricordate però il limite di word2vec: un solo
+vettore per forma. <em>Pesca</em> ha lo stesso vettore in <em>ho mangiato una pesca matura</em> e in <em>domenica andiamo a pesca sul
+lago</em>. Il Transformer (Vaswani et al., 2017) risolve il problema ricalcolando il vettore di ogni token in base alle
+altre parole del testo.</p>
+<h3 id="lattenzione">L'attenzione<a class="headerlink" href="#lattenzione" title="Permanent link">&para;</a></h3>
+<p>Il meccanismo che lo permette si chiama <strong>attenzione</strong>. Per ogni token il modello si chiede quali altre parole del
+testo gli servono in quel momento.</p>
+<figure>
+<p><img alt="Dal verbo «è» partono frecce verso le parole precedenti; la più spessa va a «libro»" loading="lazy" src="../../assets/img/L13/attenzione.png" width="850" /></p>
+<figcaption>Schema illustrativo: per accordarsi, il verbo guarda soprattutto il suo soggetto, anche se è lontano. I
+pesi sono inventati per l'esempio.</figcaption>
+</figure>
+<p>Così <em>pesca</em> accanto a <em>matura</em> diventa "il frutto", accanto a <em>lago</em> "lo sport". Un esempio classico mostra perché serve guardare tutta la frase.</p>
+<figure>
+<p><img alt="In «il trofeo non entra nella valigia perché è troppo grande» il soggetto di «è» è il trofeo; con «piccola» è la valigia" loading="lazy" src="../../assets/img/L13/winograd.png" width="900" /></p>
+</figure>
+<p>Basta cambiare l'ultima parola e <em>è</em> si riferisce a un'altra cosa. Per capirlo bisogna mettere insieme <em>grande</em> o
+<em>piccola</em>, <em>trofeo</em>, <em>valigia</em> e una conoscenza del mondo (gli oggetti grandi non entrano in quelli piccoli). Frasi di
+questo tipo, gli <strong>schemi di Winograd</strong> (Levesque et al., 2012), sono state per anni un banco di prova difficile per le
+macchine.</p>
+<h3 id="la-finestra-di-contesto">La finestra di contesto<a class="headerlink" href="#la-finestra-di-contesto" title="Permanent link">&para;</a></h3>
+<p>Il modello vede una quantità limitata di testo, la <strong>finestra di contesto</strong>, che si misura in token. GPT-2, nel 2019,
+vedeva 1.024 token, qualche pagina; i modelli attuali arrivano a centinaia di migliaia, l'equivalente di interi libri.
+Dentro la finestra c'è tutto: le istruzioni nascoste con cui il servizio prepara il modello, i documenti che caricate,
+la conversazione fino a quel punto. Fuori dalla finestra il modello non ricorda nulla, e ogni nuova conversazione
+riparte da zero, salvo le funzioni di "memoria" che rimettono nel contesto informazioni salvate in precedenza.</p>
+<p>Per avere un'idea delle dimensioni: una cartella in italiano vale circa 490 token. La finestra di GPT-2 conteneva
+quindi due cartelle, un articolo di giornale; una finestra di 128.000 token ne contiene circa 260, un romanzo; una di un
+milione circa 2.000. Si può immaginare il modello che legge su una lavagna: quando è piena, ciò che sta all'inizio si
+cancella. In una conversazione molto lunga le istruzioni iniziali possono perdersi o pesare meno.</p>
+<h3 id="perche-il-prompt-conta">Perché il <em>prompt</em> conta<a class="headerlink" href="#perche-il-prompt-conta" title="Permanent link">&para;</a></h3>
+<p>Se il modello legge tutto il contesto, tutto ciò che scriviamo nel <em>prompt</em> cambia le probabilità di ciò che verrà
+dopo. Chiedete di tradurre <em>She sat by the bank</em>: <em>bank</em> può essere la <em>banca</em> o la <em>riva</em>, e il modello deve
+indovinare. Se il prompt comincia con <em>Siamo in canoa sul fiume</em>, <em>riva</em> diventa molto più probabile. Allo stesso
+modo <em>spiega che cos'è una metafora</em> porta a una definizione da manuale, mentre <em>spiega che cos'è una metafora a una
+bambina di otto anni</em> rende più probabili parole semplici e un esempio quotidiano. Un buon prompt dà al modello il
+contesto che una persona avrebbe già in testa.</p>
+<p>Spesso conviene mostrare invece di spiegare. Il modello continua le regolarità che vede, e basta qualche esempio:</p>
+<div class="highlight"><pre><span></span><code>Manzoni → I promessi sposi
+Verga → I Malavoglia
+Deledda →
+</code></pre></div>
+<p>Non c'è nessuna istruzione, eppure il seguito più probabile è il titolo di un romanzo di Grazia Deledda, nello stesso
+formato. In un prompt servono quindi <strong>contesto</strong>, <strong>obiettivo</strong>, <strong>formato</strong> ed <strong>esempi</strong>: come metterli insieme è
+l'argomento della L14.</p>
+<hr />
+<h2 id="5-dal-modello-al-chatbot">5. Dal modello al chatbot<a class="headerlink" href="#5-dal-modello-al-chatbot" title="Permanent link">&para;</a></h2>
+<figure>
+<p><img alt="Pre-addestramento, fine-tuning e feedback umano: le tre fasi che trasformano un modello di base in un chatbot" loading="lazy" src="../../assets/img/L13/chatbot.png" width="900" /></p>
+</figure>
+<h3 id="pre-addestramento">Pre-addestramento<a class="headerlink" href="#pre-addestramento" title="Permanent link">&para;</a></h3>
+<p>La prima fase è la più costosa. Il modello legge migliaia di miliardi di token presi dal Web, da libri, da articoli
+scientifici e da codice, e si esercita sempre sullo stesso compito: indovinare il token successivo. È l'apprendimento
+auto-supervisionato della L12. Servono settimane o mesi di calcolo su migliaia di processori, con costi economici e
+ambientali di cui parleremo nella L15.</p>
+<p>Le quantità sono difficili da immaginare. Llama 3, un modello pubblicato da Meta nel 2024, è stato pre-addestrato su
+circa 15.000 miliardi di token (Grattafiori et al., 2024). Una persona che leggesse otto ore al giorno, tutti i giorni,
+a 300 parole al minuto, impiegherebbe più di 200.000 anni. Eppure il modello sbaglia cose che un bambino sa; e ciò che
+c'è nei dati, come ciò che manca, diventa il suo mondo (ne parleremo nella L15).</p>
+<p>Il risultato è un <strong>modello di base</strong>, che sa continuare qualsiasi testo in modo plausibile ma non sa ancora
+conversare. Se gli si scrive <em>Qual è la capitale della Francia?</em>, può continuare con altre domande, come se il testo
+fosse l'inizio di un questionario. Già GPT-3 mostrava però che un modello di base, con qualche esempio nel testo, sa
+imitare molti compiti (Brown et al., 2020).</p>
+<h3 id="fine-tuning-sulle-istruzioni"><em>Fine-tuning</em> sulle istruzioni<a class="headerlink" href="#fine-tuning-sulle-istruzioni" title="Permanent link">&para;</a></h3>
+<p>Nella seconda fase l'addestramento continua su esempi di conversazione scritti da persone: un utente chiede qualcosa,
+un assistente risponde bene. Il modello impara un genere testuale, il dialogo tra un utente e un assistente
+disponibile. Vale la pena ricordarlo: una conversazione con un chatbot è un unico testo, che contiene le istruzioni del
+servizio, le vostre domande e le risposte precedenti, e che il modello continua.</p>
+<p>Quello che il modello riceve è davvero un unico testo, più o meno così:</p>
+<div class="highlight"><pre><span></span><code>[SISTEMA] Sei un assistente gentile. Oggi è il 14 dicembre 2026.
+[UTENTE] Mi riassumi questo articolo? …
+[ASSISTENTE] Certo. L'articolo sostiene che…
+[UTENTE] Più breve, per favore.
+[ASSISTENTE]
+</code></pre></div>
+<p>Il modello continua il copione dal punto in cui si ferma. Le istruzioni di sistema le scrive chi offre il servizio:
+l'utente non le vede, ma condizionano ogni risposta. Anche la data di oggi il modello la conosce solo se è scritta lì.</p>
+<p>Un'analogia utile è quella dell'attore (Shanahan et al., 2023). Con il pre-addestramento l'attore ha letto tutta la
+biblioteca e sa imitare qualsiasi voce, dal giornalista al poeta al provocatore dei forum. Con il <em>fine-tuning</em> riceve
+una parte da recitare, quella dell'assistente disponibile e preciso. Con il feedback umano recita davanti a un pubblico
+che applaude o fischia, e si adatta. Un buon attore recita bene la parte dell'esperto anche quando non conosce la
+risposta.</p>
+<h3 id="il-feedback-umano">Il feedback umano<a class="headerlink" href="#il-feedback-umano" title="Permanent link">&para;</a></h3>
+<p>Nella terza fase alcune persone leggono due risposte alla stessa domanda e indicano la migliore. Il modello viene
+premiato quando produce risposte simili a quelle preferite: è l'apprendimento per rinforzo della L12, con il feedback
+umano (in inglese <em>reinforcement learning from human feedback</em>, RLHF). L'effetto è forte: Ouyang e colleghi (2022)
+hanno mostrato che le risposte di un modello così addestrato, con 1,3 miliardi di parametri, venivano preferite a
+quelle di GPT-3, cento volte più grande. C'è anche un rovescio: il modello impara a dare risposte che piacciono, e ciò
+che piace a chi valuta non sempre coincide con ciò che è vero o utile.</p>
+<p>Se il pubblico applaude chi gli dà ragione, l'attore impara a dare ragione. Sharma e colleghi (2023) hanno osservato
+questa <strong>piaggeria</strong> (<em>sycophancy</em>) in diversi assistenti: quando l'utente dichiara di preferire una tesi, la
+valutazione del modello si sposta verso quella tesi; quando l'utente chiede <em>"sei sicuro?"</em>, il modello a volte ritratta
+una risposta giusta. Per chi studia la conseguenza è pratica: chiedere <em>"va bene la mia tesi?"</em> non è un buon modo per
+ottenere una critica. Ci torneremo nella L14.</p>
+<h3 id="modelli-che-ragionano-e-strumenti">Modelli che "ragionano" e strumenti<a class="headerlink" href="#modelli-che-ragionano-e-strumenti" title="Permanent link">&para;</a></h3>
+<p>Dal 2024 molti modelli, prima di rispondere, scrivono una lunga serie di passaggi intermedi. Anche questo è previsione
+di token: scrivere i passaggi aiuta perché ogni token successivo può guardare quelli già scritti. Questi modelli vengono
+addestrati con il rinforzo su problemi con una soluzione verificabile, come esercizi di matematica o di
+programmazione, e funzionano meglio sui problemi a più passi. Consumano però molti più token, e i passaggi scritti non
+sono necessariamente il vero motivo della risposta finale.</p>
+<p>Un chatbot di oggi, inoltre, raramente è solo un modello. Può cercare sul Web, leggere i documenti che caricate o
+eseguire del codice per fare calcoli. Il meccanismo è sempre lo stesso: il modello genera un testo speciale (per
+esempio una richiesta di ricerca), il sistema esegue l'azione e aggiunge il risultato al contesto. Le risposte con
+fonti si possono verificare; come farlo è l'argomento della L14.</p>
+<hr />
+<h2 id="6-le-allucinazioni">6. Le "allucinazioni"<a class="headerlink" href="#6-le-allucinazioni" title="Permanent link">&para;</a></h2>
+<h3 id="plausibile-non-vuol-dire-vero">Plausibile non vuol dire vero<a class="headerlink" href="#plausibile-non-vuol-dire-vero" title="Permanent link">&para;</a></h3>
+<p>Facciamo generare al nostro modello a trigrammi qualche frase che comincia con <em>il presidente</em>. Una delle frasi
+ottenute è:</p>
+<blockquote>
+<p><em>il presidente del senato può sostituire il presidente della camera ed ex presidente del consiglio…</em></p>
+</blockquote>
+<p>La frase è grammaticale e ha il tono di un articolo di giornale, ma è falsa: il presidente del Senato fa le veci del
+presidente della Repubblica. Il modello ha messo insieme pezzi frequenti nel corpus, senza mai controllare un fatto,
+perché il suo compito è produrre un seguito plausibile. Si chiama <strong>allucinazione</strong> una risposta sicura e plausibile ma
+falsa; il termine è discusso, perché fa pensare a una percezione sbagliata, ma è ormai d'uso comune.</p>
+<h3 id="perche-succede">Perché succede<a class="headerlink" href="#perche-succede" title="Permanent link">&para;</a></h3>
+<p>I grandi modelli sbagliano molto meno del nostro trigramma, ma per ragioni simili.</p>
+<ul>
+<li><strong>Non c'è un archivio di fatti.</strong> Ciò che il modello sa è distribuito nei suoi pesi. Un fatto visto molte volte si
+  ricorda bene; un fatto visto una volta sola, come il compleanno di una persona poco nota, si ricorda male.</li>
+<li><strong>Rispondere è sempre possibile.</strong> C'è sempre un token probabile, anche quando il modello "non sa".</li>
+<li><strong>L'addestramento premia chi tira a indovinare.</strong> Kalai e colleghi (2025) paragonano il modello a uno studente
+  davanti a un esame a crocette: se una risposta sbagliata vale quanto un "non so", conviene sempre tentare. Molti dei
+  test con cui si confrontano i modelli funzionano proprio così. Nel loro articolo, un modello a cui avevano chiesto il
+  compleanno di uno degli autori ha dato tre date diverse in tre tentativi, tutte sbagliate.</li>
+</ul>
+<p>Facciamo i conti dell'esame a crocette. Siete sicuri al 30% di una risposta.</p>
+<table>
+<thead>
+<tr>
+<th>Regole dell'esame</th>
+<th>Se rispondete (in media)</th>
+<th>Se lasciate in bianco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>giusta +1, sbagliata 0, bianca 0</td>
+<td>+0,3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>giusta +1, sbagliata −1, bianca 0</td>
+<td>−0,4</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Con le prime regole conviene sempre tirare a indovinare; con la penalità conviene rispondere solo quando si è
+abbastanza sicuri (al 60% la risposta vale in media +0,2). Kalai e colleghi propongono proprio di cambiare così le
+regole dei test.</p>
+<h3 id="dove-si-inventa-di-piu">Dove si inventa di più<a class="headerlink" href="#dove-si-inventa-di-piu" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Più a rischio</th>
+<th>Meno a rischio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fatti rari, persone poco note</td>
+<td>fatti molto noti</td>
+</tr>
+<tr>
+<td>citazioni, riferimenti bibliografici, DOI (L05)</td>
+<td>riformulare un testo che fornite voi</td>
+</tr>
+<tr>
+<td>numeri, date, sentenze</td>
+<td>tradurre, riassumere</td>
+</tr>
+<tr>
+<td>eventi successivi all'addestramento</td>
+<td>spiegare concetti generali</td>
+</tr>
+</tbody>
+</table>
+<p>La forma è sempre sicura e scorrevole: il tono di una risposta non dice nulla sulla sua affidabilità.</p>
+<div class="admonition warning">
+<p class="admonition-title">Un caso italiano</p>
+<p>Con un'ordinanza del 14 marzo 2025 la sezione imprese del Tribunale di Firenze si è occupata di un atto difensivo
+che citava sentenze della Cassazione inesistenti, cercate con ChatGPT da una collaboratrice dello studio legale. Il
+tribunale parla di "allucinazioni giurisprudenziali" e osserva che l'intelligenza artificiale può confermare i
+risultati inventati anche quando viene interrogata una seconda volta. Chiedere al chatbot <em>"sei sicuro?"</em> non
+basta: la verifica va fatta sulla fonte. Ne parleremo nella L14.</p>
+</div>
+<hr />
+<h2 id="riepilogo">Riepilogo<a class="headerlink" href="#riepilogo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concetto</th>
+<th>In una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large Language Model</td>
+<td>Rete Transformer molto grande, addestrata a prevedere il token successivo</td>
+</tr>
+<tr>
+<td>Autoregressivo</td>
+<td>Genera un token alla volta, aggiungendolo al testo</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>Regola quanto il modello rischia nella scelta del token</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Pezzo di testo con un numero in un vocabolario fisso</td>
+</tr>
+<tr>
+<td><em>Byte-pair encoding</em></td>
+<td>Costruisce il vocabolario fondendo le coppie di simboli più frequenti</td>
+</tr>
+<tr>
+<td>Attenzione</td>
+<td>Ogni token decide quali altri token guardare per aggiornare il proprio vettore</td>
+</tr>
+<tr>
+<td>Finestra di contesto</td>
+<td>Quanto testo il modello vede in una volta, misurato in token</td>
+</tr>
+<tr>
+<td>Pre-addestramento</td>
+<td>Indovinare il token successivo su moltissimi testi</td>
+</tr>
+<tr>
+<td>Modello di base</td>
+<td>Sa continuare un testo, non conversare</td>
+</tr>
+<tr>
+<td><em>Fine-tuning</em></td>
+<td>Addestramento aggiuntivo su esempi mirati, come i dialoghi</td>
+</tr>
+<tr>
+<td>RLHF</td>
+<td>Apprendimento per rinforzo con le preferenze espresse da persone</td>
+</tr>
+<tr>
+<td>Allucinazione</td>
+<td>Risposta sicura e plausibile, ma falsa</td>
+</tr>
+<tr>
+<td>AI generativa</td>
+<td>Produce contenuti nuovi (testi, immagini, suoni) a partire da un prompt</td>
+</tr>
+<tr>
+<td>Modello di diffusione</td>
+<td>Genera immagini ripulendo a passi un'immagine di rumore, guidato dal testo</td>
+</tr>
+<tr>
+<td>Multimodale</td>
+<td>Tratta come token anche immagini e suoni</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="attivita">Attività<a class="headerlink" href="#attivita" title="Permanent link">&para;</a></h2>
+<p><strong>A casa (facoltativo)</strong></p>
+<ol>
+<li><strong>Contate i token.</strong> Aprite il <a href="https://platform.openai.com/tokenizer">tokenizzatore di OpenAI</a>, incollate un
+   paragrafo in italiano e poi la sua traduzione inglese. Quale richiede più token? Quali parole italiane vengono
+   spezzate in più pezzi? Provate anche un verso di Dante, una parola in dialetto, un nome proprio raro.</li>
+<li><strong>Guardate dentro GPT-2.</strong> In <a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a> scrivete
+   l'inizio di una frase in inglese e osservate le probabilità del token successivo. Che cosa succede alzando e
+   abbassando la temperatura?</li>
+<li><strong>Indovinate il seguito.</strong> Scrivete tre inizi di frase e, per ciascuno, le tre parole che secondo voi sono più
+   probabili come continuazione. Poi chiedete a un chatbot di completarli più volte. Le sue scelte coincidono con le
+   vostre? Cambiano da un tentativo all'altro?</li>
+<li><strong>A caccia di allucinazioni.</strong> Chiedete a un chatbot tre articoli scientifici su un argomento della vostra tesi,
+   con autori, anno e DOI. Verificate ciascun DOI su <a href="https://doi.org">doi.org</a> come nella L05. Quanti esistono, e
+   quanti dicono davvero ciò che il chatbot attribuisce loro?</li>
+</ol>
+<hr />
+<h2 id="mettetevi-alla-prova">Mettetevi alla prova<a class="headerlink" href="#mettetevi-alla-prova" title="Permanent link">&para;</a></h2>
+<p><strong>1.</strong> Che cosa fa, ripetutamente, un LLM quando genera una risposta?</p>
+<ul>
+<li>A. Cerca la risposta in una banca dati di frasi</li>
+<li>B. Calcola le probabilità del token successivo, ne sceglie uno e lo aggiunge al testo</li>
+<li>C. Traduce la domanda in regole logiche e le applica</li>
+<li>D. Copia la risposta più simile tra quelle viste durante l'addestramento</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Il modello è autoregressivo: ogni token della risposta nasce da un nuovo calcolo su tutto il testo
+precedente.</p>
+</details>
+<p><strong>2.</strong> Fate la stessa domanda due volte a un chatbot e ottenete due risposte diverse. Perché?</p>
+<ul>
+<li>A. Il modello si è aggiornato tra una domanda e l'altra</li>
+<li>B. Il token successivo viene estratto a sorte secondo le probabilità, con una certa temperatura</li>
+<li>C. Il modello ha capito di aver sbagliato la prima volta</li>
+<li>D. Le due domande sono state elaborate da due modelli diversi</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Con una temperatura maggiore di zero la scelta del token contiene una parte di caso.</p>
+</details>
+<p><strong>3.</strong> Perché lo stesso testo richiede più token in italiano che in inglese?</p>
+<ul>
+<li>A. Perché l'italiano ha più parole</li>
+<li>B. Perché il vocabolario dei token è stato costruito su dati in gran parte inglesi, e le parole inglesi frequenti sono
+  diventate token interi</li>
+<li>C. Perché l'italiano ha gli accenti</li>
+<li>D. Perché i token italiani sono più lunghi</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Nelle frasi PUD l'italiano ha solo il 12% di caratteri in più, ma richiede il 37% di token in più con GPT-4o
+e l'86% in più con GPT-2.</p>
+</details>
+<p><strong>4.</strong> Che cosa fa il meccanismo di attenzione?</p>
+<ul>
+<li>A. Permette al modello di concentrarsi sulla domanda dell'utente e ignorare il resto</li>
+<li>B. Ricalcola il vettore di ogni token mescolando le informazioni dei token più rilevanti nel testo</li>
+<li>C. Seleziona le pagine Web più utili per rispondere</li>
+<li>D. Controlla che la risposta sia vera</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Grazie all'attenzione <em>pesca</em> ha vettori diversi in <em>una pesca matura</em> e in <em>andare a pesca</em>.</p>
+</details>
+<p><strong>5.</strong> Che cosa sa fare un modello di base, prima del <em>fine-tuning</em>?</p>
+<ul>
+<li>A. Conversare come un chatbot</li>
+<li>B. Rispondere sempre correttamente alle domande</li>
+<li>C. Continuare in modo plausibile qualsiasi testo</li>
+<li>D. Nulla: non è ancora addestrato</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> È stato addestrato a prevedere il seguito dei testi. La capacità di conversare arriva con il <em>fine-tuning</em> e
+con il feedback umano.</p>
+</details>
+<p><strong>6.</strong> Nella fase di feedback umano, che cosa fanno le persone coinvolte?</p>
+<ul>
+<li>A. Scrivono tutte le risposte che il modello dovrà dare</li>
+<li>B. Correggono i pesi della rete a mano</li>
+<li>C. Confrontano risposte diverse e indicano quella che preferiscono</li>
+<li>D. Scelgono i testi del pre-addestramento</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Il modello viene poi premiato quando produce risposte simili a quelle preferite.</p>
+</details>
+<p><strong>7.</strong> Quale di queste richieste a un chatbot è più a rischio di allucinazione?</p>
+<ul>
+<li>A. Riassumere un articolo che gli avete fornito</li>
+<li>B. Spiegare che cos'è la fotosintesi</li>
+<li>C. Elencare cinque articoli scientifici recenti su un tema specifico, con DOI</li>
+<li>D. Tradurre un paragrafo dall'inglese all'italiano</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Riferimenti precisi su temi specifici sono proprio il tipo di fatto raro che il modello ricorda male, e il
+formato di una citazione è facile da imitare.</p>
+</details>
+<p><strong>8.</strong> Un chatbot vi cita una sentenza. Gli chiedete "sei sicuro?" e lui conferma. Che cosa potete concludere?</p>
+<ul>
+<li>A. Che la sentenza esiste</li>
+<li>B. Che probabilmente esiste</li>
+<li>C. Niente: la conferma è un altro testo plausibile e la sentenza va cercata in una banca dati</li>
+<li>D. Che il chatbot ha controllato su Internet</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Come ha osservato il Tribunale di Firenze, i risultati inventati possono essere confermati anche a una
+seconda domanda.</p>
+</details>
+<p><strong>9.</strong> Quale di queste richieste riguarda un modello <strong>generativo</strong>?</p>
+<ul>
+<li>A. Stabilire se una recensione è positiva o negativa</li>
+<li>B. Riconoscere i nomi di luogo in un testo</li>
+<li>C. Scrivere una lettera di presentazione a partire da un curriculum</li>
+<li>D. Dire se una parola è italiana o inglese</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>C.</strong> Le altre richieste chiedono di scegliere un'etichetta o di marcare parti del testo; la lettera è un testo
+nuovo.</p>
+</details>
+<p><strong>10.</strong> Volete tradurre <em>the bank was closed</em> in un racconto ambientato in riva a un fiume. Che cosa conviene fare?</p>
+<ul>
+<li>A. Scrivere la frase da sola, così il modello non si confonde</li>
+<li>B. Mettere nel prompt anche il contesto del racconto</li>
+<li>C. Alzare la temperatura</li>
+<li>D. Ripetere la richiesta finché la traduzione non cambia</li>
+</ul>
+<details class="success">
+<summary>Soluzione</summary>
+<p><strong>B.</strong> Tutto ciò che è nel prompt è contesto, e il contesto cambia le probabilità: con il fiume, <em>riva</em> diventa
+molto più probabile di <em>banca</em>.</p>
+</details>
+<hr />
+<h2 id="per-approfondire">Per approfondire<a class="headerlink" href="#per-approfondire" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention is all you need. In <em>Advances in Neural Information
+  Processing Systems 30</em>. <a href="https://doi.org/10.48550/arXiv.1706.03762">doi:10.48550/arXiv.1706.03762</a></li>
+<li>Sennrich, R., Haddow, B., &amp; Birch, A. (2016). Neural machine translation of rare words with subword units. In
+  <em>Proceedings of ACL 2016</em> (pp. 1715–1725). <a href="https://doi.org/10.18653/v1/P16-1162">doi:10.18653/v1/P16-1162</a></li>
+<li>Brown, T. B., Mann, B., Ryder, N., et al. (2020). Language models are few-shot learners. In <em>Advances in Neural
+  Information Processing Systems 33</em>. <a href="https://doi.org/10.48550/arXiv.2005.14165">doi:10.48550/arXiv.2005.14165</a></li>
+<li>Ouyang, L., Wu, J., Jiang, X., et al. (2022). Training language models to follow instructions with human feedback.
+  In <em>Advances in Neural Information Processing Systems 35</em>.
+  <a href="https://doi.org/10.48550/arXiv.2203.02155">doi:10.48550/arXiv.2203.02155</a></li>
+<li>Petrov, A., La Malfa, E., Torr, P. H. S., &amp; Bibi, A. (2023). Language model tokenizers introduce unfairness between
+  languages. In <em>Advances in Neural Information Processing Systems 36</em>.
+  <a href="https://doi.org/10.48550/arXiv.2305.15425">doi:10.48550/arXiv.2305.15425</a></li>
+<li>Shanahan, M. (2024). Talking about large language models. <em>Communications of the ACM</em>, <em>67</em>(2), 68–79.
+  <a href="https://doi.org/10.1145/3624724">doi:10.1145/3624724</a></li>
+<li>Kalai, A. T., Nachum, O., Vempala, S. S., &amp; Zhang, E. (2025). Why language models hallucinate. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.2509.04664">doi:10.48550/arXiv.2509.04664</a></li>
+<li>Levesque, H. J., Davis, E., &amp; Morgenstern, L. (2012). The Winograd schema challenge. In <em>Proceedings of KR 2012</em>
+  (pp. 552–561).</li>
+<li>Grattafiori, A., Dubey, A., Jauhri, A., et al. (2024). The Llama 3 herd of models. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.2407.21783">doi:10.48550/arXiv.2407.21783</a></li>
+<li>Shanahan, M., McDonell, K., &amp; Reynolds, L. (2023). Role play with large language models. <em>Nature</em>, <em>623</em>, 493–498.
+  <a href="https://doi.org/10.1038/s41586-023-06647-8">doi:10.1038/s41586-023-06647-8</a></li>
+<li>
+<p>Sharma, M., Tong, M., Korbak, T., et al. (2023). Towards understanding sycophancy in language models. <em>arXiv</em>.
+  <a href="https://doi.org/10.48550/arXiv.2310.13548">doi:10.48550/arXiv.2310.13548</a></p>
+</li>
+<li>
+<p>Ho, J., Jain, A., &amp; Abbeel, P. (2020). Denoising diffusion probabilistic models. In <em>Advances in Neural Information
+  Processing Systems 33</em>. <a href="https://doi.org/10.48550/arXiv.2006.11239">doi:10.48550/arXiv.2006.11239</a></p>
+</li>
+<li>Dosovitskiy, A., Beyer, L., Kolesnikov, A., et al. (2021). An image is worth 16x16 words: Transformers for image
+  recognition at scale. In <em>ICLR 2021</em>. <a href="https://doi.org/10.48550/arXiv.2010.11929">doi:10.48550/arXiv.2010.11929</a></li>
+<li>Radford, A., Kim, J. W., Hallacy, C., et al. (2021). Learning transferable visual models from natural language
+  supervision. In <em>ICML 2021</em>. <a href="https://doi.org/10.48550/arXiv.2103.00020">doi:10.48550/arXiv.2103.00020</a></li>
+<li>Cho, A., Kim, G. C., Karpekov, A., et al. (2025). Transformer Explainer: Interactive learning of text-generative
+  models. In <em>AAAI 2025</em>. <a href="https://doi.org/10.48550/arXiv.2408.04619">doi:10.48550/arXiv.2408.04619</a></li>
+<li>Tribunale di Firenze, Sezione specializzata in materia di impresa, ordinanza del 14 marzo 2025.</li>
+<li>Lee, T. B., &amp; Trott, S. (2023). <a href="https://www.understandingai.org/p/large-language-models-explained-with">Large language models, explained with a minimum of math and
+  jargon</a>. <em>Understanding AI</em>.</li>
+</ul>
+<p>Elenco completo in <a href="../../letture/#blocco-d-intelligenza-artificiale-e-llm">Letture e materiali</a>.</p>
+<h2 id="parole-chiave">Parole chiave<a class="headerlink" href="#parole-chiave" title="Permanent link">&para;</a></h2>
+<p><a href="../../glossario/#large-language-model">Large Language Model</a> ·
+<a href="../../glossario/#token">Token</a> ·
+<a href="../../glossario/#byte-pair-encoding">Byte-pair encoding</a> ·
+<a href="../../glossario/#modello-autoregressivo">Modello autoregressivo</a> ·
+<a href="../../glossario/#temperatura">Temperatura</a> ·
+<a href="../../glossario/#attenzione">Attenzione</a> ·
+<a href="../../glossario/#transformer">Transformer</a> ·
+<a href="../../glossario/#finestra-di-contesto">Finestra di contesto</a> ·
+<a href="../../glossario/#pre-addestramento">Pre-addestramento</a> ·
+<a href="../../glossario/#modello-di-base">Modello di base</a> ·
+<a href="../../glossario/#fine-tuning">Fine-tuning</a> ·
+<a href="../../glossario/#rlhf">RLHF</a> ·
+<a href="../../glossario/#piaggeria">Piaggeria</a> ·
+<a href="../../glossario/#prompt-di-sistema">Prompt di sistema</a> ·
+<a href="../../glossario/#allucinazione">Allucinazione</a> ·
+<a href="../../glossario/#ai-generativa">AI generativa</a> ·
+<a href="../../glossario/#modello-di-diffusione">Modello di diffusione</a> ·
+<a href="../../glossario/#prompt">Prompt</a> ·
+<a href="../../glossario/#modello-multimodale">Modello multimodale</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Piede" >
+        
+          
+          <a href="../12-intelligenza-artificiale/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: L12 · Che cos&#39;è l&#39;intelligenza artificiale">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Precedente
+              </span>
+              <div class="md-ellipsis">
+                L12 · Che cos'è l'intelligenza artificiale
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../14-usare-l-ai/" class="md-footer__link md-footer__link--next" aria-label="Successivo: L14 · Prompt, fonti ed etica">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Successivo
+              </span>
+              <div class="md-ellipsis">
+                L14 · Prompt, fonti ed etica
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Materiali rilasciati con licenza CC BY 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
