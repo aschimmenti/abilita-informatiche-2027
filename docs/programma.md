@@ -127,15 +127,12 @@ linee guida d'Ateneo. Etica dell'AI attraverso casi reali: bias nei dati e nei m
 lavoro di traduttori e redattori, deepfake, costo ambientale. L'AI Act europeo e la legge italiana sull'AI.
 → [Vai alla lezione](lezioni/14-usare-l-ai.md)
 
-### L15 · Costruiamo un sito con l'AI :material-laptop:
-Laboratorio guidato che riprende il corso: progettiamo e realizziamo una piccola pagina web con l'aiuto di un
-chatbot (*vibe coding*). HTML e CSS (L08), prompt e iterazione (L14), verifica del codice e delle fonti, licenze e
-dichiarazione d'uso dell'AI. Pubblicazione gratuita del risultato.
-
 ---
 
 ## Chiusura
 
-### L16 · Com'è andata? Ripasso e simulazione :material-laptop:
-Rifacciamo il gioco della prima lezione e confrontiamo i risultati. Ripasso dei concetti chiave dei
-quattro blocchi. Simulazione d'esame e domande aperte.
+### L15 · Un sito con l'AI, e il ripasso del corso :material-laptop:
+Laboratorio: una pagina web scritta con un chatbot a partire da un prompt già pronto, controllata vincolo per vincolo e
+pubblicata con GitHub Desktop e GitHub Pages. Controllo di versione: repository, commit, push. Ripasso dei quattro
+blocchi seguendo il viaggio del file, dal prompt allo schermo di chi lo apre. Come funziona l'esame e come prepararsi.
+→ [Vai alla lezione](lezioni/15-sito-e-ripasso.md)

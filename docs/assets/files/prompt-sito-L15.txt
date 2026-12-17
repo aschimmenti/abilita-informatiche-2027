@@ -1,0 +1,49 @@
+Sono una studentessa / uno studente di laurea magistrale in [CORSO DI LAUREA].
+Conosco le basi di HTML e CSS (elementi, attributi, titoli, elenchi, link,
+immagini, regole CSS con selettori e classi), ma non so programmare.
+
+OBIETTIVO
+Scrivi il mio sito personale di presentazione: una sola pagina,
+con il mio nome come titolo principale.
+
+CONTENUTI (li fornisco io: non inventare nulla e non aggiungere testi tuoi)
+1. Nome e una riga che dice chi sono:
+   [NOME COGNOME] - [ES. "STUDENTESSA DI LINGUE ALL'UNIVERSITÀ DI BOLOGNA"]
+2. Chi sono: [TRE O QUATTRO FRASI SU DI VOI, I VOSTRI STUDI, I VOSTRI INTERESSI]
+3. Formazione ed esperienze, dalla più recente:
+   [ELENCO: ANNI, TITOLO O RUOLO, ISTITUZIONE]
+4. Le lingue che conosco, con il livello, e per ciascuna un saluto
+   in quella lingua: [ELENCO, CON I SALUTI SCRITTI DA VOI]
+5. Una foto: il file è img/[NOME-FILE].jpg e mostra [DESCRIZIONE].
+   Se non è una mia foto, autore e licenza: [AUTORE, LICENZA]
+6. Contatti, come link: [LINKEDIN, ORCID, GITHUB, EMAIL ISTITUZIONALE:
+   SOLO QUELLI CHE VOLETE RENDERE PUBBLICI, CON GLI INDIRIZZI COMPLETI]
+
+VINCOLI
+1. Un solo file, index.html, completo dalla prima all'ultima riga.
+2. Il CSS va dentro un unico elemento <style> nell'<head>.
+   Nessun file CSS separato.
+3. Nessun JavaScript: niente elementi <script> e niente attributi
+   come onclick.
+4. Nessuna risorsa esterna: niente Google Fonts, niente librerie,
+   niente immagini prese da internet. Usa solo caratteri di sistema.
+5. Le immagini si richiamano con percorsi relativi: img/nome-file.jpg.
+6. <html lang="it"> e <meta charset="utf-8">. Ogni saluto in
+   un'altra lingua ha il suo attributo lang.
+7. Accessibilità: un solo <h1>, titoli in ordine, un alt descrittivo
+   per la foto, link che dicono dove portano ("Il mio profilo
+   LinkedIn", non "clicca qui"). L'email è un link mailto:.
+8. Nel piè di pagina: "Testi rilasciati con licenza CC BY 4.0" e
+   questa dichiarazione: "Il codice HTML e CSS di questa pagina è stato
+   scritto con [NOME DEL CHATBOT] il [DATA] e rivisto da me. I testi
+   sono miei."
+
+STILE
+[Sobrio ed elegante / colorato e vivace / minimalista], leggibile anche
+sul telefono, con righe di testo non troppo lunghe. I contatti in fondo,
+ben visibili.
+
+FORMATO DELLA RISPOSTA
+Prima il codice completo in un unico blocco. Poi al massimo cinque
+punti che spiegano le scelte del CSS. Infine controlla il tuo codice
+vincolo per vincolo e dimmi se ne hai violato qualcuno.

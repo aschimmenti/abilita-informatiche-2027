@@ -270,4 +270,13 @@ Se doveste leggere una cosa sola per ciascun blocco:
 - **Floridi, L.** (2022). *Etica dell'intelligenza artificiale*. Raffaello Cortina.
   🟡 IT — Principi e questioni aperte.
 - [**Regolamento (UE) 2024/1689 (AI Act)**](https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=it) su EUR-Lex.
-  🔴 IT · OA — Il testo ufficiale. Per l'esame basta ciò che vedremo nella L15.
+  🔴 IT · OA — Il testo ufficiale. Per l'esame basta ciò che abbiamo visto nella L14.
+
+## Chiusura
+
+- **Chacon, S., & Straub, B.** (2014). [*Pro Git*](https://git-scm.com/book/it/v2) (2ª ed.). Apress. Gratuito online.
+  🟡 IT/EN · OA — Il libro di riferimento su Git; bastano i primi due capitoli.
+- [**Creating your first repository using GitHub Desktop**](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop).
+  🟢 EN · OA — La guida ufficiale ai passi della L15.
+- [**MDN Web Docs: Imparare lo sviluppo web**](https://developer.mozilla.org/it/docs/Learn_web_development).
+  🟢 IT · OA — Per continuare con HTML e CSS dopo il corso.

@@ -125,6 +125,10 @@ byte. Esempi: ASCII, Latin-1, UTF-8. In inglese *character encoding*. → L02
 ### Collocazione
 Combinazione di parole che compaiono insieme più spesso di quanto ci si aspetterebbe per caso (es. *make a decision*). → L09
 
+### Commit
+In Git, una versione salvata di tutti i file di un repository, con un messaggio che descrive la modifica, l'autore, la
+data e un identificativo univoco in esadecimale calcolato dal contenuto. → L15
+
 ### Commutazione di pacchetto
 Modo di trasmettere i dati in cui il messaggio viene diviso in pacchetti, ciascuno con mittente,
 destinatario e numero d'ordine, che viaggiano indipendentemente e vengono ricomposti all'arrivo. È il
@@ -143,6 +147,10 @@ che una macchina può memorizzare ed elaborare seguendo regole precise. → L01
 ### Concordanza
 Elenco di tutte le occorrenze di una parola in un corpus, ciascuna con il contesto immediato a
 sinistra e a destra, allineate al centro. In inglese *KWIC* (*Key Word In Context*). → L01
+
+### Controllo di versione
+Sistema che registra la storia di un insieme di file, una versione dopo l'altra, e permette di vedere che cosa è
+cambiato, chi l'ha cambiato e di tornare a una versione precedente. Il più diffuso è Git. → L15
 
 ### Cookie
 Piccolo file di testo che un sito chiede al browser di conservare e che il browser rimanda al sito a
@@ -275,6 +283,10 @@ interessate: accesso, rettifica, cancellazione, limitazione, portabilità, oppos
 Programma che conserva i riferimenti bibliografici come una base di dati e permette di inserire
 citazioni e bibliografie nei documenti, formattandole automaticamente nello stile richiesto. Esempi:
 Zotero, Mendeley, EndNote. → L05
+
+### Git
+Programma di controllo di versione, creato nel 2005 da Linus Torvalds. Si usa dalla riga di comando o con interfacce
+grafiche come GitHub Desktop. GitHub è un servizio online che ospita repository Git. → L15
 
 ### GitHub Pages
 Servizio gratuito di GitHub che pubblica come sito web i file di un repository. → L08
@@ -556,9 +568,16 @@ dell'autore. → L07
 Il numero che Unicode assegna a un carattere, scritto nella forma `U+` seguita da cifre esadecimali
 (es. `U+00E8` per *è*). In inglese *code point*. → L02
 
+### Push
+In Git, l'invio a un repository remoto (per esempio su GitHub) dei commit fatti sul proprio computer. → L15
+
 ### Python
 Linguaggio di programmazione molto diffuso, noto per la sintassi leggibile e molto usato nella
 linguistica computazionale, nell'analisi dei dati e nelle Digital Humanities. → L04
+
+### Repository
+Cartella di file di cui un sistema di controllo di versione conserva la storia. Può esistere sul proprio computer e,
+in copia, su un servizio online come GitHub. → L08, L15
 
 ### Rete neurale
 Modello formato da neuroni artificiali disposti a strati, in cui ogni strato lavora sui risultati del precedente. Impara correggendo i propri pesi. → L12
@@ -710,6 +729,11 @@ ed è compatibile con ASCII. È la codifica della grande maggioranza delle pagin
 ### Variabile
 In un algoritmo, un contenitore con un nome che conserva un valore che può cambiare durante
 l'esecuzione (es. un contatore). → L04
+
+### Vibe coding
+Scrivere un programma o una pagina web chiedendo il codice a un modello linguistico in linguaggio naturale, invece di
+scriverlo a mano. L'espressione è dell'informatico Andrej Karpathy (febbraio 2025). Il codice generato va comunque
+letto e verificato. → L15
 
 ### Wikidata
 Base di conoscenza libera e multilingue della Wikimedia Foundation, attiva dal 2012. Descrive ogni

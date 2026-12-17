@@ -100,6 +100,8 @@ nav:
           - "L12 · Che cos'è l'intelligenza artificiale": lezioni/12-intelligenza-artificiale.md
           - "L13 · Come funziona un LLM": lezioni/13-large-language-model.md
           - "L14 · Prompt, fonti ed etica": lezioni/14-usare-l-ai.md
+      - "Chiusura":
+          - "L15 · Un sito con l'AI, e il ripasso": lezioni/15-sito-e-ripasso.md
   - "Laboratorio NLP": laboratorio-nlp/index.html
   - Risorse:
       - Letture e materiali: letture.md
